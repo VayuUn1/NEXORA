@@ -1161,3 +1161,36 @@ main {
     display: none !important;
     pointer-events: none !important;
 }
+
+/* FIX: CENTER THE HOME MENU */
+
+#homePage {
+    width: 100%;
+    min-height: 100vh;
+    display: none;
+    box-sizing: border-box;
+    padding: 30px 16px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#homePage.active {
+    display: flex !important;
+}
+
+#homePage > * {
+    max-width: 100%;
+}
+
+/* Keep menu buttons together */
+#homePage button {
+    display: block;
+    width: min(280px, 85vw);
+    margin: 12px auto;
+}
+
+/* Other pages stay hidden unless selected */
+.page.hidden {
+    display: none !important;
+}
