@@ -1146,7 +1146,14 @@ main {
 }
 
 .page.active {
-    display: flex !important;
+    display: block !important;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.page {
+    flex-direction: column;
+    align-items: center;
 }
 
 .transition-overlay.hidden,
