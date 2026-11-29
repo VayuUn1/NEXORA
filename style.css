@@ -1249,3 +1249,37 @@ main {
     width: 100%;
     margin: 10px auto;
 }
+
+/* REMOVE ANDROID / CHROME TAP HIGHLIGHT */
+
+button,
+a,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    -webkit-touch-callout: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* PLAY BUTTON LOGIN STATE */
+
+#playButton.play-ready {
+    background: linear-gradient(135deg, #ffb347, #ff7043) !important;
+    color: white !important;
+    opacity: 1 !important;
+    filter: none !important;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #d94d35, 0 8px 18px rgba(0,0,0,.15);
+}
+
+#playButton:disabled {
+    opacity: .5;
+    filter: grayscale(1);
+    cursor: not-allowed;
+}
+<link rel="stylesheet" href="style.css?v=2">
