@@ -1,408 +1,304 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-}
-
-:root {
-  --cream: #fff2cf;
-  --brown: #583b30;
-  --orange: #ffae58;
-  --blue: #45c5dc;
-}
-
-html {
-  min-height: 100%;
 }
 
 body {
   min-height: 100vh;
-  overflow-x: hidden;
-  isolation: isolate;
-  position: relative;
   font-family: 'Outfit', sans-serif;
-  color: white;
-  background: #69cce0;
+  color: #25445b;
+  overflow-x: hidden;
+  background: #55c7dc;
+  isolation: isolate;
 }
 
-/* PIXEL SKY AND OCEAN */
-
+/* SKY, CLOUDS AND MOVING OCEAN */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
 
   background:
-    /* Pixel clouds */
-    linear-gradient(#fff4df 0 0) 12% 18% / 70px 16px no-repeat,
-    linear-gradient(#fff4df 0 0) 15% 15% / 40px 16px no-repeat,
-    linear-gradient(#fff4df 0 0) 19% 18% / 35px 16px no-repeat,
+    radial-gradient(circle at 82% 20%, #ffe8a3 0 48px, transparent 50px),
 
-    linear-gradient(#fff4df 0 0) 72% 29% / 85px 15px no-repeat,
-    linear-gradient(#fff4df 0 0) 75% 26% / 45px 16px no-repeat,
-    linear-gradient(#fff4df 0 0) 79% 29% / 35px 15px no-repeat,
+    linear-gradient(#fff8e5 0 0) 10% 17% / 65px 15px no-repeat,
+    linear-gradient(#fff8e5 0 0) 13% 14% / 35px 15px no-repeat,
+    linear-gradient(#fff8e5 0 0) 17% 17% / 35px 15px no-repeat,
 
-    /* Sunset */
-    radial-gradient(circle at 50% 36%, #ffe9a0 0 55px, transparent 57px),
+    linear-gradient(#fff8e5 0 0) 65% 25% / 75px 15px no-repeat,
+    linear-gradient(#fff8e5 0 0) 69% 22% / 35px 15px no-repeat,
+    linear-gradient(#fff8e5 0 0) 73% 25% / 35px 15px no-repeat,
 
-    /* Ocean */
     repeating-linear-gradient(
       0deg,
-      transparent 0 22px,
-      #ffffff22 23px 26px,
-      transparent 27px 42px
-    ) 0 100% / 100% 45% no-repeat,
+      transparent 0 18px,
+      #a6f1e8 19px 22px,
+      transparent 23px 40px
+    ),
 
     linear-gradient(
       180deg,
-      #75d8ed 0%,
-      #a5e9e8 48%,
-      #40c4d7 55%,
-      #128eae 100%
+      #76d7ed 0%,
+      #a5e8df 42%,
+      #43c4d7 53%,
+      #087d9f 100%
     );
-
-  image-rendering: pixelated;
-}
-
-/* WOODEN DOCK AND FISHING ROD */
-
-body::after {
-  content: "";
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 34vh;
-  z-index: -1;
-  pointer-events: none;
-
-  background:
-    /* Fishing rod */
-    linear-gradient(
-      75deg,
-      transparent 48.8%,
-      #493328 49% 50%,
-      transparent 50.3%
-    ) 85% 100% / 180px 340px no-repeat,
-
-    /* Fishing line */
-    linear-gradient(
-      165deg,
-      transparent 49.5%,
-      #fff1ce 49.8% 50%,
-      transparent 50.3%
-    ) 80% 100% / 220px 270px no-repeat,
-
-    /* Dock planks */
-    repeating-linear-gradient(
-      0deg,
-      #98603d 0 24px,
-      #553a2e 25px 29px
-    );
-
-  background-position:
-    85% 100%,
-    80% 100%,
-    0 100%;
 
   background-size:
-    180px 340px,
-    220px 270px,
-    100% 105px;
+    100% 100%,
+    65px 15px,
+    35px 15px,
+    35px 15px,
+    75px 15px,
+    35px 15px,
+    35px 15px,
+    100% 45%,
+    100% 100%;
+
+  background-position:
+    center,
+    10% 17%,
+    13% 14%,
+    17% 17%,
+    65% 25%,
+    69% 22%,
+    73% 25%,
+    0 100%,
+    center;
 
   background-repeat:
     no-repeat,
     no-repeat,
-    repeat;
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    repeat,
+    no-repeat;
+
+  animation: oceanMotion 14s linear infinite;
 }
 
-/* HEADER */
+/* FLOATING WOODEN RAFT */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 1;
+  pointer-events: none;
 
-.header {
+  width: 180px;
+  height: 48px;
+
+  left: 50%;
+  top: 67%;
+
+  background:
+    linear-gradient(100deg, transparent 48%, #49352d 49% 51%, transparent 52%),
+    repeating-linear-gradient(
+      90deg,
+      #c58a50 0 22px,
+      #8d5937 23px 26px
+    );
+
+  border: 4px solid #70452f;
+  border-radius: 8px;
+
+  box-shadow:
+    0 10px 0 -4px #533a34,
+    0 20px 15px #073f6066;
+
+  animation: raftFloat 3s ease-in-out infinite;
+}
+
+/* CLOUDS AND WAVES MOVE */
+@keyframes oceanMotion {
+  0% {
+    background-position:
+      center,
+      10% 17%, 13% 14%, 17% 17%,
+      65% 25%, 69% 22%, 73% 25%,
+      0 100%,
+      center;
+  }
+
+  50% {
+    background-position:
+      center,
+      30% 17%, 33% 14%, 37% 17%,
+      85% 25%, 89% 22%, 93% 25%,
+      100px 100%,
+      center;
+  }
+
+  100% {
+    background-position:
+      center,
+      50% 17%, 53% 14%, 57% 17%,
+      105% 25%, 109% 22%, 113% 25%,
+      200px 100%,
+      center;
+  }
+}
+
+/* RAFT FLOATING */
+@keyframes raftFloat {
+  0%, 100% {
+    transform: translateX(-50%) translateY(0) rotate(-1deg);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-9px) rotate(1deg);
+  }
+}
+
+/* KEEP WEBSITE CONTENT ABOVE THE OCEAN */
+.header,
+main,
+.page {
   position: relative;
   z-index: 2;
+}
+
+.header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 25px 7%;
+  padding: 22px 6%;
 }
 
 .header h2 {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 19px;
-  color: #fff2cf;
-  text-shadow: 3px 3px #a65e50;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 18px;
+  color: #fff8df;
+  text-shadow: 3px 3px #397d91;
 }
 
 #userDisplay {
-  color: #fff7df;
   font-weight: 700;
-  font-size: 14px;
-  text-shadow: 1px 2px #31566b;
+  color: white;
 }
 
-/* MAIN CONTENT */
-
 main {
-  position: relative;
-  z-index: 1;
-  min-height: 78vh;
-  padding: 35px 20px 170px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 100%;
+  padding: 35px 18px;
 }
 
 .page {
-  width: 100%;
-  max-width: 650px;
+  max-width: 520px;
+  margin: 35px auto;
+  padding: 35px 25px;
   text-align: center;
-  animation: appear .45s ease;
+  background: #fff8e9;
+  border: 4px solid #fff;
+  border-radius: 18px;
+  box-shadow: 0 9px 0 #397d91;
 }
 
 .hidden {
   display: none !important;
 }
 
-@keyframes appear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+h1 {
+  font-family: 'Press Start 2P', cursive;
+  font-size: clamp(20px, 5vw, 32px);
+  line-height: 1.8;
+  color: #287b91;
+  margin-bottom: 18px;
 }
 
-/* HOMEPAGE */
-
-#homePage {
-  padding: 30px 20px;
-  border: 3px solid #fff1d080;
-  border-radius: 25px;
-  background: #244b6170;
-  backdrop-filter: blur(5px);
-  box-shadow: 0 12px 35px #26485a55;
+h2 {
+  margin-bottom: 15px;
 }
 
-#homePage h1 {
-  font-family: 'Press Start 2P', monospace;
-  font-size: clamp(24px, 5vw, 40px);
-  line-height: 1.7;
-  color: #fff1cf;
-  text-shadow: 4px 4px #a65e50;
-  margin-bottom: 12px;
+p {
+  line-height: 1.6;
+  margin-bottom: 20px;
 }
-
-#homePage p {
-  font-size: 17px;
-  font-weight: 600;
-  color: #fff5dc;
-  margin-bottom: 27px;
-}
-
-/* BUTTONS */
 
 button {
-  border: 3px solid #fff0cf;
+  width: 100%;
+  border: none;
   border-radius: 12px;
-  padding: 14px 23px;
-  margin: 7px;
+  padding: 15px 18px;
+  margin-top: 12px;
   font-family: 'Outfit', sans-serif;
+  font-size: 16px;
   font-weight: 800;
-  font-size: 14px;
-  letter-spacing: 1px;
-  color: white;
-  background: linear-gradient(180deg, #ee9a54, #c76b49);
-  box-shadow: 0 5px 0 #754334, 0 8px 15px #172c3b55;
   cursor: pointer;
-  transition: transform .2s, filter .2s, box-shadow .2s;
+  color: white;
+  background: #36a9c2;
+  box-shadow: 0 5px 0 #247b91;
+  transition: transform 0.15s, filter 0.15s;
 }
 
-button:hover:not(:disabled) {
-  transform: translateY(-3px);
-  filter: brightness(1.13);
+button:active {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 #247b91;
 }
 
-button:active:not(:disabled) {
-  transform: translateY(3px);
-  box-shadow: 0 2px 0 #754334;
+button:disabled {
+  cursor: not-allowed;
+  color: #999;
+  background: #d5d5d5;
+  box-shadow: 0 5px 0 #aaa;
 }
-
-/* PLAY */
 
 #playButton {
-  display: block;
-  width: min(100%, 320px);
-  margin: 20px auto 25px;
   padding: 20px;
-  font-family: 'Press Start 2P', monospace;
-  font-size: 19px;
-  color: #b8b8b8;
-  background: #666b73;
-  border-color: #c6c6c6;
-  box-shadow: 0 6px 0 #3e424a;
-}
-
-#playButton:disabled {
-  cursor: not-allowed;
-  filter: grayscale(.7);
-  opacity: .8;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 18px;
+  background: #b8b8b8;
+  box-shadow: 0 6px 0 #888;
 }
 
 #playButton.is-ready {
-  color: white;
-  background: linear-gradient(110deg, #ffad50, #fa6e75, #a45de5);
-  border-color: #fff0c6;
-  box-shadow:
-    0 6px 0 #713f79,
-    0 0 22px #ff9d73aa;
-  animation: playGlow 2s infinite alternate;
-}
-
-@keyframes playGlow {
-  from {
-    filter: brightness(1);
-  }
-  to {
-    filter: brightness(1.22);
-  }
-}
-
-/* FORMS */
-
-.page form {
-  width: 100%;
-  max-width: 430px;
-  margin: 25px auto 15px;
-  padding: 28px;
-  border: 3px solid #fff1d080;
-  border-radius: 22px;
-  background: #244b61d9;
-  box-shadow: 0 12px 35px #172c3b55;
-}
-
-.page h1 {
-  font-family: 'Press Start 2P', monospace;
-  font-size: 24px;
-  line-height: 1.6;
-  color: #fff1cf;
-  text-shadow: 3px 3px #a65e50;
+  background: linear-gradient(135deg, #ffb84d, #ff7e68);
+  box-shadow: 0 6px 0 #c75b4e;
 }
 
 input {
-  display: block;
   width: 100%;
-  padding: 15px;
-  margin-bottom: 14px;
-  border: 2px solid #e9d5ad;
+  padding: 14px;
+  margin: 8px 0;
+  border: 2px solid #b5dfe4;
   border-radius: 10px;
-  background: #fff7e8;
-  color: #513b32;
-  outline: none;
   font-family: 'Outfit', sans-serif;
-  font-size: 15px;
-}
-
-input::placeholder {
-  color: #967d70;
+  font-size: 16px;
+  outline: none;
 }
 
 input:focus {
-  border-color: #ffad50;
-  box-shadow: 0 0 0 3px #ffad5044;
+  border-color: #36a9c2;
 }
 
 form button {
-  width: 100%;
-  margin: 8px 0 0;
-}
-
-.page > button {
-  margin-top: 10px;
+  margin-top: 18px;
 }
 
 #registerMessage,
 #loginMessage,
 #forgotMessage {
-  min-height: 24px;
-  margin: 14px auto;
-  font-size: 14px;
+  margin-top: 15px;
   font-weight: 700;
-  overflow-wrap: anywhere;
 }
-
-/* WORLD PAGE */
-
-#worldPage {
-  padding: 35px 20px;
-  border: 3px solid #fff1d080;
-  border-radius: 24px;
-  background: #244b61d9;
-  box-shadow: 0 12px 35px #172c3b55;
-}
-
-#worldPage h1 {
-  color: #fff1cf;
-  font-family: 'Press Start 2P', monospace;
-  font-size: clamp(22px, 5vw, 36px);
-  line-height: 1.7;
-  text-shadow: 3px 3px #a65e50;
-}
-
-#worldPage p {
-  color: #fff5dc;
-  font-size: 17px;
-  margin: 15px 0;
-}
-
-/* MOBILE */
 
 @media (max-width: 600px) {
   .header {
-    padding: 20px 5%;
+    padding: 18px 5%;
   }
 
   .header h2 {
     font-size: 14px;
   }
 
-  #userDisplay {
-    font-size: 11px;
-  }
-
-  main {
-    padding: 25px 14px 145px;
-  }
-
-  #homePage {
-    padding: 25px 13px;
-  }
-
-  #homePage h1 {
-    font-size: 22px;
-  }
-
-  .page h1 {
-    font-size: 20px;
-  }
-
-  .page form {
-    padding: 20px 15px;
-  }
-
-  button {
-    font-size: 12px;
-    padding: 13px 17px;
-  }
-
-  #playButton {
-    font-size: 16px;
+  .page {
+    padding: 28px 18px;
   }
 }
