@@ -55,11 +55,13 @@ const playButton = document.getElementById("playButton");
 function showPage(pageId) {
     pages.forEach(page => {
         page.classList.remove("active");
+        page.classList.add("hidden");
     });
 
     const selectedPage = document.getElementById(pageId);
 
     if (selectedPage) {
+        selectedPage.classList.remove("hidden");
         selectedPage.classList.add("active");
     }
 }
@@ -1009,3 +1011,33 @@ showPage("homePage");
 updateUserInterface();
 
 console.log("NEXORA loaded successfully!");
+
+// Compatibility with the existing HTML buttons
+
+window.continueAsGuest = function () {
+    isGuest = true;
+    currentUser = null;
+    updateUserInterface();
+    showPage("homePage");
+};
+
+window.logout = async function () {
+    await supabaseClient.auth.signOut();
+
+    currentUser = null;
+    isGuest = false;
+    isInLobby = false;
+
+    if (lobbyScene) lobbyScene.classList.add("hidden");
+
+    if (worldScene) {
+        worldScene.style.opacity = "";
+        worldScene.style.visibility = "";
+    }
+
+    if (header) header.style.display = "";
+    if (main) main.style.display = "";
+
+    updateUserInterface();
+    showPage("homePage");
+};
