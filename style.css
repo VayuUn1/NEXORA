@@ -7,176 +7,325 @@
   padding: 0;
 }
 
+html,
 body {
-  min-height: 100vh;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  position: relative;
+  min-height: 100dvh;
   font-family: 'Outfit', sans-serif;
-  color: #25445b;
-  overflow-x: hidden;
-  background: #42bfd4;
+  color: #29485b;
+  background: #65cddd;
   isolation: isolate;
 }
 
-/* BEAUTIFUL SKY, GLOWING SUN AND OCEAN */
-body::before {
-  content: "";
+/* =========================
+   RPG WORLD
+========================= */
+
+.world-scene {
   position: fixed;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
-
-  background-image:
-    /* Sun glow */
-    radial-gradient(
-      circle at 82% 20%,
-      #fff9d9 0 34px,
-      #ffe7a0 35px 48px,
-      #ffdc8a66 49px 75px,
-      #ffdc8a22 76px 115px,
-      transparent 150px
-    ),
-
-    /* Seamless repeating pixel clouds */
-    linear-gradient(#fff9e9 0 0),
-    linear-gradient(#fff9e9 0 0),
-    linear-gradient(#fff9e9 0 0),
-    linear-gradient(#fff9e9 0 0),
-    linear-gradient(#fff9e9 0 0),
-    linear-gradient(#fff9e9 0 0),
-
-    /* Ocean highlights */
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 15px,
-      #b5fff1 16px 19px,
-      transparent 20px 38px
-    ),
-
-    /* Ocean depth */
+  background:
     linear-gradient(
       180deg,
-      #79d9e8 0%,
-      #a5e8df 38%,
-      #48c6d4 52%,
-      #159bb9 72%,
-      #086b91 100%
+      #75d5e8 0%,
+      #a6e9df 39%,
+      #61cbd4 49%,
+      #168eac 75%,
+      #075477 100%
     );
-
-  background-size:
-    100% 100%,
-    420px 120px,
-    420px 120px,
-    420px 120px,
-    420px 120px,
-    420px 120px,
-    420px 120px,
-    100% 45%,
-    100% 100%;
-
-  background-position:
-    center,
-    0 12%,
-    0 9%,
-    0 15%,
-    210px 23%,
-    210px 20%,
-    210px 26%,
-    0 100%,
-    center;
-
-  background-repeat:
-    no-repeat,
-    repeat-x,
-    repeat-x,
-    repeat-x,
-    repeat-x,
-    repeat-x,
-    repeat-x,
-    repeat,
-    no-repeat;
-
-  animation: skyAndSea 28s linear infinite;
 }
 
-/* FLOATING RAFT */
-body::after {
-  content: "";
-  position: fixed;
-  z-index: 1;
-  pointer-events: none;
+/* SUN */
 
-  width: 180px;
-  height: 48px;
-  left: 50%;
-  top: 67%;
-
-  background:
-    repeating-linear-gradient(
-      90deg,
-      #c58a50 0 22px,
-      #8d5937 23px 26px
-    );
-
-  border: 4px solid #70452f;
-  border-radius: 8px;
-
+.sun {
+  position: absolute;
+  width: 105px;
+  height: 105px;
+  top: 12%;
+  right: 13%;
+  border-radius: 50%;
+  background: #fff5c9;
   box-shadow:
-    0 7px 0 #68432f,
-    0 15px 0 -5px #3d332e,
-    0 23px 22px #063e6077,
-    0 0 25px #fff4bd33;
+    0 0 0 15px #ffe8a055,
+    0 0 35px 20px #ffe9a088,
+    0 0 90px 45px #ffdfa055;
+  animation: sunGlow 4s ease-in-out infinite alternate;
+}
 
+@keyframes sunGlow {
+  from {
+    box-shadow:
+      0 0 0 12px #ffe8a044,
+      0 0 30px 15px #ffe9a077,
+      0 0 75px 35px #ffdfa044;
+  }
+  to {
+    box-shadow:
+      0 0 0 20px #ffe8a066,
+      0 0 50px 25px #ffe9a099,
+      0 0 110px 55px #ffdfa066;
+  }
+}
+
+/* CLOUDS */
+
+.cloud {
+  position: absolute;
+  width: 130px;
+  height: 30px;
+  background: #fff9e9;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 5px 0 #b9dfe0);
+}
+
+.cloud span {
+  position: absolute;
+  display: block;
+  background: #fff9e9;
+}
+
+.cloud span:nth-child(1) {
+  width: 35px;
+  height: 20px;
+  left: 18px;
+  top: -15px;
+}
+
+.cloud span:nth-child(2) {
+  width: 42px;
+  height: 25px;
+  left: 48px;
+  top: -23px;
+}
+
+.cloud span:nth-child(3) {
+  width: 35px;
+  height: 18px;
+  left: 85px;
+  top: -12px;
+}
+
+.cloud-one {
+  top: 18%;
+  left: -150px;
+  animation: cloudTravel 42s linear infinite;
+}
+
+.cloud-two {
+  top: 30%;
+  left: -150px;
+  transform: scale(.75);
+  animation: cloudTravel 55s linear infinite;
+  animation-delay: -20s;
+}
+
+.cloud-three {
+  top: 12%;
+  left: -150px;
+  transform: scale(.55);
+  animation: cloudTravel 65s linear infinite;
+  animation-delay: -38s;
+}
+
+@keyframes cloudTravel {
+  from {
+    left: -170px;
+  }
+  to {
+    left: calc(100% + 170px);
+  }
+}
+
+/* DISTANT ISLANDS */
+
+.far-islands {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 39%;
+  height: 110px;
+  opacity: .7;
+  background:
+    linear-gradient(135deg, transparent 48%, #76b9a5 49% 70%, transparent 71%)
+      0 0 / 300px 110px repeat-x,
+    linear-gradient(45deg, transparent 48%, #6ba99c 49% 70%, transparent 71%)
+      130px 15px / 340px 100px repeat-x;
+}
+
+.near-islands {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 45%;
+  height: 75px;
+  opacity: .8;
+  background:
+    linear-gradient(145deg, transparent 48%, #468e83 49% 70%, transparent 71%)
+      0 0 / 390px 80px repeat-x;
+}
+
+/* OCEAN */
+
+.ocean {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 49%;
+  bottom: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      180deg,
+      #49c8d1 0%,
+      #168eac 45%,
+      #08658a 100%
+    );
+}
+
+.ocean::before,
+.ocean::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ocean::before {
+  opacity: .6;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 20px,
+    #b4fff0 21px 24px,
+    transparent 25px 48px
+  );
+  animation: waterMove 8s linear infinite;
+}
+
+.ocean::after {
+  opacity: .28;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 38px,
+    #e0fff5 39px 41px,
+    transparent 42px 70px
+  );
+  animation: waterMove 12s linear infinite reverse;
+}
+
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 18px;
+  left: -50%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0 35px,
+    #b8fff0 36px 55px,
+    transparent 56px 100px
+  );
+  opacity: .45;
+}
+
+.wave-one {
+  top: 15%;
+  animation: waveTravel 9s linear infinite;
+}
+
+.wave-two {
+  top: 42%;
+  opacity: .25;
+  animation: waveTravel 13s linear infinite reverse;
+}
+
+.wave-three {
+  top: 72%;
+  opacity: .2;
+  animation: waveTravel 16s linear infinite;
+}
+
+@keyframes waterMove {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 180px 0;
+  }
+}
+
+@keyframes waveTravel {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100px);
+  }
+}
+
+/* RAFT */
+
+.raft {
+  position: absolute;
+  z-index: 2;
+  width: 180px;
+  height: 50px;
+  left: 50%;
+  top: 65%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px;
+  border: 4px solid #70452f;
+  border-radius: 7px;
+  background: #a66c3d;
+  box-shadow:
+    0 8px 0 #50392f,
+    0 18px 20px #063e6077;
   animation: raftFloat 3s ease-in-out infinite;
 }
 
-/* CLOUDS MOVE EXACTLY ONE TILE PER LOOP */
-@keyframes skyAndSea {
-  from {
-    background-position:
-      center,
-      0 12%,
-      0 9%,
-      0 15%,
-      210px 23%,
-      210px 20%,
-      210px 26%,
-      0 100%,
-      center;
-  }
-
-  to {
-    background-position:
-      center,
-      -420px 12%,
-      -420px 9%,
-      -420px 15%,
-      -210px 23%,
-      -210px 20%,
-      -210px 26%,
-      -420px 100%,
-      center;
-  }
+.raft-plank {
+  width: 100%;
+  height: 8px;
+  background: #d29a5a;
+  border-bottom: 2px solid #805333;
 }
 
-/* RAFT FLOATING ON THE WATER */
+.raft-shadow {
+  position: absolute;
+  width: 150px;
+  height: 12px;
+  left: 10px;
+  bottom: -19px;
+  background: #073e6055;
+  filter: blur(7px);
+}
+
 @keyframes raftFloat {
   0%, 100% {
     transform: translateX(-50%) translateY(0) rotate(-1deg);
   }
-
   50% {
     transform: translateX(-50%) translateY(-9px) rotate(1deg);
   }
 }
 
-/* WEBSITE CONTENT */
-.header,
-main,
-.page {
-  position: relative;
-  z-index: 2;
-}
+/* =========================
+   WEBSITE UI
+========================= */
 
 .header {
+  position: relative;
+  z-index: 3;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -191,26 +340,28 @@ main,
 }
 
 #userDisplay {
-  font-weight: 700;
   color: white;
-  text-shadow: 1px 2px 3px #23677c;
+  font-weight: 800;
+  text-shadow: 1px 2px 4px #23677c;
 }
 
 main {
+  position: relative;
+  z-index: 3;
   width: 100%;
-  padding: 35px 18px;
+  padding: 15px 18px;
 }
 
 .page {
-  max-width: 520px;
-  margin: 35px auto;
-  padding: 35px 25px;
+  width: min(520px, 94vw);
+  max-height: calc(100dvh - 110px);
+  overflow-y: auto;
+  margin: 20px auto;
+  padding: 30px 25px;
   text-align: center;
-
   background: #fff8e9;
-  border: 4px solid #fff;
+  border: 4px solid white;
   border-radius: 18px;
-
   box-shadow:
     0 9px 0 #397d91,
     0 18px 35px #164d6255;
@@ -220,21 +371,35 @@ main {
   display: none !important;
 }
 
+.small-star {
+  color: #efa94c;
+  font-size: 23px;
+  margin-bottom: 17px;
+}
+
+.eyebrow {
+  color: #56a8ae;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
 h1 {
   font-family: 'Press Start 2P', cursive;
-  font-size: clamp(20px, 5vw, 32px);
+  font-size: clamp(17px, 4vw, 25px);
   line-height: 1.8;
   color: #287b91;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
-h2 {
-  margin-bottom: 15px;
-}
-
-p {
+.page > p:not(.eyebrow):not(.message) {
   line-height: 1.6;
-  margin-bottom: 20px;
+  margin-bottom: 17px;
+}
+
+.description {
+  color: #64808a;
 }
 
 button {
@@ -243,24 +408,21 @@ button {
   border-radius: 12px;
   padding: 15px 18px;
   margin-top: 12px;
-
   font-family: 'Outfit', sans-serif;
   font-size: 16px;
   font-weight: 800;
-
   cursor: pointer;
   color: white;
   background: #36a9c2;
-
   box-shadow: 0 5px 0 #247b91;
-  transition: transform 0.15s, filter 0.15s;
+  transition: transform .15s, filter .15s;
 }
 
 button:hover:not(:disabled) {
-  filter: brightness(1.1);
+  filter: brightness(1.08);
 }
 
-button:active {
+button:active:not(:disabled) {
   transform: translateY(4px);
   box-shadow: 0 1px 0 #247b91;
 }
@@ -275,7 +437,7 @@ button:disabled {
 #playButton {
   padding: 20px;
   font-family: 'Press Start 2P', cursive;
-  font-size: 18px;
+  font-size: 17px;
   background: #b8b8b8;
   box-shadow: 0 6px 0 #888;
 }
@@ -285,32 +447,155 @@ button:disabled {
   box-shadow: 0 6px 0 #c75b4e;
 }
 
+.secondary-button {
+  background: #53b8c6;
+  box-shadow: 0 5px 0 #318795;
+}
+
+.guest-button {
+  background: #8d9eaa;
+  box-shadow: 0 5px 0 #617681;
+}
+
+.text-button {
+  background: transparent;
+  color: #39899a;
+  box-shadow: none;
+  font-size: 14px;
+}
+
+.text-button:hover {
+  text-decoration: underline;
+}
+
 input {
+  display: block;
   width: 100%;
   padding: 14px;
-  margin: 8px 0;
-
+  margin: 9px 0;
   border: 2px solid #b5dfe4;
   border-radius: 10px;
-
   font-family: 'Outfit', sans-serif;
   font-size: 16px;
   outline: none;
+  background: white;
 }
 
 input:focus {
   border-color: #36a9c2;
 }
 
-form button {
-  margin-top: 18px;
+.message {
+  min-height: 20px;
+  margin-top: 14px;
+  font-weight: 700;
+  font-size: 14px;
 }
 
-#registerMessage,
-#loginMessage,
-#forgotMessage {
-  margin-top: 15px;
-  font-weight: 700;
+/* =========================
+   DRAGGABLE FISHING ROD
+========================= */
+
+#magicRod {
+  position: fixed;
+  z-index: 5;
+  left: 72%;
+  top: 58%;
+  width: 105px;
+  height: 95px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  transform-origin: center;
+  filter: drop-shadow(3px 5px 2px #123d4b66);
+  transition: filter .5s ease;
+}
+
+#magicRod:active {
+  cursor: grabbing;
+}
+
+.rod-stick {
+  position: absolute;
+  width: 8px;
+  height: 82px;
+  left: 46px;
+  top: 3px;
+  background: #75452f;
+  border: 2px solid #432e2a;
+  transform: rotate(35deg);
+  transform-origin: bottom center;
+}
+
+.rod-grip {
+  position: absolute;
+  width: 13px;
+  height: 24px;
+  left: 65px;
+  top: 66px;
+  background: #d29a55;
+  border: 2px solid #70452f;
+  transform: rotate(35deg);
+}
+
+.rod-line {
+  position: absolute;
+  width: 2px;
+  height: 43px;
+  left: 84px;
+  top: 34px;
+  background: #fff8df;
+  transform: rotate(-10deg);
+}
+
+.rod-bobber {
+  position: absolute;
+  left: 77px;
+  top: 72px;
+  width: 12px;
+  height: 17px;
+  background: linear-gradient(#ff665d 0 50%, white 50%);
+  border: 2px solid #70452f;
+  border-radius: 3px;
+}
+
+/* PARTICLES */
+
+.pixel-particle,
+.water-particle {
+  position: fixed;
+  z-index: 7;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  animation: particleBurst .7s ease-out forwards;
+}
+
+.pixel-particle {
+  background: #fff0a8;
+  box-shadow: 0 0 5px #ffe8a0;
+}
+
+.water-particle {
+  background: #d5fff6;
+  box-shadow: 0 0 8px #c7fff5;
+}
+
+@keyframes particleBurst {
+  to {
+    transform: translate(var(--dx), var(--dy)) scale(0);
+    opacity: 0;
+  }
+}
+
+#magicRod.edge-hit {
+  animation: edgeShake .2s ease;
+}
+
+@keyframes edgeShake {
+  0%, 100% { rotate: 0deg; }
+  30% { rotate: -9deg; }
+  70% { rotate: 9deg; }
 }
 
 @media (max-width: 600px) {
@@ -323,13 +608,22 @@ form button {
   }
 
   .page {
-    padding: 28px 18px;
+    padding: 25px 18px;
+  }
+
+  .sun {
+    width: 75px;
+    height: 75px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::before,
-  body::after {
+  .sun,
+  .cloud,
+  .ocean::before,
+  .ocean::after,
+  .wave,
+  .raft {
     animation: none;
   }
 }
