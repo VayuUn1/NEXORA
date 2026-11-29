@@ -662,3 +662,18 @@ main {
 #magicRod:active {
   cursor: grabbing;
 }
+
+/* PHYSICS ROD */
+
+#magicRod {
+  transform-origin: center center;
+  will-change: left, top, transform;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#magicRod:active {
+  cursor: grabbing;
+}
