@@ -1,21 +1,14 @@
 
-// ==========================================
-// NEXORA — SUPABASE CONNECTION
-// ==========================================
-
 const SUPABASE_URL = "https://keidqrpeoxpigqfxlhpn.supabase.co";
-
-const SUPABASE_PUBLISHABLE_KEY =
-  "sb_publishable_5aRfplz-MkM8P9xxWkhtEg_2Ailtrtq";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_5aRfplz-MkM8P9xxWkhtEg_2Ailtrtq";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_PUBLISHABLE_KEY
 );
 
-// ==========================================
-// PAGE NAVIGATION
-// ==========================================
+let currentUser = null;
+let isGuest = false;
 
 function showPage(pageId) {
   document.querySelectorAll(".page").forEach(page => {
@@ -25,43 +18,28 @@ function showPage(pageId) {
   document.getElementById(pageId).classList.remove("hidden");
 }
 
-function setMessage(elementId, message, color = "") {
-  const element = document.getElementById(elementId);
+function setMessage(id, message, color = "") {
+  const element = document.getElementById(id);
   element.textContent = message;
   element.style.color = color;
 }
-
-// ==========================================
-// ACCOUNT DISPLAY
-// ==========================================
-
-let currentUser = null;
-let isGuest = false;
 
 function updateAccountDisplay() {
   const playButton = document.getElementById("playButton");
   const userDisplay = document.getElementById("userDisplay");
 
+  playButton.disabled = !currentUser;
+  playButton.classList.toggle("is-ready", !!currentUser);
+
   if (currentUser) {
-    playButton.disabled = false;
-    playButton.style.opacity = "1";
-    playButton.style.cursor = "pointer";
-
     userDisplay.textContent =
-      "Logged in as " +
-      (currentUser.user_metadata?.username || currentUser.email);
+      "✦ " + (currentUser.user_metadata?.username || currentUser.email);
   } else {
-    playButton.disabled = true;
-    playButton.style.opacity = "0.5";
-    playButton.style.cursor = "not-allowed";
-
     userDisplay.textContent = isGuest ? "Guest" : "";
   }
 }
 
-// ==========================================
 // REGISTER
-// ==========================================
 
 document.getElementById("registerForm").addEventListener("submit", async function(event) {
   event.preventDefault();
@@ -74,16 +52,12 @@ document.getElementById("registerForm").addEventListener("submit", async functio
   setMessage("registerMessage", "Creating your account...");
 
   if (!/^[a-z0-9_]{3,20}$/.test(username)) {
-    setMessage(
-      "registerMessage",
-      "Username must be 3–20 characters using letters, numbers, or underscores.",
-      "red"
-    );
+    setMessage("registerMessage", "Username must be 3–20 characters: letters, numbers or underscores.", "red");
     return;
   }
 
   if (password.length < 8) {
-    setMessage("registerMessage", "Password must be at least 8 characters.", "red");
+    setMessage("registerMessage", "Password must have at least 8 characters.", "red");
     return;
   }
 
@@ -93,7 +67,6 @@ document.getElementById("registerForm").addEventListener("submit", async functio
   }
 
   try {
-    // Check whether username is available
     const { data: available, error: checkError } =
       await supabaseClient.rpc("is_username_available", {
         check_username: username
@@ -106,50 +79,37 @@ document.getElementById("registerForm").addEventListener("submit", async functio
       return;
     }
 
-    // Create account
     const { data, error } = await supabaseClient.auth.signUp({
-      email: email,
-      password: password,
+      email,
+      password,
       options: {
-        data: {
-          username: username
-        }
+        data: { username }
       }
     });
 
     if (error) throw error;
 
-    if (data.session) {
-      currentUser = data.user;
-      isGuest = false;
-      updateAccountDisplay();
-
-      setMessage("registerMessage", "Account created successfully!", "green");
-
-      await loadProfile();
-      showPage("worldPage");
-    } else {
-      setMessage(
-        "registerMessage",
-        "Account created! Check your email to confirm your account before logging in.",
-        "green"
-      );
+    if (!data.session || !data.user) {
+      setMessage("registerMessage", "Account created, but no login session was returned. Please try logging in.", "orange");
+      return;
     }
+
+    currentUser = data.user;
+    isGuest = false;
+
+    await loadProfile();
+    updateAccountDisplay();
+
+    // Return to homepage instead of opening the world page
+    showPage("homePage");
 
   } catch (error) {
     console.error("Registration error:", error);
-
-    setMessage(
-      "registerMessage",
-      "Registration failed. Your email or username may already be in use. Please try again.",
-      "red"
-    );
+    setMessage("registerMessage", "Registration failed. Your email or username may already be in use.", "red");
   }
 });
 
-// ==========================================
 // LOGIN
-// ==========================================
 
 document.getElementById("loginForm").addEventListener("submit", async function(event) {
   event.preventDefault();
@@ -161,8 +121,8 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
 
   try {
     const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: password
+      email,
+      password
     });
 
     if (error) throw error;
@@ -170,25 +130,19 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
     currentUser = data.user;
     isGuest = false;
 
-    updateAccountDisplay();
     await loadProfile();
+    updateAccountDisplay();
 
-    showPage("worldPage");
+    // Return to homepage instead of opening the world page
+    showPage("homePage");
 
   } catch (error) {
     console.error("Login error:", error);
-
-    setMessage(
-      "loginMessage",
-      "Invalid email or password. Please try again.",
-      "red"
-    );
+    setMessage("loginMessage", "Invalid email or password.", "red");
   }
 });
 
-// ==========================================
 // LOAD PROFILE
-// ==========================================
 
 async function loadProfile() {
   if (!currentUser) return;
@@ -199,9 +153,7 @@ async function loadProfile() {
     .eq("id", currentUser.id)
     .maybeSingle();
 
-  if (error) {
-    console.error("Profile loading error:", error);
-  }
+  if (error) console.error("Profile error:", error);
 
   const username =
     data?.username ||
@@ -209,15 +161,12 @@ async function loadProfile() {
     currentUser.email;
 
   document.getElementById("welcomeMessage").textContent =
-    "Welcome, " + username + "!";
-
-  document.getElementById("userDisplay").textContent =
-    "Logged in as " + username;
+    "Welcome, " + username + "! Your adventure awaits.";
+  
+  document.getElementById("userDisplay").textContent = "✦ " + username;
 }
 
-// ==========================================
 // FORGOT PASSWORD
-// ==========================================
 
 document.getElementById("forgotForm").addEventListener("submit", async function(event) {
   event.preventDefault();
@@ -233,26 +182,15 @@ document.getElementById("forgotForm").addEventListener("submit", async function(
 
     if (error) throw error;
 
-    setMessage(
-      "forgotMessage",
-      "If the email is registered, a password reset email will be sent.",
-      "green"
-    );
+    setMessage("forgotMessage", "If the email is registered, a reset email will be sent.", "green");
 
   } catch (error) {
-    console.error("Password reset error:", error);
-
-    setMessage(
-      "forgotMessage",
-      "Could not send reset email. Please try again later.",
-      "red"
-    );
+    console.error(error);
+    setMessage("forgotMessage", "Could not send reset email. Please try again.", "red");
   }
 });
 
-// ==========================================
 // GUEST MODE
-// ==========================================
 
 function continueAsGuest() {
   currentUser = null;
@@ -261,14 +199,12 @@ function continueAsGuest() {
   updateAccountDisplay();
 
   document.getElementById("welcomeMessage").textContent =
-    "Welcome, Guest! Explore NEXORA.";
+    "Welcome, Guest! Your adventure awaits.";
 
   showPage("worldPage");
 }
 
-// ==========================================
 // PLAY
-// ==========================================
 
 document.getElementById("playButton").addEventListener("click", function() {
   if (currentUser) {
@@ -276,16 +212,13 @@ document.getElementById("playButton").addEventListener("click", function() {
   }
 });
 
-// ==========================================
 // LOGOUT
-// ==========================================
 
 async function logout() {
   if (currentUser) {
     const { error } = await supabaseClient.auth.signOut();
 
     if (error) {
-      console.error("Logout error:", error);
       alert("Could not log out. Please try again.");
       return;
     }
@@ -298,15 +231,13 @@ async function logout() {
   showPage("homePage");
 }
 
-// ==========================================
-// RESTORE EXISTING LOGIN SESSION
-// ==========================================
+// RESTORE SESSION
 
 async function initializeNexora() {
   const { data, error } = await supabaseClient.auth.getSession();
 
   if (error) {
-    console.error("Session error:", error);
+    console.error(error);
     return;
   }
 
@@ -317,10 +248,10 @@ async function initializeNexora() {
 
   if (currentUser) {
     await loadProfile();
-    showPage("worldPage");
-  } else {
-    showPage("homePage");
   }
+
+  // Always start on the homepage
+  showPage("homePage");
 }
 
 initializeNexora();
