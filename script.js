@@ -1035,4 +1035,3 @@ window.logout = async function () {
     updateUserInterface();
     showPage("homePage");
 };
-<script src="script.js?v=2"></script>
