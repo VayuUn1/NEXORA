@@ -12,11 +12,11 @@ body {
   font-family: 'Outfit', sans-serif;
   color: #25445b;
   overflow-x: hidden;
-  background: #55c7dc;
+  background: #42bfd4;
   isolation: isolate;
 }
 
-/* SKY, CLOUDS AND MOVING OCEAN */
+/* BEAUTIFUL SKY, GLOWING SUN AND OCEAN */
 body::before {
   content: "";
   position: fixed;
@@ -24,69 +24,80 @@ body::before {
   z-index: 0;
   pointer-events: none;
 
-  background:
-    radial-gradient(circle at 82% 20%, #ffe8a3 0 48px, transparent 50px),
-
-    linear-gradient(#fff8e5 0 0) 10% 17% / 65px 15px no-repeat,
-    linear-gradient(#fff8e5 0 0) 13% 14% / 35px 15px no-repeat,
-    linear-gradient(#fff8e5 0 0) 17% 17% / 35px 15px no-repeat,
-
-    linear-gradient(#fff8e5 0 0) 65% 25% / 75px 15px no-repeat,
-    linear-gradient(#fff8e5 0 0) 69% 22% / 35px 15px no-repeat,
-    linear-gradient(#fff8e5 0 0) 73% 25% / 35px 15px no-repeat,
-
-    repeating-linear-gradient(
-      0deg,
-      transparent 0 18px,
-      #a6f1e8 19px 22px,
-      transparent 23px 40px
+  background-image:
+    /* Sun glow */
+    radial-gradient(
+      circle at 82% 20%,
+      #fff9d9 0 34px,
+      #ffe7a0 35px 48px,
+      #ffdc8a66 49px 75px,
+      #ffdc8a22 76px 115px,
+      transparent 150px
     ),
 
+    /* Seamless repeating pixel clouds */
+    linear-gradient(#fff9e9 0 0),
+    linear-gradient(#fff9e9 0 0),
+    linear-gradient(#fff9e9 0 0),
+    linear-gradient(#fff9e9 0 0),
+    linear-gradient(#fff9e9 0 0),
+    linear-gradient(#fff9e9 0 0),
+
+    /* Ocean highlights */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 15px,
+      #b5fff1 16px 19px,
+      transparent 20px 38px
+    ),
+
+    /* Ocean depth */
     linear-gradient(
       180deg,
-      #76d7ed 0%,
-      #a5e8df 42%,
-      #43c4d7 53%,
-      #087d9f 100%
+      #79d9e8 0%,
+      #a5e8df 38%,
+      #48c6d4 52%,
+      #159bb9 72%,
+      #086b91 100%
     );
 
   background-size:
     100% 100%,
-    65px 15px,
-    35px 15px,
-    35px 15px,
-    75px 15px,
-    35px 15px,
-    35px 15px,
+    420px 120px,
+    420px 120px,
+    420px 120px,
+    420px 120px,
+    420px 120px,
+    420px 120px,
     100% 45%,
     100% 100%;
 
   background-position:
     center,
-    10% 17%,
-    13% 14%,
-    17% 17%,
-    65% 25%,
-    69% 22%,
-    73% 25%,
+    0 12%,
+    0 9%,
+    0 15%,
+    210px 23%,
+    210px 20%,
+    210px 26%,
     0 100%,
     center;
 
   background-repeat:
     no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
-    no-repeat,
+    repeat-x,
+    repeat-x,
+    repeat-x,
+    repeat-x,
+    repeat-x,
+    repeat-x,
     repeat,
     no-repeat;
 
-  animation: oceanMotion 14s linear infinite;
+  animation: skyAndSea 28s linear infinite;
 }
 
-/* FLOATING WOODEN RAFT */
+/* FLOATING RAFT */
 body::after {
   content: "";
   position: fixed;
@@ -95,12 +106,10 @@ body::after {
 
   width: 180px;
   height: 48px;
-
   left: 50%;
   top: 67%;
 
   background:
-    linear-gradient(100deg, transparent 48%, #49352d 49% 51%, transparent 52%),
     repeating-linear-gradient(
       90deg,
       #c58a50 0 22px,
@@ -111,43 +120,44 @@ body::after {
   border-radius: 8px;
 
   box-shadow:
-    0 10px 0 -4px #533a34,
-    0 20px 15px #073f6066;
+    0 7px 0 #68432f,
+    0 15px 0 -5px #3d332e,
+    0 23px 22px #063e6077,
+    0 0 25px #fff4bd33;
 
   animation: raftFloat 3s ease-in-out infinite;
 }
 
-/* CLOUDS AND WAVES MOVE */
-@keyframes oceanMotion {
-  0% {
+/* CLOUDS MOVE EXACTLY ONE TILE PER LOOP */
+@keyframes skyAndSea {
+  from {
     background-position:
       center,
-      10% 17%, 13% 14%, 17% 17%,
-      65% 25%, 69% 22%, 73% 25%,
+      0 12%,
+      0 9%,
+      0 15%,
+      210px 23%,
+      210px 20%,
+      210px 26%,
       0 100%,
       center;
   }
 
-  50% {
+  to {
     background-position:
       center,
-      30% 17%, 33% 14%, 37% 17%,
-      85% 25%, 89% 22%, 93% 25%,
-      100px 100%,
-      center;
-  }
-
-  100% {
-    background-position:
-      center,
-      50% 17%, 53% 14%, 57% 17%,
-      105% 25%, 109% 22%, 113% 25%,
-      200px 100%,
+      -420px 12%,
+      -420px 9%,
+      -420px 15%,
+      -210px 23%,
+      -210px 20%,
+      -210px 26%,
+      -420px 100%,
       center;
   }
 }
 
-/* RAFT FLOATING */
+/* RAFT FLOATING ON THE WATER */
 @keyframes raftFloat {
   0%, 100% {
     transform: translateX(-50%) translateY(0) rotate(-1deg);
@@ -158,7 +168,7 @@ body::after {
   }
 }
 
-/* KEEP WEBSITE CONTENT ABOVE THE OCEAN */
+/* WEBSITE CONTENT */
 .header,
 main,
 .page {
@@ -183,6 +193,7 @@ main,
 #userDisplay {
   font-weight: 700;
   color: white;
+  text-shadow: 1px 2px 3px #23677c;
 }
 
 main {
@@ -195,10 +206,14 @@ main {
   margin: 35px auto;
   padding: 35px 25px;
   text-align: center;
+
   background: #fff8e9;
   border: 4px solid #fff;
   border-radius: 18px;
-  box-shadow: 0 9px 0 #397d91;
+
+  box-shadow:
+    0 9px 0 #397d91,
+    0 18px 35px #164d6255;
 }
 
 .hidden {
@@ -228,14 +243,21 @@ button {
   border-radius: 12px;
   padding: 15px 18px;
   margin-top: 12px;
+
   font-family: 'Outfit', sans-serif;
   font-size: 16px;
   font-weight: 800;
+
   cursor: pointer;
   color: white;
   background: #36a9c2;
+
   box-shadow: 0 5px 0 #247b91;
   transition: transform 0.15s, filter 0.15s;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.1);
 }
 
 button:active {
@@ -259,7 +281,7 @@ button:disabled {
 }
 
 #playButton.is-ready {
-  background: linear-gradient(135deg, #ffb84d, #ff7e68);
+  background: linear-gradient(135deg, #ffbd52, #ff806c);
   box-shadow: 0 6px 0 #c75b4e;
 }
 
@@ -267,8 +289,10 @@ input {
   width: 100%;
   padding: 14px;
   margin: 8px 0;
+
   border: 2px solid #b5dfe4;
   border-radius: 10px;
+
   font-family: 'Outfit', sans-serif;
   font-size: 16px;
   outline: none;
@@ -300,5 +324,12 @@ form button {
 
   .page {
     padding: 28px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
   }
 }
