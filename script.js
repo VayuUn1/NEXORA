@@ -1,148 +1,326 @@
 
-// =====================================
-// NEXORA - Website interactions
-// =====================================
+// ==========================================
+// NEXORA — SUPABASE CONNECTION
+// ==========================================
 
-// Demo account state
-let currentUser = null;
+const SUPABASE_URL = "https://keidqrpeoxpigqfxlhpn.supabase.co";
 
-// Navigate between pages
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_5aRfplz-MkM8P9xxWkhtEg_2Ailtrtq";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+// ==========================================
+// PAGE NAVIGATION
+// ==========================================
+
 function showPage(pageId) {
   document.querySelectorAll(".page").forEach(page => {
-    page.classList.remove("active");
+    page.classList.add("hidden");
   });
 
-  const selectedPage = document.getElementById(pageId);
-
-  if (selectedPage) {
-    selectedPage.classList.add("active");
-  }
-
-  window.scrollTo(0, 0);
+  document.getElementById(pageId).classList.remove("hidden");
 }
 
-// Password visibility
-function togglePassword(inputId, button) {
-  const input = document.getElementById(inputId);
-
-  if (!input) return;
-
-  if (input.type === "password") {
-    input.type = "text";
-    button.textContent = "Hide";
-  } else {
-    input.type = "password";
-    button.textContent = "Show";
-  }
+function setMessage(elementId, message, color = "") {
+  const element = document.getElementById(elementId);
+  element.textContent = message;
+  element.style.color = color;
 }
 
-// Update PLAY button
-function updatePlayButton() {
+// ==========================================
+// ACCOUNT DISPLAY
+// ==========================================
+
+let currentUser = null;
+let isGuest = false;
+
+function updateAccountDisplay() {
   const playButton = document.getElementById("playButton");
-  const playMessage = document.getElementById("playMessage");
-
-  if (!playButton || !playMessage) return;
+  const userDisplay = document.getElementById("userDisplay");
 
   if (currentUser) {
     playButton.disabled = false;
-    playMessage.textContent =
-      "Your adventure is ready. Let's play!";
+    playButton.style.opacity = "1";
+    playButton.style.cursor = "pointer";
+
+    userDisplay.textContent =
+      "Logged in as " +
+      (currentUser.user_metadata?.username || currentUser.email);
   } else {
     playButton.disabled = true;
-    playMessage.textContent =
-      "Login or register to unlock your world.";
+    playButton.style.opacity = "0.5";
+    playButton.style.cursor = "not-allowed";
+
+    userDisplay.textContent = isGuest ? "Guest" : "";
   }
 }
 
-// Register account (DEMO ONLY)
-function register(event) {
+// ==========================================
+// REGISTER
+// ==========================================
+
+document.getElementById("registerForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const email = document.getElementById("regEmail").value.trim();
-  const name = document.getElementById("regName").value.trim();
-  const password = document.getElementById("regPassword").value;
-  const confirmPassword =
-    document.getElementById("confirmPassword").value;
+  const email = document.getElementById("registerEmail").value.trim();
+  const username = document.getElementById("registerUsername").value.trim().toLowerCase();
+  const password = document.getElementById("registerPassword").value;
+  const confirmPassword = document.getElementById("confirmPassword").value;
 
-  if (password !== confirmPassword) {
-    alert("Your passwords do not match!");
+  setMessage("registerMessage", "Creating your account...");
+
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) {
+    setMessage(
+      "registerMessage",
+      "Username must be 3–20 characters using letters, numbers, or underscores.",
+      "red"
+    );
     return;
   }
 
   if (password.length < 8) {
-    alert("Please use at least 8 characters for your password.");
+    setMessage("registerMessage", "Password must be at least 8 characters.", "red");
     return;
   }
 
-  // Temporary demo session.
-  // This does NOT create a real account.
-  currentUser = {
-    name: name,
-    email: email
-  };
+  if (password !== confirmPassword) {
+    setMessage("registerMessage", "Passwords do not match.", "red");
+    return;
+  }
 
-  alert("Welcome to NEXORA, " + name + "!");
+  try {
+    // Check whether username is available
+    const { data: available, error: checkError } =
+      await supabaseClient.rpc("is_username_available", {
+        check_username: username
+      });
 
-  updatePlayButton();
-  showPage("home");
-}
+    if (checkError) throw checkError;
 
-// Login (DEMO ONLY)
-function login(event) {
+    if (!available) {
+      setMessage("registerMessage", "That username is already taken!", "red");
+      return;
+    }
+
+    // Create account
+    const { data, error } = await supabaseClient.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        data: {
+          username: username
+        }
+      }
+    });
+
+    if (error) throw error;
+
+    if (data.session) {
+      currentUser = data.user;
+      isGuest = false;
+      updateAccountDisplay();
+
+      setMessage("registerMessage", "Account created successfully!", "green");
+
+      await loadProfile();
+      showPage("worldPage");
+    } else {
+      setMessage(
+        "registerMessage",
+        "Account created! Check your email to confirm your account before logging in.",
+        "green"
+      );
+    }
+
+  } catch (error) {
+    console.error("Registration error:", error);
+
+    setMessage(
+      "registerMessage",
+      "Registration failed. Your email or username may already be in use. Please try again.",
+      "red"
+    );
+  }
+});
+
+// ==========================================
+// LOGIN
+// ==========================================
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const name = document.getElementById("loginName").value.trim();
   const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
 
-  // Temporary demo session.
-  // No real password authentication yet.
-  currentUser = {
-    name: name,
-    email: email
-  };
+  setMessage("loginMessage", "Logging in...");
 
-  alert("Welcome back, " + name + "!");
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
 
-  updatePlayButton();
-  showPage("home");
+    if (error) throw error;
+
+    currentUser = data.user;
+    isGuest = false;
+
+    updateAccountDisplay();
+    await loadProfile();
+
+    showPage("worldPage");
+
+  } catch (error) {
+    console.error("Login error:", error);
+
+    setMessage(
+      "loginMessage",
+      "Invalid email or password. Please try again.",
+      "red"
+    );
+  }
+});
+
+// ==========================================
+// LOAD PROFILE
+// ==========================================
+
+async function loadProfile() {
+  if (!currentUser) return;
+
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select("username")
+    .eq("id", currentUser.id)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Profile loading error:", error);
+  }
+
+  const username =
+    data?.username ||
+    currentUser.user_metadata?.username ||
+    currentUser.email;
+
+  document.getElementById("welcomeMessage").textContent =
+    "Welcome, " + username + "!";
+
+  document.getElementById("userDisplay").textContent =
+    "Logged in as " + username;
 }
 
-// Guest access
-function playGuest() {
+// ==========================================
+// FORGOT PASSWORD
+// ==========================================
+
+document.getElementById("forgotForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("forgotEmail").value.trim();
+
+  setMessage("forgotMessage", "Sending reset email...");
+
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin
+    });
+
+    if (error) throw error;
+
+    setMessage(
+      "forgotMessage",
+      "If the email is registered, a password reset email will be sent.",
+      "green"
+    );
+
+  } catch (error) {
+    console.error("Password reset error:", error);
+
+    setMessage(
+      "forgotMessage",
+      "Could not send reset email. Please try again later.",
+      "red"
+    );
+  }
+});
+
+// ==========================================
+// GUEST MODE
+// ==========================================
+
+function continueAsGuest() {
   currentUser = null;
+  isGuest = true;
 
-  const welcomeName = document.getElementById("welcomeName");
+  updateAccountDisplay();
 
-  welcomeName.textContent =
-    "You're exploring NEXORA as a guest. Some features are restricted.";
+  document.getElementById("welcomeMessage").textContent =
+    "Welcome, Guest! Explore NEXORA.";
 
-  showPage("world");
+  showPage("worldPage");
 }
 
-// Play
-function playGame() {
-  if (!currentUser) {
-    alert("Please login or register first!");
+// ==========================================
+// PLAY
+// ==========================================
+
+document.getElementById("playButton").addEventListener("click", function() {
+  if (currentUser) {
+    showPage("worldPage");
+  }
+});
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+async function logout() {
+  if (currentUser) {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+      console.error("Logout error:", error);
+      alert("Could not log out. Please try again.");
+      return;
+    }
+  }
+
+  currentUser = null;
+  isGuest = false;
+
+  updateAccountDisplay();
+  showPage("homePage");
+}
+
+// ==========================================
+// RESTORE EXISTING LOGIN SESSION
+// ==========================================
+
+async function initializeNexora() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error) {
+    console.error("Session error:", error);
     return;
   }
 
-  const welcomeName = document.getElementById("welcomeName");
+  currentUser = data.session?.user || null;
+  isGuest = false;
 
-  welcomeName.textContent =
-    "Welcome, " + currentUser.name + "! Your adventure begins now.";
+  updateAccountDisplay();
 
-  showPage("world");
+  if (currentUser) {
+    await loadProfile();
+    showPage("worldPage");
+  } else {
+    showPage("homePage");
+  }
 }
 
-// Forgot password (DEMO ONLY)
-function forgotPassword(event) {
-  event.preventDefault();
-
-  alert(
-    "Password recovery is not connected yet. " +
-    "We'll add secure email verification later!"
-  );
-}
-
-// Initial setup
-updatePlayButton();
+initializeNexora();
