@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXORA — A World That Grows With You</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">NEXORA<span>.</span></div>
+    <div class="nav-buttons">
+      <button class="nav-btn" onclick="showPage('login')">LOGIN</button>
+      <button class="nav-btn register-btn" onclick="showPage('register')">REGISTER</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <div class="hero">
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+
+        <div class="hero-content">
+          <div class="tag">✦ YOUR WORLD STARTS HERE ✦</div>
+          <h1>WELCOME TO<br><span>NEXORA</span></h1>
+          <p>A world that grows with you.</p>
+
+          <button id="playButton" class="play-btn" disabled
+            onclick="playGame()">PLAY <span>➜</span></button>
+
+          <p id="playMessage" class="play-message">
+            Login or register to unlock your world.
+          </p>
+
+          <button class="guest-btn" onclick="playGuest()">
+            CONTINUE AS GUEST
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="register" class="page">
+      <div class="auth-card">
+        <button class="back-btn" onclick="showPage('home')">← BACK</button>
+        <h2>Create your account</h2>
+        <p>Start building your own world.</p>
+
+        <form onsubmit="register(event)">
+          <label>Email</label>
+          <input id="regEmail" type="email" placeholder="Your email" required>
+
+          <label>Name</label>
+          <input id="regName" type="text" placeholder="Your username" required>
+
+          <label>Password</label>
+          <div class="password-wrap">
+            <input id="regPassword" type="password" placeholder="Create a password" required>
+            <button type="button" onclick="togglePassword('regPassword', this)">Show</button>
+          </div>
+
+          <label>Confirm password</label>
+          <div class="password-wrap">
+            <input id="confirmPassword" type="password" placeholder="Confirm password" required>
+            <button type="button" onclick="togglePassword('confirmPassword', this)">Show</button>
+          </div>
+
+          <button class="submit-btn" type="submit">CREATE ACCOUNT</button>
+        </form>
+        <p class="switch-text">Already have an account?
+          <a onclick="showPage('login')">Login</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="login" class="page">
+      <div class="auth-card">
+        <button class="back-btn" onclick="showPage('home')">← BACK</button>
+        <h2>Welcome back</h2>
+        <p>Your world is waiting.</p>
+
+        <form onsubmit="login(event)">
+          <label>Name</label>
+          <input id="loginName" type="text" placeholder="Your username" required>
+
+          <label>Email</label>
+          <input id="loginEmail" type="email" placeholder="Your email" required>
+
+          <label>Password</label>
+          <div class="password-wrap">
+            <input id="loginPassword" type="password" placeholder="Your password" required>
+            <button type="button" onclick="togglePassword('loginPassword', this)">Show</button>
+          </div>
+
+          <a class="forgot" onclick="showPage('forgot')">Forgot Password?</a>
+          <button class="submit-btn" type="submit">LOGIN</button>
+        </form>
+        <p class="switch-text">New here?
+          <a onclick="showPage('register')">Create an account</a>
+        </p>
+      </div>
+    </section>
+
+    <section id="forgot" class="page">
+      <div class="auth-card">
+        <button class="back-btn" onclick="showPage('login')">← BACK</button>
+        <h2>Forgot password?</h2>
+        <p>Enter your account email to begin recovery.</p>
+        <form onsubmit="forgotPassword(event)">
+          <label>Email</label>
+          <input type="email" placeholder="Your account email" required>
+          <button class="submit-btn" type="submit">CONTINUE</button>
+        </form>
+        <p class="small-note">Password recovery will be available when real account services are connected.</p>
+      </div>
+    </section>
+
+    <section id="world" class="page">
+      <div class="welcome-card">
+        <h1>WELCOME TO YOUR WORLD ✨</h1>
+        <p id="welcomeName">Your adventure begins here.</p>
+        <button class="submit-btn" onclick="showPage('home')">BACK HOME</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
