@@ -1,6 +1,15 @@
 
+/* ==========================================
+   NEXORA — MAIN SCRIPT
+   Authentication + Physics Fishing Rod
+========================================== */
+
+/* SUPABASE */
+
 const SUPABASE_URL = "https://keidqrpeoxpigqfxlhpn.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_5aRfplz-MkM8P9xxWkhtEg_2Ailtrtq";
+
+const SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_5aRfplz-MkM8P9xxWkhtEg_2Ailtrtq";
 
 const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
@@ -10,7 +19,10 @@ const supabaseClient = window.supabase.createClient(
 let currentUser = null;
 let isGuest = false;
 
-/* PAGE NAVIGATION */
+
+/* ==========================================
+   PAGE NAVIGATION
+========================================== */
 
 function showPage(pageId) {
   document.querySelectorAll(".page").forEach(page => {
@@ -22,6 +34,7 @@ function showPage(pageId) {
 
 function setMessage(id, message, color = "") {
   const element = document.getElementById(id);
+
   element.textContent = message;
 
   if (color) {
@@ -34,17 +47,25 @@ function updateAccountDisplay() {
   const userDisplay = document.getElementById("userDisplay");
 
   playButton.disabled = !currentUser;
-  playButton.classList.toggle("is-ready", !!currentUser);
+
+  playButton.classList.toggle(
+    "is-ready",
+    !!currentUser
+  );
 
   if (currentUser) {
     userDisplay.textContent =
-      "✦ " + (currentUser.user_metadata?.username || currentUser.email);
+      "✦ " +
+      (currentUser.user_metadata?.username || currentUser.email);
   } else {
     userDisplay.textContent = isGuest ? "Guest" : "";
   }
 }
 
-/* HOME BUTTONS */
+
+/* ==========================================
+   HOME BUTTONS
+========================================== */
 
 document.getElementById("registerButton").addEventListener("click", () => {
   setMessage("registerMessage", "");
@@ -73,15 +94,25 @@ document.getElementById("backFromForgot").addEventListener("click", () => {
   showPage("loginPage");
 });
 
-/* REGISTER */
+
+/* ==========================================
+   REGISTER
+========================================== */
 
 document.getElementById("registerForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const email = document.getElementById("registerEmail").value.trim();
-  const username = document.getElementById("registerUsername").value.trim().toLowerCase();
-  const password = document.getElementById("registerPassword").value;
-  const confirmPassword = document.getElementById("confirmPassword").value;
+  const email =
+    document.getElementById("registerEmail").value.trim();
+
+  const username =
+    document.getElementById("registerUsername").value.trim().toLowerCase();
+
+  const password =
+    document.getElementById("registerPassword").value;
+
+  const confirmPassword =
+    document.getElementById("confirmPassword").value;
 
   setMessage("registerMessage", "Creating your account...");
 
@@ -95,35 +126,49 @@ document.getElementById("registerForm").addEventListener("submit", async functio
   }
 
   if (password.length < 8) {
-    setMessage("registerMessage", "Password must have at least 8 characters.", "red");
+    setMessage(
+      "registerMessage",
+      "Password must have at least 8 characters.",
+      "red"
+    );
     return;
   }
 
   if (password !== confirmPassword) {
-    setMessage("registerMessage", "Passwords do not match.", "red");
+    setMessage(
+      "registerMessage",
+      "Passwords do not match.",
+      "red"
+    );
     return;
   }
 
   try {
     const { data: available, error: checkError } =
-      await supabaseClient.rpc("is_username_available", {
-        check_username: username
-      });
+      await supabaseClient.rpc(
+        "is_username_available",
+        { check_username: username }
+      );
 
     if (checkError) throw checkError;
 
     if (!available) {
-      setMessage("registerMessage", "That username is already taken!", "red");
+      setMessage(
+        "registerMessage",
+        "That username is already taken!",
+        "red"
+      );
       return;
     }
 
-    const { data, error } = await supabaseClient.auth.signUp({
-      email,
-      password,
-      options: {
-        data: { username }
-      }
-    });
+    const { data, error } =
+      await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          data: { username }
+        }
+      });
 
     if (error) throw error;
 
@@ -140,6 +185,7 @@ document.getElementById("registerForm").addEventListener("submit", async functio
     isGuest = false;
 
     await loadProfile();
+
     updateAccountDisplay();
     showPage("homePage");
 
@@ -154,21 +200,28 @@ document.getElementById("registerForm").addEventListener("submit", async functio
   }
 });
 
-/* LOGIN */
+
+/* ==========================================
+   LOGIN
+========================================== */
 
 document.getElementById("loginForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value;
+  const email =
+    document.getElementById("loginEmail").value.trim();
+
+  const password =
+    document.getElementById("loginPassword").value;
 
   setMessage("loginMessage", "Logging in...");
 
   try {
-    const { data, error } = await supabaseClient.auth.signInWithPassword({
-      email,
-      password
-    });
+    const { data, error } =
+      await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
 
     if (error) throw error;
 
@@ -176,16 +229,25 @@ document.getElementById("loginForm").addEventListener("submit", async function(e
     isGuest = false;
 
     await loadProfile();
+
     updateAccountDisplay();
     showPage("homePage");
 
   } catch (error) {
     console.error("Login error:", error);
-    setMessage("loginMessage", "Invalid email or password.", "red");
+
+    setMessage(
+      "loginMessage",
+      "Invalid email or password.",
+      "red"
+    );
   }
 });
 
-/* LOAD PROFILE */
+
+/* ==========================================
+   LOAD PROFILE
+========================================== */
 
 async function loadProfile() {
   if (!currentUser) return;
@@ -208,22 +270,28 @@ async function loadProfile() {
   document.getElementById("welcomeMessage").textContent =
     "Welcome, " + username + "! Your adventure awaits.";
 
-  document.getElementById("userDisplay").textContent = "✦ " + username;
+  document.getElementById("userDisplay").textContent =
+    "✦ " + username;
 }
 
-/* PASSWORD RESET */
+
+/* ==========================================
+   PASSWORD RESET
+========================================== */
 
 document.getElementById("forgotForm").addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const email = document.getElementById("forgotEmail").value.trim();
+  const email =
+    document.getElementById("forgotEmail").value.trim();
 
   setMessage("forgotMessage", "Sending reset email...");
 
   try {
-    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin
-    });
+    const { error } =
+      await supabaseClient.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin
+      });
 
     if (error) throw error;
 
@@ -244,7 +312,10 @@ document.getElementById("forgotForm").addEventListener("submit", async function(
   }
 });
 
-/* GUEST MODE */
+
+/* ==========================================
+   GUEST MODE
+========================================== */
 
 document.getElementById("guestButton").addEventListener("click", () => {
   currentUser = null;
@@ -258,7 +329,10 @@ document.getElementById("guestButton").addEventListener("click", () => {
   showPage("worldPage");
 });
 
-/* PLAY */
+
+/* ==========================================
+   PLAY BUTTON
+========================================== */
 
 document.getElementById("playButton").addEventListener("click", () => {
   if (currentUser) {
@@ -266,7 +340,10 @@ document.getElementById("playButton").addEventListener("click", () => {
   }
 });
 
-/* LOG OUT */
+
+/* ==========================================
+   LOG OUT
+========================================== */
 
 document.getElementById("logoutButton").addEventListener("click", async function() {
   if (currentUser) {
@@ -285,10 +362,14 @@ document.getElementById("logoutButton").addEventListener("click", async function
   showPage("homePage");
 });
 
-/* INITIALIZE WEBSITE */
+
+/* ==========================================
+   INITIALIZE WEBSITE
+========================================== */
 
 async function initializeNexora() {
-  const { data, error } = await supabaseClient.auth.getSession();
+  const { data, error } =
+    await supabaseClient.auth.getSession();
 
   if (error) {
     console.error(error);
@@ -309,27 +390,64 @@ async function initializeNexora() {
 
 initializeNexora();
 
-/* =================================
-   SECRET DRAGGABLE FISHING ROD
-================================= */
+
+/* ==========================================
+   PHYSICS-BASED FISHING ROD
+========================================== */
 
 const magicRod = document.getElementById("magicRod");
 
 let rodDragging = false;
-let rodWasWet = false;
-let rodAnimating = false;
-let lastImpactTime = 0;
+
+let rodX = magicRod.offsetLeft;
+let rodY = magicRod.offsetTop;
+
+let velocityX = 0;
+let velocityY = 0;
+
+let rotation = 0;
+let angularVelocity = 0;
+
+let pointerOffsetX = 0;
+let pointerOffsetY = 0;
+
+let previousPointerX = 0;
+let previousPointerY = 0;
+let previousPointerTime = 0;
+
+let pointerVelocityX = 0;
+let pointerVelocityY = 0;
+
+let wasInWater = false;
+let previousFrameTime = 0;
 
 const WATER_LEVEL = 0.49;
 
-/* PARTICLES */
+const GRAVITY = 1550;
+const MAX_SPEED = 2600;
+
+
+/* ==========================================
+   HELPER
+========================================== */
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+
+/* ==========================================
+   PARTICLES
+========================================== */
 
 function makeParticles(x, y, type = "pixel") {
   for (let i = 0; i < 12; i++) {
     const particle = document.createElement("div");
 
     particle.className =
-      type === "water" ? "water-particle" : "pixel-particle";
+      type === "water"
+        ? "water-particle"
+        : "pixel-particle";
 
     particle.style.left = x + "px";
     particle.style.top = y + "px";
@@ -361,95 +479,63 @@ function makeSplash(x) {
   );
 }
 
-/* ROD COLLISIONS */
 
-function rodTouchesMenu(x, y) {
-  const activePage = document.querySelector(".page:not(.hidden)");
+/* ==========================================
+   ROD SIZE
+========================================== */
 
-  if (!activePage) return false;
+function getRodSize() {
+  return {
+    width: magicRod.offsetWidth,
+    height: magicRod.offsetHeight
+  };
+}
 
-  const menu = activePage.getBoundingClientRect();
 
-  const rodWidth = magicRod.offsetWidth;
-  const rodHeight = magicRod.offsetHeight;
+/* ==========================================
+   WATER SUBMERSION
+========================================== */
 
-  return (
-    x < menu.right &&
-    x + rodWidth > menu.left &&
-    y < menu.bottom &&
-    y + rodHeight > menu.top
+function getSubmersion() {
+  const { height } = getRodSize();
+
+  const waterY = window.innerHeight * WATER_LEVEL;
+  const rodCenterY = rodY + height / 2;
+
+  return clamp(
+    (rodCenterY - waterY + height * 0.35) /
+      (height * 0.7),
+    0,
+    1
   );
 }
 
-function rodTouchesWater(y) {
-  return (
-    y + magicRod.offsetHeight * 0.55 >=
-    window.innerHeight * WATER_LEVEL
-  );
-}
 
-function splashRod() {
-  const rect = magicRod.getBoundingClientRect();
-
-  makeSplash(rect.left + rect.width * 0.65);
-}
-
-/* UNDERWATER ANIMATION */
-
-function animateRodUnderwater() {
-  if (rodAnimating || !rodWasWet) return;
-
-  rodAnimating = true;
-
-  const startY = magicRod.offsetTop;
-
-  const sinkY = Math.min(
-    window.innerHeight - magicRod.offsetHeight,
-    startY + 32
-  );
-
-  const floatY = Math.max(0, startY - 18);
-
-  magicRod.style.transition = "top 1s ease-in, filter 1s ease-in";
-
-  magicRod.style.top = sinkY + "px";
-
-  magicRod.style.filter =
-    "brightness(.45) drop-shadow(3px 5px 2px #123d4b66)";
-
-  setTimeout(() => {
-    magicRod.style.transition =
-      "top 2.2s ease-out, filter 2.2s ease-out";
-
-    magicRod.style.top = floatY + "px";
-
-    magicRod.style.filter =
-      "brightness(1) drop-shadow(3px 5px 2px #123d4b66)";
-
-    setTimeout(() => {
-      magicRod.style.transition = "";
-      rodAnimating = false;
-      rodWasWet = false;
-    }, 2300);
-
-  }, 1000);
-}
-
-/* START DRAGGING */
+/* ==========================================
+   START DRAGGING
+========================================== */
 
 magicRod.addEventListener("pointerdown", function(event) {
-  if (rodAnimating) return;
-
   event.preventDefault();
 
   rodDragging = true;
 
-  magicRod.style.transition = "";
+  velocityX = 0;
+  velocityY = 0;
+  angularVelocity = 0;
 
   const rect = magicRod.getBoundingClientRect();
 
-  magicRod.dataset.offsetX = event.clientX - rect.left;
-  magicRod.dataset.offsetY = event.clientY - rect.top;
+  pointerOffsetX = event.clientX - rect.left;
+  pointerOffsetY = event.clientY - rect.top;
+
+  previousPointerX = event.clientX;
+  previousPointerY = event.clientY;
+
+  previousPointerTime = performance.now();
+
+  pointerVelocityX = 0;
+  pointerVelocityY = 0;
 
   try {
     magicRod.setPointerCapture(event.pointerId);
@@ -458,104 +544,255 @@ magicRod.addEventListener("pointerdown", function(event) {
   }
 });
 
-/* MOVE ROD */
+
+/* ==========================================
+   MOVE ROD
+========================================== */
 
 magicRod.addEventListener("pointermove", function(event) {
-  if (!rodDragging || rodAnimating) return;
+  if (!rodDragging) return;
 
   event.preventDefault();
 
-  const offsetX = Number(magicRod.dataset.offsetX);
-  const offsetY = Number(magicRod.dataset.offsetY);
+  const now = performance.now();
 
-  let newX = event.clientX - offsetX;
-  let newY = event.clientY - offsetY;
+  const elapsed = Math.max(
+    1,
+    now - previousPointerTime
+  ) / 1000;
 
-  const oldX = magicRod.offsetLeft;
-  const oldY = magicRod.offsetTop;
+  const rawVelocityX =
+    (event.clientX - previousPointerX) / elapsed;
 
-  const maxX = window.innerWidth - magicRod.offsetWidth;
-  const maxY = window.innerHeight - magicRod.offsetHeight;
+  const rawVelocityY =
+    (event.clientY - previousPointerY) / elapsed;
 
-  let hitEdge = false;
+  pointerVelocityX =
+    pointerVelocityX * 0.35 +
+    rawVelocityX * 0.65;
 
-  /* SCREEN EDGE COLLISION */
+  pointerVelocityY =
+    pointerVelocityY * 0.35 +
+    rawVelocityY * 0.65;
 
-  if (newX < 0 || newX > maxX) {
-    newX = Math.max(0, Math.min(maxX, newX));
-    hitEdge = true;
-  }
+  previousPointerX = event.clientX;
+  previousPointerY = event.clientY;
+  previousPointerTime = now;
 
-  if (newY < 0 || newY > maxY) {
-    newY = Math.max(0, Math.min(maxY, newY));
-    hitEdge = true;
-  }
+  rodX = event.clientX - pointerOffsetX;
+  rodY = event.clientY - pointerOffsetY;
 
-  if (hitEdge) {
-    const now = Date.now();
+  const { width, height } = getRodSize();
 
-    if (now - lastImpactTime > 180) {
-      makeParticles(event.clientX, event.clientY);
+  rodX = clamp(
+    rodX,
+    0,
+    window.innerWidth - width
+  );
 
-      magicRod.classList.remove("edge-hit");
-      void magicRod.offsetWidth;
-      magicRod.classList.add("edge-hit");
+  rodY = clamp(
+    rodY,
+    0,
+    window.innerHeight - height
+  );
 
-      lastImpactTime = now;
-    }
-  }
+  rotation = clamp(
+    pointerVelocityX * 0.025 +
+    pointerVelocityY * 0.009,
+    -65,
+    65
+  );
 
-  /* MENU COLLISION */
+  magicRod.style.left = rodX + "px";
+  magicRod.style.top = rodY + "px";
 
-  if (rodTouchesMenu(newX, newY)) {
-    newX = oldX;
-    newY = oldY;
-
-    const now = Date.now();
-
-    if (now - lastImpactTime > 180) {
-      makeParticles(event.clientX, event.clientY);
-      lastImpactTime = now;
-    }
-  }
-
-  magicRod.style.left = newX + "px";
-  magicRod.style.top = newY + "px";
-
-  /* WATER COLLISION */
-
-  const isWet = rodTouchesWater(newY);
-
-  if (isWet && !rodWasWet) {
-    splashRod();
-    rodWasWet = true;
-  }
+  magicRod.style.transform =
+    `rotate(${rotation}deg)`;
 });
 
-/* RELEASE ROD */
+
+/* ==========================================
+   RELEASE AND THROW
+========================================== */
 
 function releaseRod() {
   if (!rodDragging) return;
 
   rodDragging = false;
 
-  if (rodWasWet) {
-    animateRodUnderwater();
-  }
+  velocityX = clamp(
+    pointerVelocityX * 1.25,
+    -MAX_SPEED,
+    MAX_SPEED
+  );
+
+  velocityY = clamp(
+    pointerVelocityY * 1.25,
+    -MAX_SPEED,
+    MAX_SPEED
+  );
+
+  angularVelocity =
+    velocityX * 0.045 +
+    velocityY * 0.012 +
+    rotation * 1.2;
 }
 
 magicRod.addEventListener("pointerup", releaseRod);
 magicRod.addEventListener("pointercancel", releaseRod);
 
-/* KEEP ROD INSIDE SCREEN */
+
+/* ==========================================
+   PHYSICS ENGINE
+========================================== */
+
+function physicsUpdate(now) {
+  if (!previousFrameTime) {
+    previousFrameTime = now;
+  }
+
+  const delta = Math.min(
+    (now - previousFrameTime) / 1000,
+    0.032
+  );
+
+  previousFrameTime = now;
+
+  if (!rodDragging) {
+    const { width, height } = getRodSize();
+
+    // GRAVITY
+    velocityY += GRAVITY * delta;
+
+    // BUOYANCY
+    const submersion = getSubmersion();
+
+    const buoyancy = submersion * 2850;
+
+    velocityY -= buoyancy * delta;
+
+    // AIR RESISTANCE
+    const airDrag = Math.exp(-0.22 * delta);
+
+    velocityX *= airDrag;
+    velocityY *= airDrag;
+
+    // WATER RESISTANCE
+    const waterDrag = Math.exp(
+      -2.4 * submersion * delta
+    );
+
+    velocityX *= waterDrag;
+    velocityY *= waterDrag;
+
+    // ROTATION RESISTANCE
+    angularVelocity *= Math.exp(
+      -(0.35 + submersion * 1.8) * delta
+    );
+
+    // WATER FLOATING MOTION
+    if (submersion > 0.05) {
+      angularVelocity +=
+        Math.sin(now / 650) *
+        7 *
+        submersion *
+        delta;
+    }
+
+    // POSITION
+    rodX += velocityX * delta;
+    rodY += velocityY * delta;
+
+    // ROTATION
+    rotation += angularVelocity * delta;
+
+    /* LEFT EDGE */
+
+    if (rodX < 0) {
+      rodX = 0;
+      velocityX = Math.abs(velocityX) * 0.55;
+      angularVelocity += velocityY * 0.015;
+    }
+
+    /* RIGHT EDGE */
+
+    if (rodX + width > window.innerWidth) {
+      rodX = window.innerWidth - width;
+      velocityX = -Math.abs(velocityX) * 0.55;
+      angularVelocity -= velocityY * 0.015;
+    }
+
+    /* TOP EDGE */
+
+    if (rodY < 0) {
+      rodY = 0;
+      velocityY = Math.abs(velocityY) * 0.45;
+    }
+
+    /* BOTTOM EDGE */
+
+    if (rodY + height > window.innerHeight) {
+      rodY = window.innerHeight - height;
+      velocityY = -Math.abs(velocityY) * 0.35;
+    }
+
+    /* WATER SPLASH */
+
+    const currentSubmersion = getSubmersion();
+
+    if (currentSubmersion > 0.08 && !wasInWater) {
+      makeSplash(rodX + width * 0.65);
+      wasInWater = true;
+    }
+
+    if (currentSubmersion < 0.02) {
+      wasInWater = false;
+    }
+
+    /* VISUAL UPDATE */
+
+    magicRod.style.left = rodX + "px";
+    magicRod.style.top = rodY + "px";
+
+    magicRod.style.transform =
+      `rotate(${rotation}deg)`;
+
+    magicRod.style.filter =
+      `drop-shadow(3px 5px 2px #123d4b66) brightness(${
+        clamp(1 - currentSubmersion * 0.45, 0.55, 1)
+      })`;
+  }
+
+  requestAnimationFrame(physicsUpdate);
+}
+
+
+/* ==========================================
+   START PHYSICS
+========================================== */
+
+requestAnimationFrame(physicsUpdate);
+
+
+/* ==========================================
+   RESIZE SUPPORT
+========================================== */
 
 window.addEventListener("resize", function() {
-  const maxX = window.innerWidth - magicRod.offsetWidth;
-  const maxY = window.innerHeight - magicRod.offsetHeight;
+  const { width, height } = getRodSize();
 
-  const x = Math.max(0, Math.min(maxX, magicRod.offsetLeft));
-  const y = Math.max(0, Math.min(maxY, magicRod.offsetTop));
+  rodX = clamp(
+    rodX,
+    0,
+    window.innerWidth - width
+  );
 
-  magicRod.style.left = x + "px";
-  magicRod.style.top = y + "px";
+  rodY = clamp(
+    rodY,
+    0,
+    window.innerHeight - height
+  );
+
+  magicRod.style.left = rodX + "px";
+  magicRod.style.top = rodY + "px";
 });
