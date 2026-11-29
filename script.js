@@ -67,6 +67,8 @@ function showPage(pageId) {
 }
 
 function updateUserInterface() {
+    const isReady = Boolean(currentUser || isGuest);
+
     if (currentUser) {
         const username =
             currentUser.user_metadata?.username ||
@@ -76,30 +78,22 @@ function updateUserInterface() {
         if (userDisplay) {
             userDisplay.textContent = username;
         }
-
-        if (playButton) {
-            playButton.disabled = false;
-        }
-
     } else if (isGuest) {
         if (userDisplay) {
             userDisplay.textContent = "Guest";
         }
-
-        if (playButton) {
-            playButton.disabled = false;
-        }
-
     } else {
         if (userDisplay) {
             userDisplay.textContent = "";
         }
+    }
 
-        if (playButton) {
-            playButton.disabled = true;
-        }
+    if (playButton) {
+        playButton.disabled = !isReady;
+        playButton.classList.toggle("play-ready", isReady);
     }
 }
+
 
 
 /* =========================================
@@ -1041,3 +1035,4 @@ window.logout = async function () {
     updateUserInterface();
     showPage("homePage");
 };
+<script src="script.js?v=2"></script>
