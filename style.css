@@ -1191,3 +1191,61 @@ main {
 .page.hidden {
     display: none !important;
 }
+
+
+/* =================================
+   NEXORA — ALL MENU PAGE FIX
+   ================================= */
+
+#homePage,
+#registerPage,
+#loginPage,
+#forgotPage {
+    width: min(520px, 94vw) !important;
+    max-width: 520px !important;
+    min-height: auto !important;
+    height: auto !important;
+    margin: 20px auto !important;
+    padding: 30px 24px !important;
+    box-sizing: border-box !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Show only the selected page */
+#homePage.active,
+#registerPage.active,
+#loginPage.active,
+#forgotPage.active {
+    display: flex !important;
+}
+
+/* Keep forms inside the menu */
+#registerForm,
+#loginForm,
+#forgotForm {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Keep inputs inside the forms */
+#registerForm input,
+#loginForm input,
+#forgotForm input {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Keep buttons centered */
+#homePage button,
+#registerPage button,
+#loginPage button,
+#forgotPage button {
+    max-width: 280px;
+    width: 100%;
+    margin: 10px auto;
+}
