@@ -5,21 +5,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#70d5e4">
+
   <title>NEXORA — A World That Grows With You</title>
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-  <!-- RPG BACKGROUND -->
+  <!-- =====================================
+       ORIGINAL SEASIDE WORLD
+       KEEPING OUR BEAUTIFUL BACKGROUND
+  ====================================== -->
+
   <div class="world-scene" aria-hidden="true">
+
     <div class="sun"></div>
 
     <div class="cloud cloud-one">
       <span></span><span></span><span></span>
     </div>
+
     <div class="cloud cloud-two">
       <span></span><span></span><span></span>
     </div>
+
     <div class="cloud cloud-three">
       <span></span><span></span><span></span>
     </div>
@@ -39,37 +49,219 @@
       <div class="raft-plank"></div>
       <div class="raft-shadow"></div>
     </div>
+
   </div>
 
-  <!-- HEADER -->
+
+  <!-- =====================================
+       NEW NEXORA LOBBY WORLD
+  ====================================== -->
+
+  <div id="lobbyScene" class="lobby-scene hidden">
+
+    <!-- SKY -->
+
+    <div class="lobby-sky">
+
+      <div class="lobby-sun">
+        <div class="sun-glow"></div>
+      </div>
+
+      <!-- CLOUDS -->
+
+      <div class="lobby-cloud lobby-cloud-one">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="lobby-cloud lobby-cloud-two">
+        <span></span><span></span><span></span>
+      </div>
+
+      <div class="lobby-cloud lobby-cloud-three">
+        <span></span><span></span><span></span>
+      </div>
+
+      <!-- DISTANT MOUNTAINS -->
+
+      <div class="mountain mountain-back">
+        <div class="mountain-peak"></div>
+      </div>
+
+      <div class="mountain mountain-middle">
+        <div class="mountain-peak"></div>
+      </div>
+
+      <div class="mountain mountain-side">
+        <div class="mountain-peak"></div>
+      </div>
+
+      <!-- GRASS HILLS -->
+
+      <div class="lobby-hills"></div>
+
+      <!-- GROUND -->
+
+      <div class="lobby-ground">
+        <div class="grass-decoration grass-one"></div>
+        <div class="grass-decoration grass-two"></div>
+        <div class="grass-decoration grass-three"></div>
+        <div class="grass-decoration grass-four"></div>
+      </div>
+
+    </div>
+
+
+    <!-- CHARACTER PLATFORM -->
+
+    <div class="character-stage">
+
+      <div class="stone-shadow"></div>
+
+      <div class="stone-pedestal">
+
+        <div class="stone-top"></div>
+
+        <div class="stone-body">
+
+          <div class="stone-detail stone-detail-one"></div>
+          <div class="stone-detail stone-detail-two"></div>
+          <div class="stone-detail stone-detail-three"></div>
+
+        </div>
+
+      </div>
+
+
+      <!-- OUR FIRST CHARACTER -->
+
+      <div id="nexoraCharacter" class="nexora-character">
+
+        <!-- BODY -->
+
+        <div class="character-body">
+
+          <!-- EYES -->
+
+          <div class="character-eyes">
+
+            <div class="character-eye">
+              <div class="character-pupil"></div>
+            </div>
+
+            <div class="character-eye">
+              <div class="character-pupil"></div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- LEGS -->
+
+        <div class="character-legs">
+
+          <div class="character-leg character-leg-left"></div>
+          <div class="character-leg character-leg-right"></div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- FUTURE LOBBY INTERFACE -->
+
+    <div class="lobby-interface">
+
+      <div class="lobby-logo">
+        NEXORA
+      </div>
+
+      <div class="lobby-subtitle">
+        YOUR ADVENTURE BEGINS HERE
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- =====================================
+       TRANSITION OVERLAY
+  ====================================== -->
+
+  <div id="transitionOverlay" class="transition-overlay hidden">
+    <div class="transition-stars"></div>
+  </div>
+
+
+  <!-- =====================================
+       HEADER
+  ====================================== -->
+
   <header class="header">
+
     <h2>NEXORA</h2>
+
     <div id="userDisplay"></div>
+
   </header>
 
+
+  <!-- =====================================
+       MAIN CONTENT
+  ====================================== -->
+
   <main>
-    <!-- HOME -->
+
+    <!-- HOME PAGE -->
+
     <section id="homePage" class="page">
+
       <div class="small-star">✦ ✧ ✦</div>
-      <p class="eyebrow">A WORLD THAT GROWS WITH YOU</p>
+
+      <p class="eyebrow">
+        A WORLD THAT GROWS WITH YOU
+      </p>
+
       <h1>Your next adventure awaits.</h1>
+
       <p class="description">
         Discover a little world, make it yours, and let your adventure begin.
       </p>
 
-      <button id="playButton" disabled>PLAY</button>
-      <button id="registerButton" class="secondary-button">CREATE ACCOUNT</button>
-      <button id="loginButton" class="secondary-button">LOG IN</button>
-      <button id="guestButton" class="guest-button">CONTINUE AS GUEST</button>
+      <button id="playButton" disabled>
+        PLAY
+      </button>
+
+      <button id="registerButton" class="secondary-button">
+        CREATE ACCOUNT
+      </button>
+
+      <button id="loginButton" class="secondary-button">
+        LOG IN
+      </button>
+
+      <button id="guestButton" class="guest-button">
+        CONTINUE AS GUEST
+      </button>
+
     </section>
 
-    <!-- REGISTER -->
+
+    <!-- REGISTER PAGE -->
+
     <section id="registerPage" class="page hidden">
+
       <p class="eyebrow">START YOUR JOURNEY</p>
+
       <h1>Create account</h1>
+
       <p>Make a home in the NEXORA world.</p>
 
       <form id="registerForm">
+
         <input
           id="registerEmail"
           type="email"
@@ -105,20 +297,33 @@
           required
         >
 
-        <button type="submit">CREATE ACCOUNT</button>
+        <button type="submit">
+          CREATE ACCOUNT
+        </button>
+
       </form>
 
       <p id="registerMessage" class="message"></p>
-      <button id="backFromRegister" class="text-button">← BACK</button>
+
+      <button id="backFromRegister" class="text-button">
+        ← BACK
+      </button>
+
     </section>
 
-    <!-- LOGIN -->
+
+    <!-- LOGIN PAGE -->
+
     <section id="loginPage" class="page hidden">
+
       <p class="eyebrow">WELCOME BACK</p>
+
       <h1>Log in</h1>
+
       <p>Your adventure is waiting.</p>
 
       <form id="loginForm">
+
         <input
           id="loginEmail"
           type="email"
@@ -135,21 +340,37 @@
           required
         >
 
-        <button type="submit">LOG IN</button>
+        <button type="submit">
+          LOG IN
+        </button>
+
       </form>
 
       <p id="loginMessage" class="message"></p>
-      <button id="forgotButton" class="text-button">FORGOT PASSWORD?</button>
-      <button id="backFromLogin" class="text-button">← BACK</button>
+
+      <button id="forgotButton" class="text-button">
+        FORGOT PASSWORD?
+      </button>
+
+      <button id="backFromLogin" class="text-button">
+        ← BACK
+      </button>
+
     </section>
 
-    <!-- PASSWORD RESET -->
+
+    <!-- PASSWORD RESET PAGE -->
+
     <section id="forgotPage" class="page hidden">
+
       <p class="eyebrow">ACCOUNT RECOVERY</p>
+
       <h1>Reset password</h1>
+
       <p>Enter your email to request a reset link.</p>
 
       <form id="forgotForm">
+
         <input
           id="forgotEmail"
           type="email"
@@ -158,35 +379,67 @@
           required
         >
 
-        <button type="submit">SEND RESET EMAIL</button>
+        <button type="submit">
+          SEND RESET EMAIL
+        </button>
+
       </form>
 
       <p id="forgotMessage" class="message"></p>
-      <button id="backFromForgot" class="text-button">← BACK TO LOGIN</button>
+
+      <button id="backFromForgot" class="text-button">
+        ← BACK TO LOGIN
+      </button>
+
     </section>
 
-    <!-- GAME WORLD -->
+
+    <!-- EXISTING WORLD PAGE -->
+
     <section id="worldPage" class="page hidden">
+
       <p class="eyebrow">YOUR WORLD</p>
+
       <h1 id="welcomeMessage">Welcome!</h1>
+
       <p>Your adventure awaits. This is only the beginning.</p>
-      <button id="logoutButton">LOG OUT</button>
+
+      <button id="logoutButton">
+        LOG OUT
+      </button>
+
     </section>
+
   </main>
 
-  <!-- SECRET DRAGGABLE FISHING ROD -->
+
+  <!-- =====================================
+       SECRET DRAGGABLE FISHING ROD
+  ====================================== -->
+
   <div
     id="magicRod"
     role="img"
     aria-label="Secret fishing rod. Drag it around!"
   >
+
     <div class="rod-stick"></div>
     <div class="rod-grip"></div>
     <div class="rod-line"></div>
     <div class="rod-bobber"></div>
+
   </div>
 
+
+  <!-- =====================================
+       LIBRARIES
+  ====================================== -->
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- MAIN GAME SCRIPT -->
+
   <script src="script.js"></script>
+
 </body>
 </html>
