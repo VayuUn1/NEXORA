@@ -1162,14 +1162,17 @@ main {
     pointer-events: none !important;
 }
 
-/* FIX: CENTER THE HOME MENU */
+
+/* FIX: RESTORE THE CENTERED HOME MENU */
 
 #homePage {
-    width: 100%;
-    min-height: 100vh;
-    display: none;
+    width: min(520px, 94vw);
+    max-width: 520px;
+    min-height: auto;
+    margin: 20px auto;
+    padding: 30px 25px;
     box-sizing: border-box;
-    padding: 30px 16px;
+    display: none;
     justify-content: center;
     align-items: center;
     flex-direction: column;
@@ -1179,18 +1182,12 @@ main {
     display: flex !important;
 }
 
-#homePage > * {
-    max-width: 100%;
-}
-
-/* Keep menu buttons together */
 #homePage button {
     display: block;
     width: min(280px, 85vw);
     margin: 12px auto;
 }
 
-/* Other pages stay hidden unless selected */
 .page.hidden {
     display: none !important;
 }
