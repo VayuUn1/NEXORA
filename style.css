@@ -1,9 +1,5 @@
 
-/* =================================
-   NEXORA — VISUAL DESIGN
-================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;500;600;700;800;900&display=swap');
 
 * {
   margin: 0;
@@ -12,66 +8,161 @@
 }
 
 :root {
-  --purple: #a855f7;
-  --pink: #ec4899;
-  --blue: #38bdf8;
-  --dark: #080b19;
+  --cream: #fff2cf;
+  --brown: #583b30;
+  --orange: #ffae58;
+  --blue: #45c5dc;
+}
+
+html {
+  min-height: 100%;
 }
 
 body {
   min-height: 100vh;
+  overflow-x: hidden;
+  isolation: isolate;
+  position: relative;
   font-family: 'Outfit', sans-serif;
   color: white;
+  background: #69cce0;
+}
+
+/* PIXEL SKY AND OCEAN */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
   background:
-    radial-gradient(ellipse at 15% 20%, #392064 0%, transparent 38%),
-    radial-gradient(ellipse at 85% 75%, #123d67 0%, transparent 38%),
-    linear-gradient(135deg, #080b19, #11112b 55%, #080b19);
-  overflow-x: hidden;
+    /* Pixel clouds */
+    linear-gradient(#fff4df 0 0) 12% 18% / 70px 16px no-repeat,
+    linear-gradient(#fff4df 0 0) 15% 15% / 40px 16px no-repeat,
+    linear-gradient(#fff4df 0 0) 19% 18% / 35px 16px no-repeat,
+
+    linear-gradient(#fff4df 0 0) 72% 29% / 85px 15px no-repeat,
+    linear-gradient(#fff4df 0 0) 75% 26% / 45px 16px no-repeat,
+    linear-gradient(#fff4df 0 0) 79% 29% / 35px 15px no-repeat,
+
+    /* Sunset */
+    radial-gradient(circle at 50% 36%, #ffe9a0 0 55px, transparent 57px),
+
+    /* Ocean */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 22px,
+      #ffffff22 23px 26px,
+      transparent 27px 42px
+    ) 0 100% / 100% 45% no-repeat,
+
+    linear-gradient(
+      180deg,
+      #75d8ed 0%,
+      #a5e9e8 48%,
+      #40c4d7 55%,
+      #128eae 100%
+    );
+
+  image-rendering: pixelated;
+}
+
+/* WOODEN DOCK AND FISHING ROD */
+
+body::after {
+  content: "";
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 34vh;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    /* Fishing rod */
+    linear-gradient(
+      75deg,
+      transparent 48.8%,
+      #493328 49% 50%,
+      transparent 50.3%
+    ) 85% 100% / 180px 340px no-repeat,
+
+    /* Fishing line */
+    linear-gradient(
+      165deg,
+      transparent 49.5%,
+      #fff1ce 49.8% 50%,
+      transparent 50.3%
+    ) 80% 100% / 220px 270px no-repeat,
+
+    /* Dock planks */
+    repeating-linear-gradient(
+      0deg,
+      #98603d 0 24px,
+      #553a2e 25px 29px
+    );
+
+  background-position:
+    85% 100%,
+    80% 100%,
+    0 100%;
+
+  background-size:
+    180px 340px,
+    220px 270px,
+    100% 105px;
+
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    repeat;
 }
 
 /* HEADER */
 
 .header {
-  width: 100%;
-  padding: 28px 7%;
+  position: relative;
+  z-index: 2;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  position: relative;
-  z-index: 2;
+  padding: 25px 7%;
 }
 
 .header h2 {
-  font-size: 27px;
-  font-weight: 900;
-  letter-spacing: 4px;
-  background: linear-gradient(90deg, #c084fc, #60a5fa, #f472b6);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 19px;
+  color: #fff2cf;
+  text-shadow: 3px 3px #a65e50;
 }
 
 #userDisplay {
-  font-size: 13px;
-  color: #c4b5fd;
+  color: #fff7df;
+  font-weight: 700;
+  font-size: 14px;
+  text-shadow: 1px 2px #31566b;
 }
 
-/* MAIN */
+/* MAIN CONTENT */
 
 main {
-  width: 100%;
-  min-height: 85vh;
+  position: relative;
+  z-index: 1;
+  min-height: 78vh;
+  padding: 35px 20px 170px;
   display: flex;
-  justify-content: center;
   align-items: center;
-  padding: 35px 20px 80px;
+  justify-content: center;
 }
 
 .page {
   width: 100%;
   max-width: 650px;
   text-align: center;
-  animation: appear 0.5s ease;
+  animation: appear .45s ease;
 }
 
 .hidden {
@@ -81,7 +172,7 @@ main {
 @keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(15px);
   }
   to {
     opacity: 1;
@@ -89,71 +180,99 @@ main {
   }
 }
 
-/* HOME */
+/* HOMEPAGE */
+
+#homePage {
+  padding: 30px 20px;
+  border: 3px solid #fff1d080;
+  border-radius: 25px;
+  background: #244b6170;
+  backdrop-filter: blur(5px);
+  box-shadow: 0 12px 35px #26485a55;
+}
 
 #homePage h1 {
-  font-size: clamp(42px, 8vw, 76px);
-  line-height: 1.05;
-  font-weight: 900;
-  letter-spacing: -2px;
-  background: linear-gradient(100deg, #ffffff, #c084fc 45%, #60a5fa 80%, #f9a8d4);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin-bottom: 22px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(24px, 5vw, 40px);
+  line-height: 1.7;
+  color: #fff1cf;
+  text-shadow: 4px 4px #a65e50;
+  margin-bottom: 12px;
 }
 
 #homePage p {
-  color: #c4b5fd;
-  font-size: 18px;
-  margin-bottom: 38px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #fff5dc;
+  margin-bottom: 27px;
 }
 
 /* BUTTONS */
 
 button {
-  border: none;
-  outline: none;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  padding: 15px 27px;
+  border: 3px solid #fff0cf;
+  border-radius: 12px;
+  padding: 14px 23px;
   margin: 7px;
-  border-radius: 14px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 1px;
   color: white;
-  background: linear-gradient(110deg, #9333ea, #6366f1, #0ea5e9);
-  box-shadow: 0 5px 25px #6366f144;
-  transition: 0.25s ease;
+  background: linear-gradient(180deg, #ee9a54, #c76b49);
+  box-shadow: 0 5px 0 #754334, 0 8px 15px #172c3b55;
+  cursor: pointer;
+  transition: transform .2s, filter .2s, box-shadow .2s;
 }
 
 button:hover:not(:disabled) {
-  transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 8px 30px #a855f788;
+  transform: translateY(-3px);
+  filter: brightness(1.13);
 }
 
 button:active:not(:disabled) {
-  transform: scale(0.97);
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #754334;
 }
 
-button:disabled {
-  background: #353747;
-  color: #888a9a;
-  box-shadow: none;
-  cursor: not-allowed;
-}
-
-/* PLAY BUTTON */
+/* PLAY */
 
 #playButton {
   display: block;
   width: min(100%, 320px);
-  margin: 0 auto 25px;
-  padding: 21px;
-  border-radius: 20px;
-  font-size: 23px;
-  letter-spacing: 5px;
+  margin: 20px auto 25px;
+  padding: 20px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 19px;
+  color: #b8b8b8;
+  background: #666b73;
+  border-color: #c6c6c6;
+  box-shadow: 0 6px 0 #3e424a;
+}
+
+#playButton:disabled {
+  cursor: not-allowed;
+  filter: grayscale(.7);
+  opacity: .8;
+}
+
+#playButton.is-ready {
+  color: white;
+  background: linear-gradient(110deg, #ffad50, #fa6e75, #a45de5);
+  border-color: #fff0c6;
+  box-shadow:
+    0 6px 0 #713f79,
+    0 0 22px #ff9d73aa;
+  animation: playGlow 2s infinite alternate;
+}
+
+@keyframes playGlow {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.22);
+  }
 }
 
 /* FORMS */
@@ -161,43 +280,43 @@ button:disabled {
 .page form {
   width: 100%;
   max-width: 430px;
-  margin: 30px auto 15px;
-  padding: 30px;
-  border-radius: 24px;
-  background: #ffffff0b;
-  border: 1px solid #ffffff1b;
-  box-shadow: 0 15px 50px #00000044;
-  backdrop-filter: blur(18px);
+  margin: 25px auto 15px;
+  padding: 28px;
+  border: 3px solid #fff1d080;
+  border-radius: 22px;
+  background: #244b61d9;
+  box-shadow: 0 12px 35px #172c3b55;
 }
 
 .page h1 {
-  font-size: 35px;
-  font-weight: 800;
-  margin-bottom: 15px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 24px;
+  line-height: 1.6;
+  color: #fff1cf;
+  text-shadow: 3px 3px #a65e50;
 }
 
 input {
   display: block;
   width: 100%;
-  padding: 16px 17px;
-  margin-bottom: 15px;
-  border: 1px solid #ffffff22;
-  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 14px;
+  border: 2px solid #e9d5ad;
+  border-radius: 10px;
+  background: #fff7e8;
+  color: #513b32;
   outline: none;
-  background: #ffffff0c;
-  color: white;
-  font-family: inherit;
+  font-family: 'Outfit', sans-serif;
   font-size: 15px;
-  transition: 0.2s;
 }
 
 input::placeholder {
-  color: #aaa9c2;
+  color: #967d70;
 }
 
 input:focus {
-  border-color: #a855f7;
-  box-shadow: 0 0 0 3px #a855f722;
+  border-color: #ffad50;
+  box-shadow: 0 0 0 3px #ffad5044;
 }
 
 form button {
@@ -206,67 +325,84 @@ form button {
 }
 
 .page > button {
-  margin-top: 12px;
+  margin-top: 10px;
 }
-
-/* MESSAGES */
 
 #registerMessage,
 #loginMessage,
 #forgotMessage {
   min-height: 24px;
-  margin: 15px auto;
+  margin: 14px auto;
   font-size: 14px;
-  color: #c4b5fd;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
 /* WORLD PAGE */
 
+#worldPage {
+  padding: 35px 20px;
+  border: 3px solid #fff1d080;
+  border-radius: 24px;
+  background: #244b61d9;
+  box-shadow: 0 12px 35px #172c3b55;
+}
+
 #worldPage h1 {
-  font-size: clamp(35px, 7vw, 58px);
-  background: linear-gradient(90deg, #c084fc, #60a5fa, #f472b6);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin-bottom: 20px;
+  color: #fff1cf;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(22px, 5vw, 36px);
+  line-height: 1.7;
+  text-shadow: 3px 3px #a65e50;
 }
 
 #worldPage p {
-  color: #d1d5f5;
+  color: #fff5dc;
   font-size: 17px;
-  margin: 12px 0;
+  margin: 15px 0;
 }
 
 /* MOBILE */
 
 @media (max-width: 600px) {
   .header {
-    padding: 22px 6%;
+    padding: 20px 5%;
   }
 
   .header h2 {
-    font-size: 22px;
+    font-size: 14px;
+  }
+
+  #userDisplay {
+    font-size: 11px;
   }
 
   main {
-    padding: 25px 17px 60px;
+    padding: 25px 14px 145px;
   }
 
-  .page form {
-    padding: 22px 18px;
-  }
-
-  .page h1 {
-    font-size: 29px;
+  #homePage {
+    padding: 25px 13px;
   }
 
   #homePage h1 {
-    font-size: 44px;
+    font-size: 22px;
+  }
+
+  .page h1 {
+    font-size: 20px;
+  }
+
+  .page form {
+    padding: 20px 15px;
   }
 
   button {
-    font-size: 13px;
-    padding: 14px 19px;
+    font-size: 12px;
+    padding: 13px 17px;
+  }
+
+  #playButton {
+    font-size: 16px;
   }
 }
