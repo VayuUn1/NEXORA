@@ -579,7 +579,17 @@ async function enterLobby() {
     }
 
     startEyeTracking();
-   window.showLobbySettings?.();
+
+const gear = document.getElementById("settingsButton");
+
+console.log("GEAR ELEMENT:", gear);
+
+if (gear) {
+    gear.classList.add("visible");
+    gear.style.display = "grid";
+    gear.style.visibility = "visible";
+    gear.style.opacity = "1";
+    gear.style.zIndex = "99999";
 }
 
 if (playButton) {
