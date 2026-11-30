@@ -380,7 +380,8 @@ document.getElementById("guestButton")
    ========================================= */
 
 document.getElementById("logoutButton")
-    ?.addEventListener("click", async () => {
+    ?.addEventListener("click", async () =>
+       window.hideLobbySettings?.();
        window.stopLobbyMusic?.();
         await supabaseClient.auth.signOut();
 
@@ -573,6 +574,7 @@ async function enterLobby() {
     }
 
     startEyeTracking();
+   window.showLobbySettings?.();
 }
 
 if (playButton) {
@@ -1018,6 +1020,7 @@ window.continueAsGuest = function () {
 };
 
 window.logout = async function () {
+   window.hideLobbySettings?.();
    window.stopLobbyMusic?.();
     await supabaseClient.auth.signOut();
 
