@@ -1312,3 +1312,312 @@ button {
     flex-direction: column !important;
     align-items: center !important;
 }
+
+/* =====================================
+   NEXORA SETTINGS MENU
+   ===================================== */
+
+/* Settings icon */
+.settings-button {
+    display: none;
+    position: fixed;
+    top: 24px;
+    right: 25px;
+    z-index: 1000;
+
+    width: 54px;
+    height: 54px;
+    border: 2px solid rgba(255,255,255,0.7);
+    border-radius: 18px;
+
+    background: linear-gradient(145deg, #a8e5ff, #5bb9f5);
+    color: white;
+    font-size: 27px;
+
+    cursor: pointer;
+    box-shadow: 0 6px 0 #3995d0,
+                0 10px 25px rgba(30,120,190,0.3);
+
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.settings-button.visible {
+    display: grid;
+    place-items: center;
+    animation: settingsAppear 0.5s ease both;
+}
+
+.settings-button:active {
+    transform: scale(0.88);
+    box-shadow: 0 2px 0 #3995d0;
+}
+
+@keyframes settingsAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-15px) scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Dark transparent background */
+.settings-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    background: rgba(20, 65, 105, 0.35);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+.settings-overlay.open {
+    display: flex;
+    animation: settingsFade 0.25s ease;
+}
+
+@keyframes settingsFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Main panel */
+.settings-panel {
+    width: min(460px, 94vw);
+    max-height: 85vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    padding: 25px;
+
+    border: 2px solid rgba(255,255,255,0.85);
+    border-radius: 27px;
+
+    background: linear-gradient(
+        145deg,
+        #e2f7ff,
+        #a9ddff 55%,
+        #c9edff
+    );
+
+    color: #245477;
+
+    box-shadow:
+        0 20px 60px rgba(20,80,130,0.3),
+        inset 0 2px 12px rgba(255,255,255,0.8);
+
+    animation: settingsBounce 0.45s cubic-bezier(.2,1.5,.5,1);
+}
+
+@keyframes settingsBounce {
+    0% { transform: scale(0.75) translateY(30px); opacity: 0; }
+    70% { transform: scale(1.04) translateY(-5px); opacity: 1; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+/* Header */
+.settings-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.settings-header h2 {
+    margin: 0;
+    font-size: 25px;
+    letter-spacing: 2px;
+    color: #22618e;
+}
+
+.settings-header p {
+    margin: 5px 0 0;
+    font-size: 13px;
+    color: #5483a5;
+}
+
+.settings-close {
+    width: 40px;
+    height: 40px;
+    border: none;
+    border-radius: 13px;
+    background: #ffffff;
+    color: #3988bb;
+    font-size: 27px;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #b2d9ee;
+    transition: transform 0.2s;
+}
+
+.settings-close:active {
+    transform: scale(0.85) rotate(8deg);
+}
+
+/* Tabs */
+.settings-tabs {
+    display: flex;
+    gap: 9px;
+    margin-bottom: 24px;
+}
+
+.settings-tab {
+    border: none;
+    border-radius: 13px;
+    padding: 11px 20px;
+    background: rgba(255,255,255,0.5);
+    color: #5483a5;
+    font-weight: bold;
+}
+
+.settings-tab.active {
+    background: white;
+    color: #247bb1;
+    box-shadow: 0 4px 12px rgba(50,130,180,0.15);
+}
+
+/* Content */
+.settings-content h3 {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    color: #397ba7;
+    margin: 18px 0 13px;
+}
+
+.settings-volume-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.settings-volume-row span {
+    min-width: 42px;
+    font-weight: bold;
+    color: #246b9b;
+    text-align: right;
+}
+
+.settings-divider {
+    height: 1px;
+    background: rgba(65,140,190,0.2);
+    margin: 25px 0;
+}
+
+/* Sliders */
+#musicVolumeSlider,
+.music-position-slider {
+    width: 100%;
+    height: 8px;
+    border-radius: 20px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #ffffff;
+    outline: none;
+    cursor: pointer;
+}
+
+#musicVolumeSlider::-webkit-slider-thumb,
+.music-position-slider::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #258bd0;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(30,100,160,0.3);
+}
+
+#musicVolumeSlider::-moz-range-thumb,
+.music-position-slider::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #258bd0;
+    border: 3px solid white;
+}
+
+/* Song time */
+.music-time-row {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 9px;
+    font-size: 12px;
+    color: #5483a5;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Music buttons */
+.music-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+    margin: 25px 0 18px;
+}
+
+.music-controls button {
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 16px;
+    background: white;
+    color: #2779ad;
+    font-size: 23px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #b2d9ee;
+    transition: transform 0.15s;
+}
+
+.music-controls button:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #b2d9ee;
+}
+
+.music-controls .music-play-button {
+    width: 62px;
+    height: 62px;
+    border-radius: 21px;
+    background: linear-gradient(145deg, #65c4f7, #368ed1);
+    color: white;
+    font-size: 27px;
+    box-shadow: 0 6px 0 #2673ad;
+}
+
+/* Playing / stopped status */
+.music-status {
+    margin: 0;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #16834c;
+}
+
+.music-status.stopped {
+    color: #e04444;
+}
+
+/* Mobile adjustments */
+@media (max-width: 500px) {
+    .settings-button {
+        top: 15px;
+        right: 15px;
+        width: 48px;
+        height: 48px;
+    }
+
+    .settings-panel {
+        padding: 20px;
+    }
+}
