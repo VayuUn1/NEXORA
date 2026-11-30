@@ -117,7 +117,9 @@ window.NexoraAudio = {
     restart() {
         lobbyMusic.currentTime = 0;
     },
-
+get audio() {
+    return lobbyMusic;
+},
     get isPlaying() {
         return !lobbyMusic.paused;
     },
