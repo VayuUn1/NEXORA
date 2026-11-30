@@ -381,6 +381,7 @@ document.getElementById("guestButton")
 
 document.getElementById("logoutButton")
     ?.addEventListener("click", async () => {
+       window.stopLobbyMusic?.();
         await supabaseClient.auth.signOut();
 
         currentUser = null;
@@ -508,7 +509,6 @@ function wait(milliseconds) {
 }
 
 async function enterLobby() {
-       window.startLobbyMusic?.();
     if (isInLobby) return;
 
     if (!currentUser && !isGuest) {
@@ -516,6 +516,7 @@ async function enterLobby() {
     }
 
     isInLobby = true;
+   window.startLobbyMusic?.();
 
     playGalaxySound();
 
@@ -1017,6 +1018,7 @@ window.continueAsGuest = function () {
 };
 
 window.logout = async function () {
+   window.stopLobbyMusic?.();
     await supabaseClient.auth.signOut();
 
     currentUser = null;
