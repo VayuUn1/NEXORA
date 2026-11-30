@@ -508,6 +508,7 @@ function wait(milliseconds) {
 }
 
 async function enterLobby() {
+       window.startLobbyMusic?.();
     if (isInLobby) return;
 
     if (!currentUser && !isGuest) {
