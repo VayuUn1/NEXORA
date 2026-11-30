@@ -13,6 +13,73 @@
 
 <body>
 
+<!-- NEXORA SETTINGS -->
+<button id="settingsButton" class="settings-button" aria-label="Open settings">
+    ⚙
+</button>
+
+<div id="settingsOverlay" class="settings-overlay hidden">
+    <div id="settingsPanel" class="settings-panel">
+
+        <div class="settings-header">
+            <div>
+                <h2>SETTINGS</h2>
+                <p>Make your adventure yours.</p>
+            </div>
+
+            <button id="closeSettings" class="settings-close">×</button>
+        </div>
+
+        <div class="settings-tabs">
+            <button class="settings-tab active">♫ Audio</button>
+        </div>
+
+        <div class="settings-content">
+
+            <h3>MUSIC VOLUME</h3>
+
+            <div class="settings-volume-row">
+                <input
+                    id="musicVolumeSlider"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="35"
+                >
+
+                <span id="musicVolumeText">35%</span>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <h3>MUSIC POSITION</h3>
+
+            <input
+                id="musicPositionSlider"
+                class="music-position-slider"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+            >
+
+            <div class="music-time-row">
+                <span id="musicCurrentTime">0:00</span>
+                <span id="musicDuration">0:00</span>
+            </div>
+
+            <div class="music-controls">
+                <button id="restartMusic" aria-label="Restart music">↻</button>
+                <button id="toggleMusic" class="music-play-button">Ⅱ</button>
+            </div>
+
+            <p id="musicStatus" class="music-status">● MUSIC PLAYING</p>
+
+        </div>
+
+    </div>
+</div>
+
   <!-- =====================================
        ORIGINAL SEASIDE WORLD
        KEEPING OUR BEAUTIFUL BACKGROUND
@@ -440,6 +507,7 @@
   <!-- MAIN GAME SCRIPT -->
 
   <script src="script.js"></script>
+  <script src="js/lobby.js"></script>
   <script src="js/lobby.js"></script>
 
 </body>
