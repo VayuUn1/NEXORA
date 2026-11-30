@@ -375,14 +375,17 @@ document.getElementById("guestButton")
     });
 
 
+
 /* =========================================
    10. LOGOUT
    ========================================= */
 
 document.getElementById("logoutButton")
-    ?.addEventListener("click", async () =>
-       window.hideLobbySettings?.();
-       window.stopLobbyMusic?.();
+    ?.addEventListener("click", async () => {
+
+        window.hideLobbySettings?.();
+        window.stopLobbyMusic?.();
+
         await supabaseClient.auth.signOut();
 
         currentUser = null;
@@ -405,6 +408,8 @@ document.getElementById("logoutButton")
 
         showPage("homePage");
     });
+
+ 
 
 
 /* =========================================
