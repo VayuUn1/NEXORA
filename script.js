@@ -592,6 +592,10 @@ if (gear) {
     gear.style.zIndex = "99999";
 }
 
+// END OF ENTER LOBBY FUNCTION
+}
+
+// PLAY BUTTON
 if (playButton) {
     playButton.addEventListener("click", enterLobby);
 }
