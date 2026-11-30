@@ -94,7 +94,13 @@ settingsOverlay?.addEventListener("click", (event) => {
 
 // Show the gear only after entering the lobby
 window.showLobbySettings = function () {
-    settingsButton?.classList.add("visible");
+    console.log("SHOW SETTINGS CALLED");
+
+    if (settingsButton) {
+        settingsButton.style.display = "grid";
+        settingsButton.style.visibility = "visible";
+        settingsButton.style.opacity = "1";
+    }
 };
 
 // Hide settings when leaving the lobby
