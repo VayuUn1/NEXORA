@@ -86,3 +86,82 @@ if (originalCharacter && previewContainer) {
 
     previewContainer.appendChild(previewCharacter);
 }
+// =================================
+// NEXORA — ACCESSORY INVENTORY
+// =================================
+
+const accessoryGrid = document.getElementById("accessoryGrid");
+
+const accessories = [
+    {
+        id: "none",
+        name: "NONE",
+        image: null,
+        locked: false
+    },
+    {
+        id: "baseball-cap",
+        name: "BASEBALL CAP",
+        image: "assets/accessories/baseball-cap.png",
+        locked: false
+    },
+    {
+        id: "helicopter-cap",
+        name: "HELICOPTER CAP",
+        image: "assets/accessories/helicopter-cap.png",
+        locked: false
+    },
+    {
+        id: "mystery",
+        name: "MYSTERY",
+        image: null,
+        locked: true
+    }
+];
+
+if (accessoryGrid) {
+
+    accessories.forEach(accessory => {
+
+        const card = document.createElement("button");
+
+        card.className = "accessory-card";
+        card.dataset.accessory = accessory.id;
+
+        if (accessory.locked) {
+            card.classList.add("locked");
+        }
+
+        if (accessory.image) {
+            const image = document.createElement("img");
+            image.src = accessory.image;
+            image.alt = accessory.name;
+            card.appendChild(image);
+        } else {
+            const icon = document.createElement("span");
+            icon.textContent = accessory.locked ? "🔒" : "✕";
+            icon.className = "accessory-icon";
+            card.appendChild(icon);
+        }
+
+        const label = document.createElement("span");
+        label.textContent = accessory.name;
+
+        card.appendChild(label);
+
+        accessoryGrid.appendChild(card);
+
+        if (!accessory.locked) {
+            card.addEventListener("click", () => {
+
+                document.querySelectorAll(".accessory-card")
+                    .forEach(item => item.classList.remove("selected"));
+
+                card.classList.add("selected");
+
+            });
+        }
+
+    });
+
+}
