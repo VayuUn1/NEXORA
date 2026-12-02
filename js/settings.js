@@ -83,7 +83,10 @@ function hideSettings() {
     settingsOverlay.classList.add("hidden");
 }
 
-settingsButton?.addEventListener("click", openSettings);
+settingsButton?.addEventListener("click", () => {
+    console.log("SETTINGS BUTTON CLICKED!");
+    openSettings();
+});
 closeSettings?.addEventListener("click", hideSettings);
 
 settingsOverlay?.addEventListener("click", (event) => {
