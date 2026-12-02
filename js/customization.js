@@ -27,3 +27,39 @@ if (closeCustomization && customizationOverlay) {
         }, 250);
     });
 }
+// =================================
+// CUSTOMIZATION TAB SWITCHING
+// =================================
+
+const customizationTabs = document.querySelectorAll(".custom-tab");
+
+customizationTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+
+        // Remove active state from all tabs
+        customizationTabs.forEach(button => {
+            button.classList.remove("active");
+        });
+
+        // Activate clicked tab
+        tab.classList.add("active");
+
+        // Hide all tab contents
+        document.querySelectorAll(".customization-tab-content")
+            .forEach(content => {
+                content.classList.add("hidden");
+            });
+
+        // Show selected tab content
+        const selectedTab = tab.dataset.tab;
+
+        if (selectedTab === "accessory") {
+            document.getElementById("accessoryTab").classList.remove("hidden");
+        }
+
+        if (selectedTab === "color") {
+            document.getElementById("colorTab").classList.remove("hidden");
+        }
+
+    });
+});
