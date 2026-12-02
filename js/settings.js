@@ -67,12 +67,21 @@ function playSettingsClick() {
 
 // Open settings
 function openSettings() {
-    if (!settingsOverlay) return;
+    console.log("OPEN SETTINGS RUNNING");
+
+    if (!settingsOverlay) {
+        console.log("ERROR: settingsOverlay not found!");
+        return;
+    }
+
+    console.log("Overlay found!");
 
     playSettingsClick();
 
     settingsOverlay.classList.remove("hidden");
     settingsOverlay.classList.add("open");
+
+    console.log("Settings menu opened!");
 }
 
 // Close settings
