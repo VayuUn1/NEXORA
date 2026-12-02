@@ -31,6 +31,78 @@
                 <p>Make your adventure yours.</p>
             </div>
 
+<!-- NEXORA CHARACTER CUSTOMIZATION -->
+<div id="customizationOverlay" class="customization-overlay hidden">
+
+    <div class="customization-panel">
+
+        <!-- HEADER -->
+        <div class="customization-header">
+            <div>
+                <h2>CUSTOMIZE</h2>
+                <p>Make your buddy unique!</p>
+            </div>
+
+            <button id="closeCustomization" class="customization-close">
+                ×
+            </button>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="customization-main">
+
+            <!-- CHARACTER PREVIEW -->
+            <div class="character-preview">
+
+                <div class="character-floor">
+                    <div id="customCharacterPreview">
+                        <!-- Character preview goes here -->
+                    </div>
+                </div>
+
+                <div class="character-flip-controls">
+                    <button id="flipHorizontal">↔</button>
+                    <button id="flipVertical">↕</button>
+                </div>
+
+            </div>
+
+            <!-- CUSTOMIZATION OPTIONS -->
+            <div class="customization-options">
+
+                <div class="customization-tabs">
+                    <button class="custom-tab active" data-tab="accessory">
+                        🎩 ACCESSORY
+                    </button>
+
+                    <button class="custom-tab" data-tab="color">
+                        🎨 COLOR
+                    </button>
+                </div>
+
+                <div id="accessoryTab" class="customization-tab-content">
+                    <div id="accessoryGrid" class="accessory-grid"></div>
+                </div>
+
+                <div id="colorTab" class="customization-tab-content hidden">
+                    <div id="colorGrid" class="color-grid"></div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="customization-footer">
+            <button id="saveCustomization" class="customization-save">
+                SAVE
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
             <button id="closeSettings" class="settings-close">×</button>
         </div>
 
