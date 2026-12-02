@@ -63,3 +63,26 @@ customizationTabs.forEach(tab => {
 
     });
 });
+// =================================
+// NEXORA — CHARACTER PREVIEW
+// =================================
+
+const originalCharacter = document.getElementById("nexoraCharacter");
+const previewContainer = document.getElementById("customCharacterPreview");
+
+if (originalCharacter && previewContainer) {
+
+    const previewCharacter = originalCharacter.cloneNode(true);
+
+    previewCharacter.removeAttribute("id");
+    previewCharacter.id = "customCharacter";
+
+    previewCharacter.style.position = "relative";
+    previewCharacter.style.left = "auto";
+    previewCharacter.style.bottom = "auto";
+    previewCharacter.style.transform = "none";
+    previewCharacter.style.animation = "none";
+    previewCharacter.style.margin = "0 auto";
+
+    previewContainer.appendChild(previewCharacter);
+}
