@@ -591,7 +591,12 @@ if (gear) {
     gear.style.opacity = "1";
     gear.style.zIndex = "99999";
 }
+// Show character customization button
+const customizationButton = document.getElementById("customizationButton");
 
+if (customizationButton) {
+    customizationButton.classList.add("visible");
+}
 // END OF ENTER LOBBY FUNCTION
 }
 
