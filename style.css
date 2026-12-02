@@ -1318,15 +1318,24 @@ button {
    ===================================== */
 
 /* Settings icon */
+
 .settings-button {
     display: none;
     position: fixed;
     top: 24px;
     right: 25px;
-    z-index: 1000;
+    z-index: 99999;
 
     width: 54px;
     height: 54px;
+    padding: 0;
+    margin: 0;
+
+    display: none;
+    place-items: center;
+    text-align: center;
+    line-height: 1;
+
     border: 2px solid rgba(255,255,255,0.7);
     border-radius: 18px;
 
@@ -1340,6 +1349,7 @@ button {
 
     transition: transform 0.2s, box-shadow 0.2s;
 }
+
 
 .settings-button.visible {
     display: grid;
