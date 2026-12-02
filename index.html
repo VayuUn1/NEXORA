@@ -19,9 +19,11 @@
 <button id="settingsButton" class="settings-button" aria-label="Open settings">
     ⚙
 </button>
+
 <button id="customizationButton" class="customization-button" aria-label="Customize character">
     ☺
 </button>
+
 <div id="settingsOverlay" class="settings-overlay hidden">
     <div id="settingsPanel" class="settings-panel">
 
@@ -30,6 +32,60 @@
                 <h2>SETTINGS</h2>
                 <p>Make your adventure yours.</p>
             </div>
+
+            <button id="closeSettings" class="settings-close">×</button>
+        </div>
+
+        <div class="settings-tabs">
+            <button class="settings-tab active">♫ Audio</button>
+        </div>
+
+        <div class="settings-content">
+
+            <h3>MUSIC VOLUME</h3>
+
+            <div class="settings-volume-row">
+                <input
+                    id="musicVolumeSlider"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="35"
+                >
+
+                <span id="musicVolumeText">35%</span>
+            </div>
+
+            <div class="settings-divider"></div>
+
+            <h3>MUSIC POSITION</h3>
+
+            <input
+                id="musicPositionSlider"
+                class="music-position-slider"
+                type="range"
+                min="0"
+                max="100"
+                value="0"
+            >
+
+            <div class="music-time-row">
+                <span id="musicCurrentTime">0:00</span>
+                <span id="musicDuration">0:00</span>
+            </div>
+
+            <div class="music-controls">
+                <button id="restartMusic" aria-label="Restart music">↻</button>
+                <button id="toggleMusic" class="music-play-button">Ⅱ</button>
+            </div>
+
+            <p id="musicStatus" class="music-status">● MUSIC PLAYING</p>
+
+        </div>
+
+    </div>
+</div>
+
 
 <!-- NEXORA CHARACTER CUSTOMIZATION -->
 <div id="customizationOverlay" class="customization-overlay hidden">
@@ -103,153 +159,101 @@
 
 </div>
 
-            <button id="closeSettings" class="settings-close">×</button>
-        </div>
 
-        <div class="settings-tabs">
-            <button class="settings-tab active">♫ Audio</button>
-        </div>
+<!-- =====================================
+     ORIGINAL SEASIDE WORLD
+     KEEPING OUR BEAUTIFUL BACKGROUND
+====================================== -->
 
-        <div class="settings-content">
-
-            <h3>MUSIC VOLUME</h3>
-
-            <div class="settings-volume-row">
-                <input
-                    id="musicVolumeSlider"
-                    type="range"
-                    min="0"
-                    max="100"
-                    value="35"
-                >
-
-                <span id="musicVolumeText">35%</span>
-            </div>
-
-            <div class="settings-divider"></div>
-
-            <h3>MUSIC POSITION</h3>
-
-            <input
-                id="musicPositionSlider"
-                class="music-position-slider"
-                type="range"
-                min="0"
-                max="100"
-                value="0"
-            >
-
-            <div class="music-time-row">
-                <span id="musicCurrentTime">0:00</span>
-                <span id="musicDuration">0:00</span>
-            </div>
-
-            <div class="music-controls">
-                <button id="restartMusic" aria-label="Restart music">↻</button>
-                <button id="toggleMusic" class="music-play-button">Ⅱ</button>
-            </div>
-
-            <p id="musicStatus" class="music-status">● MUSIC PLAYING</p>
-
-        </div>
-
-    </div>
-</div>
-
-  <!-- =====================================
-       ORIGINAL SEASIDE WORLD
-       KEEPING OUR BEAUTIFUL BACKGROUND
-  ====================================== -->
-
-  <div class="world-scene" aria-hidden="true">
+<div class="world-scene" aria-hidden="true">
 
     <div class="sun"></div>
 
     <div class="cloud cloud-one">
-      <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
     </div>
 
     <div class="cloud cloud-two">
-      <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
     </div>
 
     <div class="cloud cloud-three">
-      <span></span><span></span><span></span>
+        <span></span><span></span><span></span>
     </div>
 
     <div class="far-islands"></div>
     <div class="near-islands"></div>
 
     <div class="ocean">
-      <div class="wave wave-one"></div>
-      <div class="wave wave-two"></div>
-      <div class="wave wave-three"></div>
+        <div class="wave wave-one"></div>
+        <div class="wave wave-two"></div>
+        <div class="wave wave-three"></div>
     </div>
 
     <div class="raft">
-      <div class="raft-plank"></div>
-      <div class="raft-plank"></div>
-      <div class="raft-plank"></div>
-      <div class="raft-shadow"></div>
+        <div class="raft-plank"></div>
+        <div class="raft-plank"></div>
+        <div class="raft-plank"></div>
+        <div class="raft-shadow"></div>
     </div>
 
-  </div>
+</div>
 
 
-  <!-- =====================================
-       NEW NEXORA LOBBY WORLD
-  ====================================== -->
+<!-- =====================================
+     NEW NEXORA LOBBY WORLD
+====================================== -->
 
-  <div id="lobbyScene" class="lobby-scene hidden">
+<div id="lobbyScene" class="lobby-scene hidden">
 
     <!-- SKY -->
 
     <div class="lobby-sky">
 
-      <div class="lobby-sun">
-        <div class="sun-glow"></div>
-      </div>
+        <div class="lobby-sun">
+            <div class="sun-glow"></div>
+        </div>
 
-      <!-- CLOUDS -->
+        <!-- CLOUDS -->
 
-      <div class="lobby-cloud lobby-cloud-one">
-        <span></span><span></span><span></span>
-      </div>
+        <div class="lobby-cloud lobby-cloud-one">
+            <span></span><span></span><span></span>
+        </div>
 
-      <div class="lobby-cloud lobby-cloud-two">
-        <span></span><span></span><span></span>
-      </div>
+        <div class="lobby-cloud lobby-cloud-two">
+            <span></span><span></span><span></span>
+        </div>
 
-      <div class="lobby-cloud lobby-cloud-three">
-        <span></span><span></span><span></span>
-      </div>
+        <div class="lobby-cloud lobby-cloud-three">
+            <span></span><span></span><span></span>
+        </div>
 
-      <!-- DISTANT MOUNTAINS -->
+        <!-- DISTANT MOUNTAINS -->
 
-      <div class="mountain mountain-back">
-        <div class="mountain-peak"></div>
-      </div>
+        <div class="mountain mountain-back">
+            <div class="mountain-peak"></div>
+        </div>
 
-      <div class="mountain mountain-middle">
-        <div class="mountain-peak"></div>
-      </div>
+        <div class="mountain mountain-middle">
+            <div class="mountain-peak"></div>
+        </div>
 
-      <div class="mountain mountain-side">
-        <div class="mountain-peak"></div>
-      </div>
+        <div class="mountain mountain-side">
+            <div class="mountain-peak"></div>
+        </div>
 
-      <!-- GRASS HILLS -->
+        <!-- GRASS HILLS -->
 
-      <div class="lobby-hills"></div>
+        <div class="lobby-hills"></div>
 
-      <!-- GROUND -->
+        <!-- GROUND -->
 
-      <div class="lobby-ground">
-        <div class="grass-decoration grass-one"></div>
-        <div class="grass-decoration grass-two"></div>
-        <div class="grass-decoration grass-three"></div>
-        <div class="grass-decoration grass-four"></div>
-      </div>
+        <div class="lobby-ground">
+            <div class="grass-decoration grass-one"></div>
+            <div class="grass-decoration grass-two"></div>
+            <div class="grass-decoration grass-three"></div>
+            <div class="grass-decoration grass-four"></div>
+        </div>
 
     </div>
 
@@ -258,57 +262,57 @@
 
     <div class="character-stage">
 
-      <div class="stone-shadow"></div>
+        <div class="stone-shadow"></div>
 
-      <div class="stone-pedestal">
+        <div class="stone-pedestal">
 
-        <div class="stone-top"></div>
+            <div class="stone-top"></div>
 
-        <div class="stone-body">
+            <div class="stone-body">
 
-          <div class="stone-detail stone-detail-one"></div>
-          <div class="stone-detail stone-detail-two"></div>
-          <div class="stone-detail stone-detail-three"></div>
+                <div class="stone-detail stone-detail-one"></div>
+                <div class="stone-detail stone-detail-two"></div>
+                <div class="stone-detail stone-detail-three"></div>
 
-        </div>
-
-      </div>
-
-
-      <!-- OUR FIRST CHARACTER -->
-
-      <div id="nexoraCharacter" class="nexora-character">
-
-        <!-- BODY -->
-
-        <div class="character-body">
-
-          <!-- EYES -->
-
-          <div class="character-eyes">
-
-            <div class="character-eye">
-              <div class="character-pupil"></div>
             </div>
 
-            <div class="character-eye">
-              <div class="character-pupil"></div>
+        </div>
+
+
+        <!-- OUR FIRST CHARACTER -->
+
+        <div id="nexoraCharacter" class="nexora-character">
+
+            <!-- BODY -->
+
+            <div class="character-body">
+
+                <!-- EYES -->
+
+                <div class="character-eyes">
+
+                    <div class="character-eye">
+                        <div class="character-pupil"></div>
+                    </div>
+
+                    <div class="character-eye">
+                        <div class="character-pupil"></div>
+                    </div>
+
+                </div>
+
             </div>
 
-          </div>
+            <!-- LEGS -->
+
+            <div class="character-legs">
+
+                <div class="character-leg character-leg-left"></div>
+                <div class="character-leg character-leg-right"></div>
+
+            </div>
 
         </div>
-
-        <!-- LEGS -->
-
-        <div class="character-legs">
-
-          <div class="character-leg character-leg-left"></div>
-          <div class="character-leg character-leg-right"></div>
-
-        </div>
-
-      </div>
 
     </div>
 
@@ -317,78 +321,78 @@
 
     <div class="lobby-interface">
 
-      <div class="lobby-logo">
-        NEXORA
-      </div>
+        <div class="lobby-logo">
+            NEXORA
+        </div>
 
-      <div class="lobby-subtitle">
-        YOUR ADVENTURE BEGINS HERE
-      </div>
+        <div class="lobby-subtitle">
+            YOUR ADVENTURE BEGINS HERE
+        </div>
 
     </div>
 
-  </div>
+</div>
 
 
-  <!-- =====================================
-       TRANSITION OVERLAY
-  ====================================== -->
+<!-- =====================================
+     TRANSITION OVERLAY
+====================================== -->
 
-  <div id="transitionOverlay" class="transition-overlay hidden">
+<div id="transitionOverlay" class="transition-overlay hidden">
     <div class="transition-stars"></div>
-  </div>
+</div>
 
 
-  <!-- =====================================
-       HEADER
-  ====================================== -->
+<!-- =====================================
+     HEADER
+====================================== -->
 
-  <header class="header">
+<header class="header">
 
     <h2>NEXORA</h2>
 
     <div id="userDisplay"></div>
 
-  </header>
+</header>
 
 
-  <!-- =====================================
-       MAIN CONTENT
-  ====================================== -->
+<!-- =====================================
+     MAIN CONTENT
+====================================== -->
 
-  <main>
+<main>
 
     <!-- HOME PAGE -->
 
     <section id="homePage" class="page">
 
-      <div class="small-star">✦ ✧ ✦</div>
+        <div class="small-star">✦ ✧ ✦</div>
 
-      <p class="eyebrow">
-        A WORLD THAT GROWS WITH YOU
-      </p>
+        <p class="eyebrow">
+            A WORLD THAT GROWS WITH YOU
+        </p>
 
-      <h1>Your next adventure awaits.</h1>
+        <h1>Your next adventure awaits.</h1>
 
-      <p class="description">
-        Discover a little world, make it yours, and let your adventure begin.
-      </p>
+        <p class="description">
+            Discover a little world, make it yours, and let your adventure begin.
+        </p>
 
-      <button id="playButton" disabled>
-        PLAY
-      </button>
+        <button id="playButton" disabled>
+            PLAY
+        </button>
 
-      <button id="registerButton" class="secondary-button">
-        CREATE ACCOUNT
-      </button>
+        <button id="registerButton" class="secondary-button">
+            CREATE ACCOUNT
+        </button>
 
-      <button id="loginButton" class="secondary-button">
-        LOG IN
-      </button>
+        <button id="loginButton" class="secondary-button">
+            LOG IN
+        </button>
 
-      <button id="guestButton" class="guest-button">
-        CONTINUE AS GUEST
-      </button>
+        <button id="guestButton" class="guest-button">
+            CONTINUE AS GUEST
+        </button>
 
     </section>
 
@@ -397,60 +401,60 @@
 
     <section id="registerPage" class="page hidden">
 
-      <p class="eyebrow">START YOUR JOURNEY</p>
+        <p class="eyebrow">START YOUR JOURNEY</p>
 
-      <h1>Create account</h1>
+        <h1>Create account</h1>
 
-      <p>Make a home in the NEXORA world.</p>
+        <p>Make a home in the NEXORA world.</p>
 
-      <form id="registerForm">
+        <form id="registerForm">
 
-        <input
-          id="registerEmail"
-          type="email"
-          placeholder="Email address"
-          autocomplete="email"
-          required
-        >
+            <input
+                id="registerEmail"
+                type="email"
+                placeholder="Email address"
+                autocomplete="email"
+                required
+            >
 
-        <input
-          id="registerUsername"
-          type="text"
-          placeholder="Username (3–20 characters)"
-          minlength="3"
-          maxlength="20"
-          autocomplete="username"
-          required
-        >
+            <input
+                id="registerUsername"
+                type="text"
+                placeholder="Username (3–20 characters)"
+                minlength="3"
+                maxlength="20"
+                autocomplete="username"
+                required
+            >
 
-        <input
-          id="registerPassword"
-          type="password"
-          placeholder="Password (at least 8 characters)"
-          minlength="8"
-          autocomplete="new-password"
-          required
-        >
+            <input
+                id="registerPassword"
+                type="password"
+                placeholder="Password (at least 8 characters)"
+                minlength="8"
+                autocomplete="new-password"
+                required
+            >
 
-        <input
-          id="confirmPassword"
-          type="password"
-          placeholder="Confirm password"
-          autocomplete="new-password"
-          required
-        >
+            <input
+                id="confirmPassword"
+                type="password"
+                placeholder="Confirm password"
+                autocomplete="new-password"
+                required
+            >
 
-        <button type="submit">
-          CREATE ACCOUNT
+            <button type="submit">
+                CREATE ACCOUNT
+            </button>
+
+        </form>
+
+        <p id="registerMessage" class="message"></p>
+
+        <button id="backFromRegister" class="text-button">
+            ← BACK
         </button>
-
-      </form>
-
-      <p id="registerMessage" class="message"></p>
-
-      <button id="backFromRegister" class="text-button">
-        ← BACK
-      </button>
 
     </section>
 
@@ -459,45 +463,45 @@
 
     <section id="loginPage" class="page hidden">
 
-      <p class="eyebrow">WELCOME BACK</p>
+        <p class="eyebrow">WELCOME BACK</p>
 
-      <h1>Log in</h1>
+        <h1>Log in</h1>
 
-      <p>Your adventure is waiting.</p>
+        <p>Your adventure is waiting.</p>
 
-      <form id="loginForm">
+        <form id="loginForm">
 
-        <input
-          id="loginEmail"
-          type="email"
-          placeholder="Email address"
-          autocomplete="email"
-          required
-        >
+            <input
+                id="loginEmail"
+                type="email"
+                placeholder="Email address"
+                autocomplete="email"
+                required
+            >
 
-        <input
-          id="loginPassword"
-          type="password"
-          placeholder="Password"
-          autocomplete="current-password"
-          required
-        >
+            <input
+                id="loginPassword"
+                type="password"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+            >
 
-        <button type="submit">
-          LOG IN
+            <button type="submit">
+                LOG IN
+            </button>
+
+        </form>
+
+        <p id="loginMessage" class="message"></p>
+
+        <button id="forgotButton" class="text-button">
+            FORGOT PASSWORD?
         </button>
 
-      </form>
-
-      <p id="loginMessage" class="message"></p>
-
-      <button id="forgotButton" class="text-button">
-        FORGOT PASSWORD?
-      </button>
-
-      <button id="backFromLogin" class="text-button">
-        ← BACK
-      </button>
+        <button id="backFromLogin" class="text-button">
+            ← BACK
+        </button>
 
     </section>
 
@@ -506,33 +510,33 @@
 
     <section id="forgotPage" class="page hidden">
 
-      <p class="eyebrow">ACCOUNT RECOVERY</p>
+        <p class="eyebrow">ACCOUNT RECOVERY</p>
 
-      <h1>Reset password</h1>
+        <h1>Reset password</h1>
 
-      <p>Enter your email to request a reset link.</p>
+        <p>Enter your email to request a reset link.</p>
 
-      <form id="forgotForm">
+        <form id="forgotForm">
 
-        <input
-          id="forgotEmail"
-          type="email"
-          placeholder="Email address"
-          autocomplete="email"
-          required
-        >
+            <input
+                id="forgotEmail"
+                type="email"
+                placeholder="Email address"
+                autocomplete="email"
+                required
+            >
 
-        <button type="submit">
-          SEND RESET EMAIL
+            <button type="submit">
+                SEND RESET EMAIL
+            </button>
+
+        </form>
+
+        <p id="forgotMessage" class="message"></p>
+
+        <button id="backFromForgot" class="text-button">
+            ← BACK TO LOGIN
         </button>
-
-      </form>
-
-      <p id="forgotMessage" class="message"></p>
-
-      <button id="backFromForgot" class="text-button">
-        ← BACK TO LOGIN
-      </button>
 
     </section>
 
@@ -541,50 +545,51 @@
 
     <section id="worldPage" class="page hidden">
 
-      <p class="eyebrow">YOUR WORLD</p>
+        <p class="eyebrow">YOUR WORLD</p>
 
-      <h1 id="welcomeMessage">Welcome!</h1>
+        <h1 id="welcomeMessage">Welcome!</h1>
 
-      <p>Your adventure awaits. This is only the beginning.</p>
+        <p>Your adventure awaits. This is only the beginning.</p>
 
-      <button id="logoutButton">
-        LOG OUT
-      </button>
+        <button id="logoutButton">
+            LOG OUT
+        </button>
 
     </section>
 
-  </main>
+</main>
 
 
-  <!-- =====================================
-       SECRET DRAGGABLE FISHING ROD
-  ====================================== -->
+<!-- =====================================
+     SECRET DRAGGABLE FISHING ROD
+====================================== -->
 
-  <div
+<div
     id="magicRod"
     role="img"
     aria-label="Secret fishing rod. Drag it around!"
-  >
+>
 
     <div class="rod-stick"></div>
     <div class="rod-grip"></div>
     <div class="rod-line"></div>
     <div class="rod-bobber"></div>
 
-  </div>
+</div>
 
 
-  <!-- =====================================
-       LIBRARIES
-  ====================================== -->
+<!-- =====================================
+     LIBRARIES
+====================================== -->
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- MAIN GAME SCRIPT -->
+<!-- MAIN GAME SCRIPT -->
 
-  <script src="script.js"></script>
-  <script src="js/lobby.js"></script>
-  <script src="js/settings.js"></script>
-  <script src="js/customization.js"></script>
+<script src="script.js"></script>
+<script src="js/lobby.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/customization.js"></script>
+
 </body>
 </html>
