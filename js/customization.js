@@ -102,7 +102,7 @@ const accessories = [
     {
         id: "baseball-cap",
         name: "BASEBALL CAP",
-        image: "assets/accessories/baseball-cap.png",
+        image: "assets/accessories/Baseball-cap.png",
         locked: false
     },
     {
