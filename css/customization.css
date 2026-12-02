@@ -1,1 +1,54 @@
 
+/* =================================
+   NEXORA — CHARACTER BUTTON
+   ================================= */
+
+.customization-button {
+    position: fixed;
+    top: 24px;
+    right: 88px;
+
+    width: 48px;
+    height: 48px;
+
+    display: none;
+    place-items: center;
+
+    padding: 0;
+    margin: 0;
+
+    border: 3px solid #ffffff;
+    border-radius: 16px;
+
+    background: linear-gradient(145deg, #ffffff, #dff3ff);
+    color: #438fc9;
+
+    font-size: 29px;
+    font-weight: bold;
+    line-height: 1;
+
+    cursor: pointer;
+    z-index: 99999;
+
+    box-shadow: 0 5px 0 #a9d5ed,
+                0 8px 16px rgba(40, 120, 180, 0.2);
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.customization-button.visible {
+    display: grid;
+}
+
+.customization-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #a9d5ed,
+                0 12px 18px rgba(40, 120, 180, 0.2);
+}
+
+.customization-button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #a9d5ed;
+}
+
