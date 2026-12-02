@@ -1,7 +1,7 @@
 // =================================
 // NEXORA — CUSTOMIZATION MENU
 // =================================
-
+console.log("NEXORA CUSTOMIZATION LOADED!");
 const customizationButton = document.getElementById("customizationButton");
 const customizationOverlay = document.getElementById("customizationOverlay");
 const closeCustomization = document.getElementById("closeCustomization");
