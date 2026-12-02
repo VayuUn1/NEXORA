@@ -377,3 +377,72 @@
         min-height: 170px;
     }
 }
+/* =================================
+   NEXORA — ACCESSORY INVENTORY
+================================= */
+
+.accessory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 12px 4px;
+}
+
+.accessory-card {
+    position: relative;
+    min-width: 0;
+    min-height: 115px;
+    padding: 10px !important;
+    margin: 0 !important;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 3px solid #d8eafa;
+    border-radius: 16px;
+
+    background: linear-gradient(145deg, #ffffff, #edf7ff);
+    color: #438fc9;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.accessory-card img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.accessory-icon {
+    font-size: 35px;
+}
+
+.accessory-card:hover {
+    transform: translateY(-3px);
+    border-color: #75bdf4;
+}
+
+.accessory-card.selected {
+    border-color: #3199ff;
+    background: linear-gradient(145deg, #e5f4ff, #ffffff);
+    box-shadow: 0 0 0 3px rgba(49, 153, 255, 0.15);
+}
+
+.accessory-card.locked {
+    opacity: 0.65;
+    background: #e9eef5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .accessory-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
