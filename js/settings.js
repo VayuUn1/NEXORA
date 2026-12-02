@@ -155,14 +155,23 @@ function updateMusicStatus() {
 function updateMusicTimeline() {
     if (!audio) return;
 
-    const duration = audio.duration || 0;
-    const current = audio.currentTime || 0;
+    const duration = Math.min(audio.duration || 0, 142);
+    const current = Math.min(audio.currentTime || 0, 142);
 
-    positionSlider.max = duration || 100;
+    positionSlider.max = 142;
     positionSlider.value = current;
 
     currentTimeText.textContent = formatTime(current);
-    durationText.textContent = formatTime(duration);
+    durationText.textContent = formatTime(142);
+
+    // Stop playback at 2:22
+    if (audio.currentTime >= 142 && !audio.paused) {
+        audio.pause();
+        audio.currentTime = 142;
+        positionSlider.value = 142;
+        currentTimeText.textContent = "2:22";
+        updateMusicStatus();
+    }
 }
 
 // Seek through the song
