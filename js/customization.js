@@ -1,3 +1,4 @@
+
 // =================================
 // NEXORA — CUSTOMIZATION MENU
 // =================================
@@ -27,6 +28,8 @@ if (closeCustomization && customizationOverlay) {
         }, 250);
     });
 }
+
+
 // =================================
 // CUSTOMIZATION TAB SWITCHING
 // =================================
@@ -36,21 +39,17 @@ const customizationTabs = document.querySelectorAll(".custom-tab");
 customizationTabs.forEach(tab => {
     tab.addEventListener("click", () => {
 
-        // Remove active state from all tabs
         customizationTabs.forEach(button => {
             button.classList.remove("active");
         });
 
-        // Activate clicked tab
         tab.classList.add("active");
 
-        // Hide all tab contents
         document.querySelectorAll(".customization-tab-content")
             .forEach(content => {
                 content.classList.add("hidden");
             });
 
-        // Show selected tab content
         const selectedTab = tab.dataset.tab;
 
         if (selectedTab === "accessory") {
@@ -60,9 +59,10 @@ customizationTabs.forEach(tab => {
         if (selectedTab === "color") {
             document.getElementById("colorTab").classList.remove("hidden");
         }
-
     });
 });
+
+
 // =================================
 // NEXORA — CHARACTER PREVIEW
 // =================================
@@ -70,9 +70,10 @@ customizationTabs.forEach(tab => {
 const originalCharacter = document.getElementById("nexoraCharacter");
 const previewContainer = document.getElementById("customCharacterPreview");
 
-if (originalCharacter && previewContainer) {
+let previewCharacter = null;
 
-    const previewCharacter = originalCharacter.cloneNode(true);
+if (originalCharacter && previewContainer) {
+    previewCharacter = originalCharacter.cloneNode(true);
 
     previewCharacter.removeAttribute("id");
     previewCharacter.id = "customCharacter";
@@ -86,6 +87,8 @@ if (originalCharacter && previewContainer) {
 
     previewContainer.appendChild(previewCharacter);
 }
+
+
 // =================================
 // NEXORA — ACCESSORY INVENTORY
 // =================================
@@ -93,12 +96,7 @@ if (originalCharacter && previewContainer) {
 const accessoryGrid = document.getElementById("accessoryGrid");
 
 const accessories = [
-    {
-        id: "none",
-        name: "NONE",
-        image: null,
-        locked: false
-    },
+    { id: "none", name: "NONE", image: null, locked: false },
     {
         id: "baseball-cap",
         name: "BASEBALL CAP",
@@ -111,20 +109,58 @@ const accessories = [
         image: "assets/accessories/helicopter-cap.png",
         locked: false
     },
-    {
-        id: "mystery",
-        name: "MYSTERY",
-        image: null,
-        locked: true
-    }
+    { id: "mystery", name: "MYSTERY", image: null, locked: true }
 ];
 
-if (accessoryGrid) {
 
+// =================================
+// EQUIP ACCESSORY ON PREVIEW
+// =================================
+
+let equippedAccessory = null;
+
+function applyAccessory(accessory) {
+
+    if (!previewCharacter) return;
+
+    const characterBody =
+        previewCharacter.querySelector(".character-body");
+
+    if (!characterBody) {
+        console.warn("Character body not found.");
+        return;
+    }
+
+    let cap = characterBody.querySelector(".preview-accessory");
+
+    if (!accessory || accessory.id === "none") {
+        if (cap) cap.remove();
+        equippedAccessory = null;
+        return;
+    }
+
+    if (!cap) {
+        cap = document.createElement("img");
+        cap.className = "preview-accessory";
+
+        characterBody.appendChild(cap);
+    }
+
+    cap.src = accessory.image;
+    cap.alt = accessory.name;
+
+    equippedAccessory = accessory.id;
+}
+
+
+// =================================
+// CREATE ACCESSORY CARDS
+// =================================
+
+if (accessoryGrid) {
     accessories.forEach(accessory => {
 
         const card = document.createElement("button");
-
         card.className = "accessory-card";
         card.dataset.accessory = accessory.id;
 
@@ -146,7 +182,6 @@ if (accessoryGrid) {
 
         const label = document.createElement("span");
         label.textContent = accessory.name;
-
         card.appendChild(label);
 
         accessoryGrid.appendChild(card);
@@ -159,9 +194,14 @@ if (accessoryGrid) {
 
                 card.classList.add("selected");
 
+                applyAccessory(accessory);
             });
         }
-
     });
 
+    const noneCard = accessoryGrid.querySelector(
+        '[data-accessory="none"]'
+    );
+
+    if (noneCard) noneCard.classList.add("selected");
 }
