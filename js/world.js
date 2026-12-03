@@ -17,9 +17,9 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    // OPEN WORLD HUB — CONNECTION TEST
+    // OPEN WORLD HUB
 mapButton.addEventListener("click", () => {
-    alert("MAP BUTTON CONNECTED!");
+    overlay.classList.remove("hidden");
 });
 
     // CLOSE WORLD HUB
