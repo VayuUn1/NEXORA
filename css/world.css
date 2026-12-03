@@ -1,1 +1,61 @@
 
+/* =========================================
+   NEXORA WORLD MAP BUTTON
+   ========================================= */
+
+.world-map-button {
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    z-index: 20;
+
+    padding: 13px 22px;
+
+    border: 3px solid #2879b9;
+    border-radius: 16px;
+
+    background: linear-gradient(
+        145deg,
+        #70d5ff,
+        #359be9
+    );
+
+    color: white;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+
+    text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
+
+    box-shadow:
+        0 6px 0 #21649d,
+        0 10px 18px rgba(0, 0, 0, .18);
+
+    cursor: pointer;
+
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        filter .18s ease;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.world-map-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 9px 0 #21649d,
+        0 13px 20px rgba(0, 0, 0, .2);
+
+    filter: brightness(1.08);
+}
+
+.world-map-button:active {
+    transform: translateY(4px);
+
+    box-shadow:
+        0 2px 0 #21649d,
+        0 5px 10px rgba(0, 0, 0, .15);
+}
+
