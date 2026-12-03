@@ -112,7 +112,7 @@ function applyCharacterColor(character, color) {
         body.style.boxShadow = `
             inset -8px -9px 0 rgba(0,0,0,.12),
             inset 7px 7px 0 rgba(255,255,255,.2),
-            0 8px 0 ${outline}
+            0 8px 0 rgba(120, 30, 40, .15)
         `;
     }
 
