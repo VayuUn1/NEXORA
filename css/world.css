@@ -59,3 +59,34 @@
         0 5px 10px rgba(0, 0, 0, .15);
 }
 
+
+.world-map-button {
+    position: absolute !important;
+    top: 25px;
+    left: 25px;
+
+    width: fit-content !important;
+    min-width: 0 !important;
+    max-width: max-content;
+    height: auto !important;
+
+    display: inline-flex !important;
+    flex: 0 0 auto !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    z-index: 1000;
+    pointer-events: auto;
+}
+
+.world-map-button svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: white;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
