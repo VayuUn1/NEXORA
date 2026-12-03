@@ -65,8 +65,9 @@ if (originalCharacter && previewContainer) {
     previewCharacter.style.bottom = "auto";
     previewCharacter.style.margin = "0 auto";
     previewCharacter.style.animation = "none";
-    previewCharacter.style.transform =
-        "translateX(-50%)";
+    previewCharacter.style.transform = "none";
+previewCharacter.style.left = "auto";
+previewCharacter.style.margin = "0 auto";
 
     previewContainer.appendChild(previewCharacter);
 }
