@@ -260,3 +260,26 @@ if (colorGrid) {
     colorGrid.querySelector('[data-color="#ff4545"]')
         ?.classList.add("selected");
 }
+// =================================
+// CHARACTER PREVIEW FLIPPING
+// =================================
+
+let flipX = 1;
+let flipY = 1;
+
+function updatePreviewFlip() {
+    if (!previewCharacter) return;
+
+    previewCharacter.style.transform =
+        `scale(${flipX}, ${flipY})`;
+}
+
+document.getElementById("flipHorizontal")?.addEventListener("click", () => {
+    flipX *= -1;
+    updatePreviewFlip();
+});
+
+document.getElementById("flipVertical")?.addEventListener("click", () => {
+    flipY *= -1;
+    updatePreviewFlip();
+});
