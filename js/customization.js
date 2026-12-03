@@ -667,9 +667,9 @@ if (saveCustomization) {
             console.error("Customization save failed:", error);
 
             alert(
-                "Couldn't save your customization. " +
-                "Check the console for details."
-            );
+    "SAVE ERROR:\n\n" +
+    (error.message || JSON.stringify(error))
+);
 
         } finally {
 
