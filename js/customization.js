@@ -1,12 +1,13 @@
 
-// =========================================
-// NEXORA — COMPLETE CHARACTER CUSTOMIZATION
-// =========================================
+// =============================================
+// NEXORA — COMPLETE CUSTOMIZATION SYSTEM
+// Preview, colors, accessories, tabs and Supabase
+// =============================================
 
 
-// =========================================
+// =============================================
 // 1. ELEMENTS
-// =========================================
+// =============================================
 
 const customizationButton =
     document.getElementById("customizationButton");
@@ -33,9 +34,9 @@ const previewContainer =
     document.getElementById("customCharacterPreview");
 
 
-// =========================================
-// 2. SAVED CUSTOMIZATION
-// =========================================
+// =============================================
+// 2. CUSTOMIZATION STATE
+// =============================================
 
 let savedColor = "#ff4545";
 let savedAccessory = "none";
@@ -48,10 +49,12 @@ let previewCharacter = null;
 let flipX = 1;
 let flipY = 1;
 
+let customizationLoading = false;
 
-// =========================================
+
+// =============================================
 // 3. CHARACTER PREVIEW
-// =========================================
+// =============================================
 
 if (originalCharacter && previewContainer) {
 
@@ -66,16 +69,15 @@ if (originalCharacter && previewContainer) {
     previewCharacter.style.margin = "0 auto";
     previewCharacter.style.animation = "none";
     previewCharacter.style.transform = "none";
-previewCharacter.style.left = "auto";
-previewCharacter.style.margin = "0 auto";
 
     previewContainer.appendChild(previewCharacter);
+
 }
 
 
-// =========================================
+// =============================================
 // 4. COLOR SYSTEM
-// =========================================
+// =============================================
 
 function darkerColor(hex, amount = 65) {
 
@@ -86,6 +88,7 @@ function darkerColor(hex, amount = 65) {
     const b = Math.max(0, (number & 255) - amount);
 
     return `rgb(${r}, ${g}, ${b})`;
+
 }
 
 
@@ -114,6 +117,7 @@ function applyCharacterColor(character, color) {
             inset 7px 7px 0 rgba(255,255,255,.2),
             0 8px 0 rgba(120, 30, 40, .15)
         `;
+
     }
 
     legs.forEach(leg => {
@@ -128,50 +132,13 @@ function applyCharacterColor(character, color) {
         eye.style.borderColor = outline;
 
     });
+
 }
 
 
-// =========================================
-// TAB SWITCHING
-// =========================================
-
-const customizationTabs =
-    document.querySelectorAll(".custom-tab");
-
-customizationTabs.forEach(tab => {
-
-    tab.addEventListener("click", () => {
-
-        customizationTabs.forEach(button => {
-            button.classList.remove("active");
-        });
-
-        tab.classList.add("active");
-
-        document.querySelectorAll(".customization-tab-content")
-            .forEach(content => {
-                content.classList.add("hidden");
-            });
-
-        const selectedTab = tab.dataset.tab;
-
-        if (selectedTab === "accessory") {
-            document.getElementById("accessoryTab")
-                ?.classList.remove("hidden");
-        }
-
-        if (selectedTab === "color") {
-            document.getElementById("colorTab")
-                ?.classList.remove("hidden");
-        }
-
-    });
-
-});
-
-// =========================================
-// 5. ACCESSORY SYSTEM
-// =========================================
+// =============================================
+// 5. ACCESSORY INVENTORY
+// =============================================
 
 const accessories = [
 
@@ -218,9 +185,7 @@ function applyAccessory(character, accessoryId) {
     const existing =
         body.querySelector(".preview-accessory");
 
-    if (existing) {
-        existing.remove();
-    }
+    if (existing) existing.remove();
 
     if (accessoryId === "none") return;
 
@@ -239,6 +204,7 @@ function applyAccessory(character, accessoryId) {
     image.alt = accessory.name;
 
     body.appendChild(image);
+
 }
 
 
@@ -325,9 +291,9 @@ function updateAccessorySelection() {
 }
 
 
-// =========================================
+// =============================================
 // 6. COLOR INVENTORY
-// =========================================
+// =============================================
 
 const characterColors = [
 
@@ -344,8 +310,6 @@ const characterColors = [
 
 ];
 
-
-// Create color cards
 
 if (colorGrid) {
 
@@ -404,16 +368,59 @@ function updateColorSelection() {
 }
 
 
-// =========================================
-// 7. FLIP BUTTONS
-// =========================================
+// =============================================
+// 7. TAB SWITCHING
+// =============================================
+
+const customizationTabs =
+    document.querySelectorAll(".custom-tab");
+
+customizationTabs.forEach(tab => {
+
+    tab.addEventListener("click", () => {
+
+        customizationTabs.forEach(button => {
+            button.classList.remove("active");
+        });
+
+        tab.classList.add("active");
+
+        document.querySelectorAll(".customization-tab-content")
+            .forEach(content => {
+                content.classList.add("hidden");
+            });
+
+        const selectedTab = tab.dataset.tab;
+
+        if (selectedTab === "accessory") {
+
+            document.getElementById("accessoryTab")
+                ?.classList.remove("hidden");
+
+        }
+
+        if (selectedTab === "color") {
+
+            document.getElementById("colorTab")
+                ?.classList.remove("hidden");
+
+        }
+
+    });
+
+});
+
+
+// =============================================
+// 8. CHARACTER FLIPPING
+// =============================================
 
 function updatePreviewFlip() {
 
     if (!previewCharacter) return;
 
     previewCharacter.style.transform =
-        `translateX(-50%) scale(${flipX}, ${flipY})`;
+        `scale(${flipX}, ${flipY})`;
 
 }
 
@@ -438,9 +445,9 @@ document.getElementById("flipVertical")
     });
 
 
-// =========================================
-// 8. LOAD SAVED APPEARANCE INTO PREVIEW
-// =========================================
+// =============================================
+// 9. LOAD SAVED APPEARANCE INTO PREVIEW
+// =============================================
 
 function loadSavedAppearance() {
 
@@ -467,9 +474,9 @@ function loadSavedAppearance() {
 }
 
 
-// =========================================
-// 9. OPEN CUSTOMIZATION
-// =========================================
+// =============================================
+// 10. OPEN CUSTOMIZATION
+// =============================================
 
 if (customizationButton && customizationOverlay) {
 
@@ -490,9 +497,9 @@ if (customizationButton && customizationOverlay) {
 }
 
 
-// =========================================
-// 10. CLOSE WITHOUT SAVING
-// =========================================
+// =============================================
+// 11. CLOSE WITHOUT SAVING
+// =============================================
 
 function closeCustomizationMenu() {
 
@@ -519,52 +526,211 @@ if (closeCustomization) {
 }
 
 
-// =========================================
-// 11. SAVE CUSTOMIZATION
-// =========================================
+// =============================================
+// 12. LOAD FROM SUPABASE
+// =============================================
+
+async function loadCustomizationFromSupabase(user) {
+
+    if (!user) {
+
+        savedColor = "#ff4545";
+        savedAccessory = "none";
+
+        applyCharacterColor(originalCharacter, savedColor);
+        applyAccessory(originalCharacter, savedAccessory);
+
+        loadSavedAppearance();
+
+        return;
+
+    }
+
+    const { data, error } = await supabaseClient
+        .from("profiles")
+        .select("character_color, character_accessory")
+        .eq("id", user.id)
+        .maybeSingle();
+
+    if (error) {
+
+        console.error("Could not load customization:", error);
+
+        return;
+
+    }
+
+    if (data) {
+
+        const validColor = characterColors.some(color =>
+            color.value === data.character_color
+        );
+
+        const validAccessory = accessories.some(item =>
+            item.id === data.character_accessory &&
+            !item.locked
+        );
+
+        savedColor = validColor
+            ? data.character_color
+            : "#ff4545";
+
+        savedAccessory = validAccessory
+            ? data.character_accessory
+            : "none";
+
+    }
+
+    applyCharacterColor(originalCharacter, savedColor);
+    applyAccessory(originalCharacter, savedAccessory);
+
+    loadSavedAppearance();
+
+}
+
+
+// =============================================
+// 13. SAVE TO SUPABASE
+// =============================================
 
 if (saveCustomization) {
 
-    saveCustomization.addEventListener("click", () => {
+    saveCustomization.addEventListener("click", async () => {
 
-        // Save the selected choices
+        if (customizationLoading) return;
 
-        savedColor = selectedColor;
-        savedAccessory = selectedAccessory;
+        customizationLoading = true;
+        saveCustomization.disabled = true;
 
-        // Apply color to the real lobby character
+        try {
 
-        applyCharacterColor(
-            originalCharacter,
-            savedColor
-        );
+            const { data: userData, error: userError } =
+                await supabaseClient.auth.getUser();
 
-        // Apply accessory to the real lobby character
+            if (userError) throw userError;
 
-        applyAccessory(
-            originalCharacter,
-            savedAccessory
-        );
+            const user = userData.user;
 
-        // Close menu
+            if (!user) {
 
-        customizationOverlay.classList.remove("open");
+                alert("Please log in to save your customization!");
 
-        setTimeout(() => {
+                return;
 
-            customizationOverlay.classList.add("hidden");
+            }
 
-        }, 250);
+            const { data: updatedProfile, error } =
+                await supabaseClient
+                    .from("profiles")
+                    .update({
+                        character_color: selectedColor,
+                        character_accessory: selectedAccessory
+                    })
+                    .eq("id", user.id)
+                    .select("id");
+
+            if (error) throw error;
+
+            if (!updatedProfile || updatedProfile.length === 0) {
+
+                throw new Error(
+                    "No profile was updated. Check your profile permissions."
+                );
+
+            }
+
+            savedColor = selectedColor;
+            savedAccessory = selectedAccessory;
+
+            applyCharacterColor(
+                originalCharacter,
+                savedColor
+            );
+
+            applyAccessory(
+                originalCharacter,
+                savedAccessory
+            );
+
+            customizationOverlay.classList.remove("open");
+
+            setTimeout(() => {
+
+                customizationOverlay.classList.add("hidden");
+
+            }, 250);
+
+            console.log("Customization saved successfully!");
+
+        } catch (error) {
+
+            console.error("Customization save failed:", error);
+
+            alert(
+                "Couldn't save your customization. " +
+                "Check the console for details."
+            );
+
+        } finally {
+
+            customizationLoading = false;
+            saveCustomization.disabled = false;
+
+        }
 
     });
 
 }
 
 
-// =========================================
-// 12. INITIAL PREVIEW
-// =========================================
+// =============================================
+// 14. INITIALIZE SUPABASE CUSTOMIZATION
+// =============================================
 
-loadSavedAppearance();
+async function initializeCustomization() {
+
+    if (typeof supabaseClient === "undefined") {
+
+        console.error("Supabase client not found!");
+
+        return;
+
+    }
+
+    const { data, error } =
+        await supabaseClient.auth.getUser();
+
+    if (error) {
+
+        console.error("Could not check login:", error);
+
+        return;
+
+    }
+
+    await loadCustomizationFromSupabase(data.user);
+
+}
+
+
+initializeCustomization();
+
+
+if (typeof supabaseClient !== "undefined") {
+
+    supabaseClient.auth.onAuthStateChange((event, session) => {
+
+        setTimeout(() => {
+
+            loadCustomizationFromSupabase(
+                session?.user || null
+            );
+
+        }, 0);
+
+    });
+
+}
+
 
 console.log("NEXORA customization system loaded!");
