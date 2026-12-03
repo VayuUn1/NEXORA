@@ -205,3 +205,58 @@ if (accessoryGrid) {
 
     if (noneCard) noneCard.classList.add("selected");
 }
+
+// =================================
+// NEXORA — COLOR INVENTORY
+// =================================
+
+const colorGrid = document.getElementById("colorGrid");
+
+const characterColors = [
+    { name: "RED", value: "#ff4545" },
+    { name: "ORANGE", value: "#ff9638" },
+    { name: "YELLOW", value: "#ffd83d" },
+    { name: "GREEN", value: "#42c96b" },
+    { name: "BLUE", value: "#438fff" },
+    { name: "PURPLE", value: "#a66bff" },
+    { name: "PINK", value: "#ff83bd" },
+    { name: "WHITE", value: "#ffffff" },
+    { name: "BLACK", value: "#30343b" },
+    { name: "CYAN", value: "#42dce8" }
+];
+
+if (colorGrid) {
+    characterColors.forEach(color => {
+        const card = document.createElement("button");
+
+        card.className = "color-card";
+        card.dataset.color = color.value;
+
+        const swatch = document.createElement("span");
+        swatch.className = "color-swatch";
+        swatch.style.backgroundColor = color.value;
+
+        const label = document.createElement("span");
+        label.textContent = color.name;
+
+        card.appendChild(swatch);
+        card.appendChild(label);
+        colorGrid.appendChild(card);
+
+        card.addEventListener("click", () => {
+            document.querySelectorAll(".color-card")
+                .forEach(item => item.classList.remove("selected"));
+
+            card.classList.add("selected");
+
+            const body = previewCharacter?.querySelector(".character-body");
+
+            if (body) {
+                body.style.backgroundColor = color.value;
+            }
+        });
+    });
+
+    colorGrid.querySelector('[data-color="#ff4545"]')
+        ?.classList.add("selected");
+}
