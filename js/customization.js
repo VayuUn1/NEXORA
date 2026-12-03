@@ -252,7 +252,7 @@ if (colorGrid) {
             const body = previewCharacter?.querySelector(".character-body");
 
             if (body) {
-                body.style.backgroundColor = color.value;
+                body.style.background = color.value;
             }
         });
     });
