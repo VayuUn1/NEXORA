@@ -17,10 +17,10 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    // OPEN WORLD HUB
-    mapButton.addEventListener("click", () => {
-        overlay.classList.remove("hidden");
-    });
+    // OPEN WORLD HUB — CONNECTION TEST
+mapButton.addEventListener("click", () => {
+    alert("MAP BUTTON CONNECTED!");
+});
 
     // CLOSE WORLD HUB
     closeButton.addEventListener("click", () => {
