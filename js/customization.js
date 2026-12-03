@@ -131,6 +131,44 @@ function applyCharacterColor(character, color) {
 
 
 // =========================================
+// TAB SWITCHING
+// =========================================
+
+const customizationTabs =
+    document.querySelectorAll(".custom-tab");
+
+customizationTabs.forEach(tab => {
+
+    tab.addEventListener("click", () => {
+
+        customizationTabs.forEach(button => {
+            button.classList.remove("active");
+        });
+
+        tab.classList.add("active");
+
+        document.querySelectorAll(".customization-tab-content")
+            .forEach(content => {
+                content.classList.add("hidden");
+            });
+
+        const selectedTab = tab.dataset.tab;
+
+        if (selectedTab === "accessory") {
+            document.getElementById("accessoryTab")
+                ?.classList.remove("hidden");
+        }
+
+        if (selectedTab === "color") {
+            document.getElementById("colorTab")
+                ?.classList.remove("hidden");
+        }
+
+    });
+
+});
+
+// =========================================
 // 5. ACCESSORY SYSTEM
 // =========================================
 
