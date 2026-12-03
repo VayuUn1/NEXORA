@@ -1,78 +1,60 @@
 
-// =================================
-// NEXORA — CUSTOMIZATION MENU
-// =================================
-
-const customizationButton = document.getElementById("customizationButton");
-const customizationOverlay = document.getElementById("customizationOverlay");
-const closeCustomization = document.getElementById("closeCustomization");
-
-// OPEN MENU
-if (customizationButton && customizationOverlay) {
-    customizationButton.addEventListener("click", () => {
-        customizationOverlay.classList.remove("hidden");
-
-        requestAnimationFrame(() => {
-            customizationOverlay.classList.add("open");
-        });
-    });
-}
-
-// CLOSE MENU
-if (closeCustomization && customizationOverlay) {
-    closeCustomization.addEventListener("click", () => {
-        customizationOverlay.classList.remove("open");
-
-        setTimeout(() => {
-            customizationOverlay.classList.add("hidden");
-        }, 250);
-    });
-}
+// =========================================
+// NEXORA — COMPLETE CHARACTER CUSTOMIZATION
+// =========================================
 
 
-// =================================
-// CUSTOMIZATION TAB SWITCHING
-// =================================
+// =========================================
+// 1. ELEMENTS
+// =========================================
 
-const customizationTabs = document.querySelectorAll(".custom-tab");
+const customizationButton =
+    document.getElementById("customizationButton");
 
-customizationTabs.forEach(tab => {
-    tab.addEventListener("click", () => {
+const customizationOverlay =
+    document.getElementById("customizationOverlay");
 
-        customizationTabs.forEach(button => {
-            button.classList.remove("active");
-        });
+const closeCustomization =
+    document.getElementById("closeCustomization");
 
-        tab.classList.add("active");
+const saveCustomization =
+    document.getElementById("saveCustomization");
 
-        document.querySelectorAll(".customization-tab-content")
-            .forEach(content => {
-                content.classList.add("hidden");
-            });
+const accessoryGrid =
+    document.getElementById("accessoryGrid");
 
-        const selectedTab = tab.dataset.tab;
+const colorGrid =
+    document.getElementById("colorGrid");
 
-        if (selectedTab === "accessory") {
-            document.getElementById("accessoryTab").classList.remove("hidden");
-        }
+const originalCharacter =
+    document.getElementById("nexoraCharacter");
 
-        if (selectedTab === "color") {
-            document.getElementById("colorTab").classList.remove("hidden");
-        }
-    });
-});
+const previewContainer =
+    document.getElementById("customCharacterPreview");
 
 
-// =================================
-// NEXORA — CHARACTER PREVIEW
-// =================================
+// =========================================
+// 2. SAVED CUSTOMIZATION
+// =========================================
 
-const originalCharacter = document.getElementById("nexoraCharacter");
-const previewContainer = document.getElementById("customCharacterPreview");
+let savedColor = "#ff4545";
+let savedAccessory = "none";
+
+let selectedColor = savedColor;
+let selectedAccessory = savedAccessory;
 
 let previewCharacter = null;
 
+let flipX = 1;
+let flipY = 1;
+
+
+// =========================================
+// 3. CHARACTER PREVIEW
+// =========================================
+
 if (originalCharacter && previewContainer) {
+
     previewCharacter = originalCharacter.cloneNode(true);
 
     previewCharacter.removeAttribute("id");
@@ -81,86 +63,155 @@ if (originalCharacter && previewContainer) {
     previewCharacter.style.position = "relative";
     previewCharacter.style.left = "auto";
     previewCharacter.style.bottom = "auto";
-    previewCharacter.style.transform = "none";
-    previewCharacter.style.animation = "none";
     previewCharacter.style.margin = "0 auto";
+    previewCharacter.style.animation = "none";
+    previewCharacter.style.transform =
+        "translateX(-50%)";
 
     previewContainer.appendChild(previewCharacter);
 }
 
 
-// =================================
-// NEXORA — ACCESSORY INVENTORY
-// =================================
+// =========================================
+// 4. COLOR SYSTEM
+// =========================================
 
-const accessoryGrid = document.getElementById("accessoryGrid");
+function darkerColor(hex, amount = 65) {
+
+    const number = parseInt(hex.replace("#", ""), 16);
+
+    const r = Math.max(0, (number >> 16) - amount);
+    const g = Math.max(0, ((number >> 8) & 255) - amount);
+    const b = Math.max(0, (number & 255) - amount);
+
+    return `rgb(${r}, ${g}, ${b})`;
+}
+
+
+function applyCharacterColor(character, color) {
+
+    if (!character) return;
+
+    const outline = darkerColor(color, 65);
+
+    const body =
+        character.querySelector(".character-body");
+
+    const legs =
+        character.querySelectorAll(".character-leg");
+
+    const eyes =
+        character.querySelectorAll(".character-eye");
+
+    if (body) {
+
+        body.style.background = color;
+        body.style.borderColor = outline;
+
+        body.style.boxShadow = `
+            inset -8px -9px 0 rgba(0,0,0,.12),
+            inset 7px 7px 0 rgba(255,255,255,.2),
+            0 8px 0 ${outline}
+        `;
+    }
+
+    legs.forEach(leg => {
+
+        leg.style.background = color;
+        leg.style.borderColor = outline;
+
+    });
+
+    eyes.forEach(eye => {
+
+        eye.style.borderColor = outline;
+
+    });
+}
+
+
+// =========================================
+// 5. ACCESSORY SYSTEM
+// =========================================
 
 const accessories = [
-    { id: "none", name: "NONE", image: null, locked: false },
+
+    {
+        id: "none",
+        name: "NONE",
+        image: null,
+        locked: false
+    },
+
     {
         id: "baseball-cap",
         name: "BASEBALL CAP",
         image: "assets/accessories/Baseball-cap.png",
         locked: false
     },
+
     {
         id: "helicopter-cap",
         name: "HELICOPTER CAP",
         image: "assets/accessories/helicopter-cap.png",
         locked: false
     },
-    { id: "mystery", name: "MYSTERY", image: null, locked: true }
+
+    {
+        id: "mystery",
+        name: "MYSTERY",
+        image: null,
+        locked: true
+    }
+
 ];
 
 
-// =================================
-// EQUIP ACCESSORY ON PREVIEW
-// =================================
+function applyAccessory(character, accessoryId) {
 
-let equippedAccessory = null;
+    if (!character) return;
 
-function applyAccessory(accessory) {
+    const body =
+        character.querySelector(".character-body");
 
-    if (!previewCharacter) return;
+    if (!body) return;
 
-    const characterBody =
-        previewCharacter.querySelector(".character-body");
+    const existing =
+        body.querySelector(".preview-accessory");
 
-    if (!characterBody) {
-        console.warn("Character body not found.");
+    if (existing) {
+        existing.remove();
+    }
+
+    if (accessoryId === "none") return;
+
+    const accessory = accessories.find(item =>
+        item.id === accessoryId
+    );
+
+    if (!accessory || accessory.locked || !accessory.image) {
         return;
     }
 
-    let cap = characterBody.querySelector(".preview-accessory");
+    const image = document.createElement("img");
 
-    if (!accessory || accessory.id === "none") {
-        if (cap) cap.remove();
-        equippedAccessory = null;
-        return;
-    }
+    image.className = "preview-accessory";
+    image.src = accessory.image;
+    image.alt = accessory.name;
 
-    if (!cap) {
-        cap = document.createElement("img");
-        cap.className = "preview-accessory";
-
-        characterBody.appendChild(cap);
-    }
-
-    cap.src = accessory.image;
-    cap.alt = accessory.name;
-
-    equippedAccessory = accessory.id;
+    body.appendChild(image);
 }
 
 
-// =================================
-// CREATE ACCESSORY CARDS
-// =================================
+// Create accessory cards
 
 if (accessoryGrid) {
+
     accessories.forEach(accessory => {
 
         const card = document.createElement("button");
+
+        card.type = "button";
         card.className = "accessory-card";
         card.dataset.accessory = accessory.id;
 
@@ -169,50 +220,78 @@ if (accessoryGrid) {
         }
 
         if (accessory.image) {
+
             const image = document.createElement("img");
+
             image.src = accessory.image;
             image.alt = accessory.name;
+
             card.appendChild(image);
+
         } else {
+
             const icon = document.createElement("span");
-            icon.textContent = accessory.locked ? "🔒" : "✕";
+
+            icon.textContent =
+                accessory.locked ? "🔒" : "✕";
+
             icon.className = "accessory-icon";
+
             card.appendChild(icon);
+
         }
 
         const label = document.createElement("span");
+
         label.textContent = accessory.name;
+
         card.appendChild(label);
 
         accessoryGrid.appendChild(card);
 
         if (!accessory.locked) {
+
             card.addEventListener("click", () => {
 
-                document.querySelectorAll(".accessory-card")
-                    .forEach(item => item.classList.remove("selected"));
+                selectedAccessory = accessory.id;
 
-                card.classList.add("selected");
+                updateAccessorySelection();
 
-                applyAccessory(accessory);
+                applyAccessory(
+                    previewCharacter,
+                    selectedAccessory
+                );
+
             });
+
         }
+
     });
 
-    const noneCard = accessoryGrid.querySelector(
-        '[data-accessory="none"]'
-    );
-
-    if (noneCard) noneCard.classList.add("selected");
 }
 
-// =================================
-// NEXORA — COLOR INVENTORY
-// =================================
 
-const colorGrid = document.getElementById("colorGrid");
+function updateAccessorySelection() {
+
+    document.querySelectorAll(".accessory-card")
+        .forEach(card => {
+
+            card.classList.toggle(
+                "selected",
+                card.dataset.accessory === selectedAccessory
+            );
+
+        });
+
+}
+
+
+// =========================================
+// 6. COLOR INVENTORY
+// =========================================
 
 const characterColors = [
+
     { name: "RED", value: "#ff4545" },
     { name: "ORANGE", value: "#ff9638" },
     { name: "YELLOW", value: "#ffd83d" },
@@ -223,63 +302,230 @@ const characterColors = [
     { name: "WHITE", value: "#ffffff" },
     { name: "BLACK", value: "#30343b" },
     { name: "CYAN", value: "#42dce8" }
+
 ];
 
+
+// Create color cards
+
 if (colorGrid) {
+
     characterColors.forEach(color => {
+
         const card = document.createElement("button");
 
+        card.type = "button";
         card.className = "color-card";
         card.dataset.color = color.value;
 
         const swatch = document.createElement("span");
+
         swatch.className = "color-swatch";
         swatch.style.backgroundColor = color.value;
 
         const label = document.createElement("span");
+
         label.textContent = color.name;
 
         card.appendChild(swatch);
         card.appendChild(label);
+
         colorGrid.appendChild(card);
 
         card.addEventListener("click", () => {
-            document.querySelectorAll(".color-card")
-                .forEach(item => item.classList.remove("selected"));
 
-            card.classList.add("selected");
+            selectedColor = color.value;
 
-            const body = previewCharacter?.querySelector(".character-body");
+            updateColorSelection();
 
-            if (body) {
-                body.style.background = color.value;
-            }
+            applyCharacterColor(
+                previewCharacter,
+                selectedColor
+            );
+
         });
+
     });
 
-    colorGrid.querySelector('[data-color="#ff4545"]')
-        ?.classList.add("selected");
 }
-// =================================
-// CHARACTER PREVIEW FLIPPING
-// =================================
 
-let flipX = 1;
-let flipY = 1;
+
+function updateColorSelection() {
+
+    document.querySelectorAll(".color-card")
+        .forEach(card => {
+
+            card.classList.toggle(
+                "selected",
+                card.dataset.color === selectedColor
+            );
+
+        });
+
+}
+
+
+// =========================================
+// 7. FLIP BUTTONS
+// =========================================
 
 function updatePreviewFlip() {
+
     if (!previewCharacter) return;
 
     previewCharacter.style.transform =
-        `scale(${flipX}, ${flipY})`;
+        `translateX(-50%) scale(${flipX}, ${flipY})`;
+
 }
 
-document.getElementById("flipHorizontal")?.addEventListener("click", () => {
-    flipX *= -1;
-    updatePreviewFlip();
-});
 
-document.getElementById("flipVertical")?.addEventListener("click", () => {
-    flipY *= -1;
+document.getElementById("flipHorizontal")
+    ?.addEventListener("click", () => {
+
+        flipX *= -1;
+
+        updatePreviewFlip();
+
+    });
+
+
+document.getElementById("flipVertical")
+    ?.addEventListener("click", () => {
+
+        flipY *= -1;
+
+        updatePreviewFlip();
+
+    });
+
+
+// =========================================
+// 8. LOAD SAVED APPEARANCE INTO PREVIEW
+// =========================================
+
+function loadSavedAppearance() {
+
+    selectedColor = savedColor;
+    selectedAccessory = savedAccessory;
+
+    flipX = 1;
+    flipY = 1;
+
+    applyCharacterColor(
+        previewCharacter,
+        savedColor
+    );
+
+    applyAccessory(
+        previewCharacter,
+        savedAccessory
+    );
+
+    updateColorSelection();
+    updateAccessorySelection();
     updatePreviewFlip();
-});
+
+}
+
+
+// =========================================
+// 9. OPEN CUSTOMIZATION
+// =========================================
+
+if (customizationButton && customizationOverlay) {
+
+    customizationButton.addEventListener("click", () => {
+
+        loadSavedAppearance();
+
+        customizationOverlay.classList.remove("hidden");
+
+        requestAnimationFrame(() => {
+
+            customizationOverlay.classList.add("open");
+
+        });
+
+    });
+
+}
+
+
+// =========================================
+// 10. CLOSE WITHOUT SAVING
+// =========================================
+
+function closeCustomizationMenu() {
+
+    loadSavedAppearance();
+
+    customizationOverlay.classList.remove("open");
+
+    setTimeout(() => {
+
+        customizationOverlay.classList.add("hidden");
+
+    }, 250);
+
+}
+
+
+if (closeCustomization) {
+
+    closeCustomization.addEventListener(
+        "click",
+        closeCustomizationMenu
+    );
+
+}
+
+
+// =========================================
+// 11. SAVE CUSTOMIZATION
+// =========================================
+
+if (saveCustomization) {
+
+    saveCustomization.addEventListener("click", () => {
+
+        // Save the selected choices
+
+        savedColor = selectedColor;
+        savedAccessory = selectedAccessory;
+
+        // Apply color to the real lobby character
+
+        applyCharacterColor(
+            originalCharacter,
+            savedColor
+        );
+
+        // Apply accessory to the real lobby character
+
+        applyAccessory(
+            originalCharacter,
+            savedAccessory
+        );
+
+        // Close menu
+
+        customizationOverlay.classList.remove("open");
+
+        setTimeout(() => {
+
+            customizationOverlay.classList.add("hidden");
+
+        }, 250);
+
+    });
+
+}
+
+
+// =========================================
+// 12. INITIAL PREVIEW
+// =========================================
+
+loadSavedAppearance();
+
+console.log("NEXORA customization system loaded!");
