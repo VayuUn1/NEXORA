@@ -1,7 +1,6 @@
 
 /* =========================================
    NEXORA WORLD HUB
-   Opening, closing and tab navigation
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -9,6 +8,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const mapButton = document.getElementById("worldMapButton");
     const overlay = document.getElementById("worldHubOverlay");
     const closeButton = document.getElementById("closeWorldHub");
+
+    const settingsButton = document.getElementById("settingsButton");
+    const customizationButton = document.getElementById("customizationButton");
+
     const tabs = document.querySelectorAll(".world-hub-tab");
     const search = document.getElementById("worldSearch");
     const content = document.getElementById("worldHubContent");
@@ -18,8 +21,50 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
+    const lobbyButtons = [
+        settingsButton,
+        customizationButton
+    ].filter(Boolean);
+
+    // PREPARE BUTTON FADE
+    lobbyButtons.forEach(button => {
+        button.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+    });
+
+    // HIDE LOBBY BUTTONS
+    function hideLobbyButtons() {
+        lobbyButtons.forEach(button => {
+            button.style.opacity = "0";
+            button.style.transform = "translateY(-8px)";
+            button.style.pointerEvents = "none";
+
+            setTimeout(() => {
+                button.style.visibility = "hidden";
+            }, 300);
+        });
+    }
+
+    // SHOW LOBBY BUTTONS
+    function showLobbyButtons() {
+        lobbyButtons.forEach(button => {
+            button.style.visibility = "visible";
+            button.style.opacity = "0";
+            button.style.pointerEvents = "auto";
+            button.style.transform = "translateY(-8px)";
+        });
+
+        requestAnimationFrame(() => {
+            lobbyButtons.forEach(button => {
+                button.style.opacity = "1";
+                button.style.transform = "translateY(0)";
+            });
+        });
+    }
+
     // OPEN WORLD HUB
     mapButton.addEventListener("click", () => {
+
+        hideLobbyButtons();
 
         overlay.classList.remove("hidden");
         overlay.classList.remove("is-closing");
@@ -37,8 +82,12 @@ document.addEventListener("DOMContentLoaded", () => {
         overlay.classList.add("is-closing");
 
         setTimeout(() => {
+
             overlay.classList.add("hidden");
             overlay.classList.remove("is-closing");
+
+            showLobbyButtons();
+
         }, 450);
 
     });
