@@ -161,5 +161,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     });
-
+// LOAD DEFAULT TAB WHEN WORLD HUB OPENS
+showNexoraWorld();
 });
