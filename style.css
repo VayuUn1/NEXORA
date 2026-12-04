@@ -1356,7 +1356,7 @@ button {
 .settings-button.visible {
     display: grid;
     place-items: center;
-    animation: settingsAppear 0.5s ease both;
+    animation: none;
 }
 
 .settings-button:active {
