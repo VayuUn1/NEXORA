@@ -1,6 +1,7 @@
 
 /* =========================================
    NEXORA WORLD HUB
+   Opening, closing and tab navigation
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -18,48 +19,73 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // OPEN WORLD HUB
-mapButton.addEventListener("click", () => {
-    overlay.classList.remove("hidden");
-});
+    mapButton.addEventListener("click", () => {
+
+        overlay.classList.remove("hidden");
+        overlay.classList.remove("is-closing");
+
+        requestAnimationFrame(() => {
+            overlay.classList.add("is-opening");
+        });
+
+    });
 
     // CLOSE WORLD HUB
     closeButton.addEventListener("click", () => {
-        overlay.classList.add("hidden");
+
+        overlay.classList.remove("is-opening");
+        overlay.classList.add("is-closing");
+
+        setTimeout(() => {
+            overlay.classList.add("hidden");
+            overlay.classList.remove("is-closing");
+        }, 450);
+
     });
 
-    // SWITCH TABS
+    // TAB CONTENT
     const tabMessages = {
         nexora: {
             title: "NEXORA WORLD",
             description: "Explore official worlds created by NEXORA."
         },
+
         custom: {
             title: "CUSTOM WORLD",
             description: "Discover worlds published by the community."
         },
+
         your: {
             title: "YOUR WORLD",
             description: "Your creations will live here."
         }
     };
 
+    // SWITCH TABS
     tabs.forEach(tab => {
+
         tab.addEventListener("click", () => {
 
-            tabs.forEach(item => item.classList.remove("active"));
+            tabs.forEach(item => {
+                item.classList.remove("active");
+            });
+
             tab.classList.add("active");
 
             const selected = tab.dataset.worldTab;
             const info = tabMessages[selected];
 
+            if (!info) return;
+
             search.value = "";
 
             content.innerHTML = `
-                <h3>${info.title}</h3>
+                <h1>${info.title}</h1>
                 <p>${info.description}</p>
             `;
+
         });
+
     });
 
 });
-
