@@ -453,3 +453,188 @@
     }
 
 }
+
+/* =========================================
+   NEXORA WORLD — SKY & FLOATING ISLAND
+========================================= */
+
+.nexora-sky {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(
+        180deg,
+        #70c9f5 0%,
+        #a4e0fa 55%,
+        #d5f2ff 100%
+    );
+    animation: nexoraSkyAppear 0.8s ease both;
+}
+
+@keyframes nexoraSkyAppear {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.nexora-world-scroll {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 40px 12vw;
+    gap: 120px;
+    scrollbar-width: none;
+}
+
+.nexora-world-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.nexora-island-card {
+    position: relative;
+    flex: 0 0 420px;
+    width: 420px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    opacity: 0;
+    animation: islandFadeIn 1s ease 0.2s forwards;
+    transition:
+        filter 0.35s ease,
+        transform 0.35s ease;
+}
+
+@keyframes islandFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.nexora-island-card:hover {
+    filter: brightness(1.15) drop-shadow(0 0 25px rgba(255,255,255,0.8));
+    transform: scale(1.07);
+}
+
+.nexora-island-card.is-selected {
+    filter: brightness(1.2) drop-shadow(0 0 30px white);
+}
+
+.nexora-island-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    animation: islandFloat 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+@keyframes islandFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-16px);
+    }
+}
+
+.nexora-island-name {
+    display: block;
+    margin-top: 12px;
+    color: white;
+    font-family: 'Press Start 2P', sans-serif;
+    font-size: 13px;
+    text-shadow: 0 3px 5px rgba(35, 91, 130, 0.5);
+    letter-spacing: 1px;
+}
+
+/* MOVING CLOUDS */
+
+.nexora-cloud {
+    position: absolute;
+    width: 180px;
+    height: 55px;
+    border-radius: 100px;
+    background: rgba(255,255,255,0.65);
+    filter: blur(1px);
+    pointer-events: none;
+}
+
+.nexora-cloud::before,
+.nexora-cloud::after {
+    content: "";
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.nexora-cloud::before {
+    width: 85px;
+    height: 85px;
+    top: -40px;
+    left: 25px;
+}
+
+.nexora-cloud::after {
+    width: 105px;
+    height: 105px;
+    top: -50px;
+    right: 20px;
+}
+
+.cloud-one {
+    top: 18%;
+    left: -220px;
+    animation: cloudMove 35s linear infinite;
+}
+
+.cloud-two {
+    top: 65%;
+    left: -260px;
+    transform: scale(0.7);
+    animation: cloudMove 48s linear 5s infinite;
+}
+
+.cloud-three {
+    top: 35%;
+    left: -200px;
+    transform: scale(0.55);
+    animation: cloudMove 42s linear 12s infinite;
+}
+
+.cloud-four {
+    top: 82%;
+    left: -230px;
+    transform: scale(0.85);
+    animation: cloudMove 55s linear 2s infinite;
+}
+
+@keyframes cloudMove {
+    from {
+        margin-left: 0;
+    }
+    to {
+        margin-left: calc(100vw + 500px);
+    }
+}
+
+@media (max-width: 600px) {
+    .nexora-island-card {
+        flex-basis: 300px;
+        width: 300px;
+    }
+
+    .nexora-world-scroll {
+        padding: 30px 10vw;
+    }
+}
