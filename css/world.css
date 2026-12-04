@@ -1,69 +1,13 @@
 
 /* =========================================
    NEXORA WORLD MAP BUTTON
-   ========================================= */
-
-.world-map-button {
-    position: absolute;
-    top: 25px;
-    left: 25px;
-    z-index: 20;
-
-    padding: 13px 22px;
-
-    border: 3px solid #2879b9;
-    border-radius: 16px;
-
-    background: linear-gradient(
-        145deg,
-        #70d5ff,
-        #359be9
-    );
-
-    color: white;
-
-    font-family: 'Press Start 2P', cursive;
-    font-size: 11px;
-
-    text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
-
-    box-shadow:
-        0 6px 0 #21649d,
-        0 10px 18px rgba(0, 0, 0, .18);
-
-    cursor: pointer;
-
-    transition:
-        transform .18s ease,
-        box-shadow .18s ease,
-        filter .18s ease;
-
-    user-select: none;
-    -webkit-user-select: none;
-}
-
-.world-map-button:hover {
-    transform: translateY(-3px);
-    box-shadow:
-        0 9px 0 #21649d,
-        0 13px 20px rgba(0, 0, 0, .2);
-
-    filter: brightness(1.08);
-}
-
-.world-map-button:active {
-    transform: translateY(4px);
-
-    box-shadow:
-        0 2px 0 #21649d,
-        0 5px 10px rgba(0, 0, 0, .15);
-}
-
+========================================= */
 
 .world-map-button {
     position: absolute !important;
     top: 25px;
     left: 25px;
+    z-index: 1000;
 
     width: fit-content !important;
     min-width: 0 !important;
@@ -76,8 +20,48 @@
     justify-content: center;
     gap: 10px;
 
-    z-index: 1000;
+    padding: 13px 22px;
+
+    border: 3px solid #2879b9;
+    border-radius: 16px;
+
+    background: linear-gradient(145deg, #70d5ff, #359be9);
+    color: white;
+
+    font-family: 'Press Start 2P', cursive;
+    font-size: 11px;
+
+    text-shadow: 0 2px 0 rgba(0, 0, 0, .2);
+
+    box-shadow:
+        0 6px 0 #21649d,
+        0 10px 18px rgba(0, 0, 0, .18);
+
+    cursor: pointer;
     pointer-events: auto;
+
+    user-select: none;
+    -webkit-user-select: none;
+
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        filter .18s ease;
+}
+
+.world-map-button:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 9px 0 #21649d,
+        0 13px 20px rgba(0, 0, 0, .2);
+    filter: brightness(1.08);
+}
+
+.world-map-button:active {
+    transform: translateY(4px);
+    box-shadow:
+        0 2px 0 #21649d,
+        0 5px 10px rgba(0, 0, 0, .15);
 }
 
 .world-map-button svg {
@@ -90,97 +74,382 @@
     stroke-linejoin: round;
     flex-shrink: 0;
 }
+
+
 /* =========================================
-   WORLD HUB OVERLAY
+   NEXORA FULL SCREEN WORLD HUB
 ========================================= */
 
 .world-hub-overlay {
     position: fixed;
     inset: 0;
     z-index: 2000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(5, 12, 35, 0.78);
-    backdrop-filter: blur(8px);
-}
 
-.world-hub-panel {
-    width: min(900px, 95%);
-    min-height: 500px;
-    padding: 28px;
-    border-radius: 25px;
-    background: linear-gradient(145deg, #dff8ff, #a8dcff);
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
-    color: #245078;
-}
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
 
-.world-hub-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
+    display: block;
 
-.world-hub-header h2 {
-    font-size: 25px;
-}
-
-.world-hub-header p {
-    margin-top: 8px;
-}
-
-#closeWorldHub {
-    width: 45px;
-    height: 45px;
-    border: none;
-    border-radius: 14px;
-    background: #ff6666;
+    background: #101522;
     color: white;
-    font-size: 28px;
-    cursor: pointer;
 }
+
+
+/* =========================================
+   CINEMATIC BACKGROUND SCENES
+========================================= */
+
+.world-scene-dungeon,
+.world-scene-nature {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    pointer-events: none;
+}
+
+/* DUNGEON SCENE */
+
+.world-scene-dungeon {
+    background:
+        radial-gradient(
+            ellipse at 50% 75%,
+            rgba(210, 92, 48, .65),
+            transparent 40%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(20, 18, 38, .1),
+            rgba(10, 8, 20, .65)
+        ),
+        linear-gradient(
+            135deg,
+            #25213c,
+            #553a48 55%,
+            #171525
+        );
+
+    animation: dungeonScene 18s ease-in-out infinite;
+}
+
+/* NATURE SCENE */
+
+.world-scene-nature {
+    background:
+        radial-gradient(
+            ellipse at 70% 70%,
+            rgba(175, 220, 105, .65),
+            transparent 40%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(15, 35, 40, .05),
+            rgba(10, 35, 25, .6)
+        ),
+        linear-gradient(
+            135deg,
+            #4ca5c5,
+            #83c77a 55%,
+            #315d48
+        );
+
+    opacity: 0;
+    animation: natureScene 18s ease-in-out infinite;
+}
+
+/* SMOOTH SCENE LOOP */
+
+@keyframes dungeonScene {
+    0%, 40% {
+        opacity: 1;
+    }
+
+    50%, 90% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes natureScene {
+    0%, 40% {
+        opacity: 0;
+    }
+
+    50%, 90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* DARK TRANSPARENT LAYER */
+
+.world-scene-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background: rgba(5, 9, 20, .52);
+    backdrop-filter: blur(2px);
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   WORLD HUB PAGE
+========================================= */
+
+.world-hub-page {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    height: 100%;
+
+    padding: 30px 4%;
+
+    color: white;
+}
+
+
+/* =========================================
+   OPEN / CLOSE ANIMATIONS
+========================================= */
+
+.world-hub-overlay.is-opening .world-hub-page {
+    animation: worldPageOpen .55s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.world-hub-overlay.is-closing .world-hub-page {
+    animation: worldPageClose .45s cubic-bezier(.55, 0, .8, .2) both;
+}
+
+@keyframes worldPageOpen {
+    from {
+        opacity: 0;
+        transform: translateY(-55px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes worldPageClose {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(55px);
+    }
+}
+
+
+/* =========================================
+   TOP NAVIGATION
+========================================= */
+
+.world-hub-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+    width: 100%;
+}
+
+
+/* =========================================
+   THREE WORLD CATEGORY BUTTONS
+========================================= */
 
 .world-hub-tabs {
     display: flex;
-    gap: 10px;
-    margin-top: 30px;
+    align-items: center;
+    gap: 12px;
 }
 
 .world-hub-tab {
-    flex: 1;
-    padding: 14px 8px;
-    border: none;
-    border-radius: 12px;
-    background: #b5dff5;
-    color: #245078;
+    width: auto !important;
+    min-width: 150px;
+
+    padding: 16px 20px;
+
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 8px;
+
+    background: rgba(95, 105, 120, .72);
+    color: white;
+
+    font-size: 12px;
     font-weight: 800;
+    letter-spacing: 1px;
+
     cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease,
+        border-color .2s ease;
+}
+
+.world-hub-tab:hover {
+    background: rgba(150, 160, 175, .85);
+    transform: translateY(-3px);
 }
 
 .world-hub-tab.active {
-    background: #398ee8;
-    color: white;
+    background: rgba(225, 230, 240, .95);
+    color: #202735;
+    border-color: white;
+}
+
+
+/* =========================================
+   SEARCH AND CLOSE BUTTON
+========================================= */
+
+.world-hub-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
 }
 
 .world-search {
-    width: 100%;
-    margin-top: 22px;
-    padding: 15px;
-    border: 2px solid #a3cce9;
-    border-radius: 13px;
+    width: 260px !important;
+
+    padding: 15px 18px;
+
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 8px;
+
+    background: rgba(20, 25, 38, .75);
+    color: white;
+
+    font-size: 13px;
     outline: none;
-    font-size: 16px;
 }
+
+.world-search::placeholder {
+    color: rgba(255, 255, 255, .65);
+}
+
+.world-search:focus {
+    border-color: white;
+}
+
+.world-hub-close {
+    width: 48px !important;
+    min-width: 48px;
+
+    height: 48px;
+
+    border: 1px solid rgba(255, 255, 255, .3);
+    border-radius: 8px;
+
+    background: rgba(100, 105, 120, .75);
+    color: white;
+
+    font-size: 30px;
+    cursor: pointer;
+
+    transition:
+        background .2s ease,
+        transform .2s ease;
+}
+
+.world-hub-close:hover {
+    background: #e34e59;
+    transform: scale(1.08);
+}
+
+
+/* =========================================
+   MAIN WORLD CONTENT
+========================================= */
 
 .world-hub-content {
-    margin-top: 25px;
-    padding: 25px;
-    min-height: 180px;
-    border-radius: 18px;
-    background: rgba(255, 255, 255, 0.65);
+    position: absolute;
+
+    left: 6%;
+    bottom: 15%;
+
+    max-width: 600px;
+
+    color: white;
+
+    text-shadow: 0 3px 15px rgba(0, 0, 0, .6);
 }
 
-.world-hub-content h3 {
-    margin-bottom: 12px;
+.world-hub-content h1 {
+    font-size: clamp(28px, 5vw, 58px);
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.world-hub-content p {
+    margin-top: 15px;
+
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+
+    .world-hub-page {
+        padding: 18px;
+    }
+
+    .world-hub-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .world-hub-tabs {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .world-hub-tab {
+        min-width: 0;
+        flex: 1;
+
+        padding: 12px 6px;
+        font-size: 9px;
+    }
+
+    .world-hub-actions {
+        width: 100%;
+    }
+
+    .world-search {
+        flex: 1;
+        min-width: 0;
+        width: auto !important;
+    }
+
+    .world-hub-content {
+        left: 6%;
+        right: 6%;
+        bottom: 12%;
+    }
+
 }
