@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,14 +48,7 @@
             <h3>MUSIC VOLUME</h3>
 
             <div class="settings-volume-row">
-                <input
-                    id="musicVolumeSlider"
-                    type="range"
-                    min="0"
-                    max="100"
-                    value="35"
-                >
-
+                <input id="musicVolumeSlider" type="range" min="0" max="100" value="35">
                 <span id="musicVolumeText">35%</span>
             </div>
 
@@ -109,8 +103,7 @@
             <div class="character-preview">
 
                 <div class="character-floor">
-                    <div id="customCharacterPreview">
-                    </div>
+                    <div id="customCharacterPreview"></div>
                 </div>
 
                 <div class="character-flip-controls">
@@ -245,11 +238,9 @@
             <div class="stone-top"></div>
 
             <div class="stone-body">
-
                 <div class="stone-detail stone-detail-one"></div>
                 <div class="stone-detail stone-detail-two"></div>
                 <div class="stone-detail stone-detail-three"></div>
-
             </div>
 
         </div>
@@ -275,10 +266,8 @@
             </div>
 
             <div class="character-legs">
-
                 <div class="character-leg character-leg-left"></div>
                 <div class="character-leg character-leg-right"></div>
-
             </div>
 
         </div>
@@ -300,7 +289,7 @@
     </div>
 
 
-    <!-- MAP BUTTON: INSIDE LOBBY, OUTSIDE LOBBY INTERFACE -->
+    <!-- MAP BUTTON -->
     <button id="worldMapButton" class="world-map-button" aria-label="Open world map">
 
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -315,53 +304,81 @@
 </div>
 
 
-<!-- NEXORA WORLD HUB -->
+<!-- NEXORA FULL SCREEN WORLD HUB -->
 <div id="worldHubOverlay" class="world-hub-overlay hidden">
 
-    <div class="world-hub-panel">
+    <!-- CINEMATIC BACKGROUND -->
+    <div class="world-scene world-scene-dungeon"></div>
+    <div class="world-scene world-scene-nature"></div>
+    <div class="world-scene-shade"></div>
 
-        <div class="world-hub-header">
 
-            <div>
-                <h2>WORLD HUB</h2>
-                <p>Find your next adventure.</p>
+    <!-- WORLD HUB PAGE -->
+    <div class="world-hub-page">
+
+        <!-- TOP NAVIGATION -->
+        <header class="world-hub-toolbar">
+
+            <!-- THREE WORLD CATEGORIES -->
+            <div class="world-hub-tabs">
+
+                <button
+                    class="world-hub-tab active"
+                    data-world-tab="nexora"
+                >
+                    NEXORA WORLD
+                </button>
+
+                <button
+                    class="world-hub-tab"
+                    data-world-tab="custom"
+                >
+                    CUSTOM WORLD
+                </button>
+
+                <button
+                    class="world-hub-tab"
+                    data-world-tab="your"
+                >
+                    YOUR WORLD
+                </button>
+
             </div>
 
-            <button id="closeWorldHub" aria-label="Close world hub">
-                ×
-            </button>
 
-        </div>
+            <!-- SEARCH AND CLOSE -->
+            <div class="world-hub-actions">
 
-        <div class="world-hub-tabs">
+                <input
+                    id="worldSearch"
+                    class="world-search"
+                    type="text"
+                    placeholder="SEARCH WORLDS..."
+                >
 
-            <button class="world-hub-tab active" data-world-tab="nexora">
-                NEXORA WORLD
-            </button>
+                <button
+                    id="closeWorldHub"
+                    class="world-hub-close"
+                    aria-label="Close world browser"
+                >
+                    ×
+                </button>
 
-            <button class="world-hub-tab" data-world-tab="custom">
-                CUSTOM WORLD
-            </button>
+            </div>
 
-            <button class="world-hub-tab" data-world-tab="your">
-                YOUR WORLD
-            </button>
+        </header>
 
-        </div>
 
-        <input
-            id="worldSearch"
-            class="world-search"
-            type="text"
-            placeholder="Search worlds..."
-        >
+        <!-- WORLD CONTENT -->
+        <main id="worldHubContent" class="world-hub-content">
 
-        <div id="worldHubContent" class="world-hub-content">
+            <h1>WELCOME TO NEXORA</h1>
 
-            <h3>WELCOME TO NEXORA</h3>
-            <p>Your next adventure is waiting to be discovered.</p>
+            <p>
+                YOUR NEXT ADVENTURE IS WAITING.
+            </p>
 
-        </div>
+        </main>
 
     </div>
 
