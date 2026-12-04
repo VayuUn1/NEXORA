@@ -26,12 +26,10 @@ document.addEventListener("DOMContentLoaded", () => {
         customizationButton
     ].filter(Boolean);
 
-    // PREPARE BUTTON FADE
     lobbyButtons.forEach(button => {
         button.style.transition = "opacity 0.3s ease, transform 0.3s ease";
     });
 
-    // HIDE LOBBY BUTTONS
     function hideLobbyButtons() {
         lobbyButtons.forEach(button => {
             button.style.opacity = "0";
@@ -44,7 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // SHOW LOBBY BUTTONS
     function showLobbyButtons() {
         lobbyButtons.forEach(button => {
             button.style.visibility = "visible";
@@ -63,7 +60,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // OPEN WORLD HUB
     mapButton.addEventListener("click", () => {
-
         hideLobbyButtons();
 
         overlay.classList.remove("hidden");
@@ -72,53 +68,80 @@ document.addEventListener("DOMContentLoaded", () => {
         requestAnimationFrame(() => {
             overlay.classList.add("is-opening");
         });
-
     });
 
     // CLOSE WORLD HUB
     closeButton.addEventListener("click", () => {
-
         overlay.classList.remove("is-opening");
         overlay.classList.add("is-closing");
 
         setTimeout(() => {
-
             overlay.classList.add("hidden");
             overlay.classList.remove("is-closing");
-
             showLobbyButtons();
-
         }, 450);
-
     });
 
-    // TAB CONTENT
+    // TAB INFORMATION
     const tabMessages = {
         nexora: {
             title: "NEXORA WORLD",
             description: "Explore official worlds created by NEXORA."
         },
-
         custom: {
             title: "CUSTOM WORLD",
             description: "Discover worlds published by the community."
         },
-
         your: {
             title: "YOUR WORLD",
             description: "Your creations will live here."
         }
     };
 
+    // ISLAND CLICK SOUND
+    // Uses the existing lobby music only as a fallback-free setup.
+    // We'll connect the galaxy click sound when its file is available.
+    let islandSound = null;
+
+    // CREATE NEXORA WORLD SCREEN
+    function showNexoraWorld() {
+        content.innerHTML = `
+            <div class="nexora-sky">
+                <div class="nexora-cloud cloud-one"></div>
+                <div class="nexora-cloud cloud-two"></div>
+                <div class="nexora-cloud cloud-three"></div>
+                <div class="nexora-cloud cloud-four"></div>
+
+                <div class="nexora-world-scroll">
+
+                    <button class="nexora-island-card" id="nexoraIslandCard">
+                        <img
+                            src="assets/worlds/nexora-island.png"
+                            alt="NEXORA floating island"
+                            class="nexora-island-image"
+                        >
+                        <span class="nexora-island-name">NEXORA ISLAND</span>
+                    </button>
+
+                </div>
+            </div>
+        `;
+
+        const island = document.getElementById("nexoraIslandCard");
+
+        island.addEventListener("click", () => {
+            island.classList.add("is-selected");
+
+            // Galaxy click sound will be connected here later.
+            console.log("NEXORA ISLAND selected!");
+        });
+    }
+
     // SWITCH TABS
     tabs.forEach(tab => {
-
         tab.addEventListener("click", () => {
 
-            tabs.forEach(item => {
-                item.classList.remove("active");
-            });
-
+            tabs.forEach(item => item.classList.remove("active"));
             tab.classList.add("active");
 
             const selected = tab.dataset.worldTab;
@@ -128,13 +151,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
             search.value = "";
 
-            content.innerHTML = `
-                <h1>${info.title}</h1>
-                <p>${info.description}</p>
-            `;
-
+            if (selected === "nexora") {
+                showNexoraWorld();
+            } else {
+                content.innerHTML = `
+                    <h1>${info.title}</h1>
+                    <p>${info.description}</p>
+                `;
+            }
         });
-
     });
 
 });
