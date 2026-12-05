@@ -38,7 +38,14 @@ document.addEventListener("DOMContentLoaded", () => {
         background: "linear-gradient(180deg, #70c9f5, #a4e0fa 55%, #d5f2ff)"
     });
 
-    overlay.appendChild(worldScreen);
+    const worldPage = overlay.querySelector(".world-hub-page");
+
+if (!worldPage) {
+    console.error("World Hub: Missing world page.");
+    return;
+}
+
+worldPage.appendChild(worldScreen);
 
     content.style.display = "none";
 
