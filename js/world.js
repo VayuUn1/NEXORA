@@ -1,4 +1,4 @@
-alert("WORLD.JS IS RUNNING!");
+
 /* =========================================
    NEXORA WORLD HUB
 ========================================= */
@@ -15,10 +15,36 @@ document.addEventListener("DOMContentLoaded", () => {
     const tabs = document.querySelectorAll(".world-hub-tab");
     const search = document.getElementById("worldSearch");
     const content = document.getElementById("worldHubContent");
+    const toolbar = document.querySelector(".world-hub-toolbar");
 
-    if (!mapButton || !overlay || !closeButton) {
-        console.error("World Hub: Required HTML elements were not found.");
+    if (!mapButton || !overlay || !closeButton || !content) {
+        console.error("World Hub: Missing HTML elements.");
         return;
+    }
+
+    // MOVE WORLD CONTENT OUTSIDE THE OLD MENU PAGE
+    overlay.appendChild(content);
+
+    // GIVE IT ITS OWN DISPLAY LAYER
+    Object.assign(content.style, {
+        position: "absolute",
+        top: "105px",
+        left: "0",
+        right: "0",
+        bottom: "0",
+        width: "100%",
+        height: "auto",
+        maxWidth: "none",
+        padding: "0",
+        margin: "0",
+        overflow: "hidden",
+        zIndex: "3"
+    });
+
+    // KEEP THE TOOLBAR ABOVE THE WORLD CONTENT
+    if (toolbar) {
+        toolbar.style.position = "relative";
+        toolbar.style.zIndex = "4";
     }
 
     const lobbyButtons = [
@@ -27,7 +53,8 @@ document.addEventListener("DOMContentLoaded", () => {
     ].filter(Boolean);
 
     lobbyButtons.forEach(button => {
-        button.style.transition = "opacity 0.3s ease, transform 0.3s ease";
+        button.style.transition =
+            "opacity 0.3s ease, transform 0.3s ease";
     });
 
     function hideLobbyButtons() {
@@ -58,30 +85,71 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // OPEN WORLD HUB
+    // NEXORA WORLD SCREEN
+    function showNexoraWorld() {
+
+        content.innerHTML = `
+            <div class="nexora-sky">
+
+                <div class="nexora-cloud cloud-one"></div>
+                <div class="nexora-cloud cloud-two"></div>
+                <div class="nexora-cloud cloud-three"></div>
+                <div class="nexora-cloud cloud-four"></div>
+
+                <div class="nexora-world-scroll">
+
+                    <button class="nexora-island-card"
+                            id="nexoraIslandCard">
+
+                        <img
+                            src="assets/worlds/nexora-island.png"
+                            alt="NEXORA floating island"
+                            class="nexora-island-image"
+                        >
+
+                        <span class="nexora-island-name">
+                            NEXORA ISLAND
+                        </span>
+
+                    </button>
+
+                </div>
+            </div>
+        `;
+
+        const island = document.getElementById("nexoraIslandCard");
+
+        island.addEventListener("click", () => {
+            island.classList.add("is-selected");
+            console.log("NEXORA ISLAND selected!");
+        });
+    }
+
+    // OPEN MAP
     mapButton.addEventListener("click", () => {
-       alert("MAP BUTTON CLICKED!");
-       alert(typeof showNexoraWorld);
-       showNexoraWorld();
-       
+
         hideLobbyButtons();
 
         overlay.classList.remove("hidden");
         overlay.classList.remove("is-closing");
+
+        showNexoraWorld();
 
         requestAnimationFrame(() => {
             overlay.classList.add("is-opening");
         });
     });
 
-    // CLOSE WORLD HUB
+    // CLOSE MAP
     closeButton.addEventListener("click", () => {
+
         overlay.classList.remove("is-opening");
         overlay.classList.add("is-closing");
 
         setTimeout(() => {
             overlay.classList.add("hidden");
             overlay.classList.remove("is-closing");
+
             showLobbyButtons();
         }, 450);
     });
@@ -102,54 +170,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     };
 
-    // ISLAND CLICK SOUND
-    // Uses the existing lobby music only as a fallback-free setup.
-    // We'll connect the galaxy click sound when its file is available.
-    let islandSound = null;
-
-    // CREATE NEXORA WORLD SCREEN
-    function showNexoraWorld() {
-       console.log("NEXORA WORLD SCREEN LOADED");
-        content.innerHTML = `
-            <div class="nexora-sky">
-                <div class="nexora-cloud cloud-one"></div>
-                <div class="nexora-cloud cloud-two"></div>
-                <div class="nexora-cloud cloud-three"></div>
-                <div class="nexora-cloud cloud-four"></div>
-
-                <div class="nexora-world-scroll">
-
-                    <button class="nexora-island-card" id="nexoraIslandCard">
-                        <img
-                            src="https://placehold.co/420x300/png"
-                            alt="NEXORA floating island"
-                            class="nexora-island-image"
-                        >
-                        <span class="nexora-island-name">NEXORA ISLAND</span>
-                    </button>
-
-                </div>
-            </div>
-        `;
-       content.style.background = "red";
-content.style.zIndex = "9999";
-alert(content.innerHTML.includes("nexora-sky"));
-        const island = document.getElementById("nexoraIslandCard");
-
-        island.addEventListener("click", () => {
-            island.classList.add("is-selected");
-
-            // Galaxy click sound will be connected here later.
-            console.log("NEXORA ISLAND selected!");
-        });
-       alert("ISLAND SCREEN CREATED!");
-    }
-
     // SWITCH TABS
     tabs.forEach(tab => {
+
         tab.addEventListener("click", () => {
 
-            tabs.forEach(item => item.classList.remove("active"));
+            tabs.forEach(item => {
+                item.classList.remove("active");
+            });
+
             tab.classList.add("active");
 
             const selected = tab.dataset.worldTab;
@@ -157,7 +186,7 @@ alert(content.innerHTML.includes("nexora-sky"));
 
             if (!info) return;
 
-            search.value = "";
+            if (search) search.value = "";
 
             if (selected === "nexora") {
                 showNexoraWorld();
@@ -169,6 +198,5 @@ alert(content.innerHTML.includes("nexora-sky"));
             }
         });
     });
-// LOAD DEFAULT TAB WHEN WORLD HUB OPENS
-showNexoraWorld();
+
 });
