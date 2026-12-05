@@ -140,6 +140,7 @@ document.addEventListener("DOMContentLoaded", () => {
             // Galaxy click sound will be connected here later.
             console.log("NEXORA ISLAND selected!");
         });
+       alert("ISLAND SCREEN CREATED!");
     }
 
     // SWITCH TABS
