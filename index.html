@@ -622,5 +622,45 @@
 <script src="js/customization.js"></script>
 <script src="js/world.js"></script>
 
+<!-- NEXORA LOADING SCREEN -->
+<div id="nexoraLoadingScreen" class="nexora-loading hidden">
+
+    <!-- Background images -->
+    <div class="loading-background">
+        <img src="assets/worlds/loading-grassland.png"
+             class="loading-bg-image loading-bg-one" alt="Grassland">
+
+        <img src="assets/worlds/loading-snow.png"
+             class="loading-bg-image loading-bg-two" alt="Snow biome">
+    </div>
+
+    <!-- Dark overlay -->
+    <div class="loading-dark-overlay"></div>
+
+    <!-- Moving zigzag pattern -->
+    <div class="loading-zigzag"></div>
+
+    <!-- Loading content -->
+    <div class="loading-content">
+
+        <h1 class="loading-title">NEXORA</h1>
+        <p class="loading-subtitle">ENTERING YOUR WORLD</p>
+
+        <div class="loading-progress-container">
+            <div class="loading-progress-bar">
+                <div id="loadingProgressFill"></div>
+            </div>
+            <p id="loadingPercentage">0%</p>
+        </div>
+
+        <div class="loading-message-box">
+            <p id="loadingMessage">
+                A new adventure awaits!
+            </p>
+        </div>
+
+    </div>
+</div>
+
 </body>
 </html>
