@@ -105,6 +105,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // CREATE NEXORA WORLD SCREEN
     function showNexoraWorld() {
+       console.log("NEXORA WORLD SCREEN LOADED");
         content.innerHTML = `
             <div class="nexora-sky">
                 <div class="nexora-cloud cloud-one"></div>
