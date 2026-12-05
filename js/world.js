@@ -60,6 +60,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // OPEN WORLD HUB
     mapButton.addEventListener("click", () => {
+       showNexoraWorld();
+       
         hideLobbyButtons();
 
         overlay.classList.remove("hidden");
