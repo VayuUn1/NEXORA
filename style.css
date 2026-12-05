@@ -1658,3 +1658,12 @@ button {
     z-index: 999999 !important;
     cursor: pointer !important;
 }
+/* MOBILE SCREEN FIX */
+@media (max-width: 600px) {
+    html,
+    body {
+        width: 100%;
+        min-height: 100%;
+        overflow-x: hidden;
+    }
+}
