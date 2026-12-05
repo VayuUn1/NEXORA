@@ -639,3 +639,65 @@
         padding: 30px 10vw;
     }
 }
+
+/* =========================================
+   NEXORA ISLAND SELECTION FLASH
+========================================= */
+
+.nexora-island-card {
+    position: relative;
+    overflow: visible;
+    transition: filter 0.15s ease;
+}
+
+.nexora-island-card.is-selected {
+    animation: islandGalaxyFlash 0.65s ease-out forwards;
+}
+
+.nexora-island-card.is-selected::after {
+    content: "";
+    position: absolute;
+    inset: -25px;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,0.95) 0%,
+        rgba(160,210,255,0.65) 30%,
+        rgba(140,100,255,0.25) 55%,
+        transparent 75%
+    );
+    filter: blur(15px);
+    animation: islandGlowFade 0.65s ease-out forwards;
+    z-index: -1;
+}
+
+@keyframes islandGalaxyFlash {
+    0% {
+        filter: brightness(1);
+    }
+
+    12% {
+        filter: brightness(2.5) saturate(1.8);
+    }
+
+    35% {
+        filter: brightness(1.8) saturate(1.5);
+    }
+
+    100% {
+        filter: brightness(1);
+    }
+}
+
+@keyframes islandGlowFade {
+    0% {
+        opacity: 1;
+        transform: scale(0.75);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
