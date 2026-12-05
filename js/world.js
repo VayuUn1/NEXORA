@@ -61,6 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // OPEN WORLD HUB
     mapButton.addEventListener("click", () => {
        alert("MAP BUTTON CLICKED!");
+       alert(typeof showNexoraWorld);
        showNexoraWorld();
        
         hideLobbyButtons();
