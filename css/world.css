@@ -681,3 +681,58 @@
     filter: blur(18px);
     z-index: -1;
 }
+
+/* =========================================
+   NEXORA WORLD PLAY BUTTON
+========================================= */
+
+.nexora-play-button {
+    position: absolute;
+    left: 50%;
+    bottom: 45px;
+    transform: translate(-50%, 20px);
+
+    padding: 18px 75px;
+    border: 3px solid rgba(255,255,255,0.9);
+    border-radius: 18px;
+
+    background: linear-gradient(135deg, #54c9ff, #6878ff);
+    color: white;
+
+    font-family: Outfit, sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 5px;
+
+    box-shadow:
+        0 7px 0 #4255bd,
+        0 12px 30px rgba(50,100,255,0.35);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity .35s ease,
+        transform .35s ease,
+        visibility .35s;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.nexora-play-button.visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+.nexora-play-button:hover {
+    filter: brightness(1.15);
+    transform: translate(-50%, -4px);
+}
+
+.nexora-play-button:active {
+    transform: translate(-50%, 3px);
+    box-shadow: 0 3px 0 #4255bd;
+}
