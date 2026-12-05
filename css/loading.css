@@ -1,1 +1,219 @@
 
+/* =========================================
+   NEXORA LOADING SCREEN
+========================================= */
+
+.nexora-loading {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    overflow: hidden;
+    background: #101522;
+    opacity: 1;
+    visibility: visible;
+}
+
+.nexora-loading.hidden {
+    display: none;
+}
+
+/* BACKGROUND IMAGES */
+
+.loading-background {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+.loading-bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    animation: loadingScene 10s infinite;
+}
+
+.loading-bg-one {
+    animation-delay: 0s;
+}
+
+.loading-bg-two {
+    animation-delay: -5s;
+}
+
+@keyframes loadingScene {
+    0%, 40% {
+        opacity: 1;
+    }
+
+    50%, 90% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* DARK OVERLAY */
+
+.loading-dark-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(8, 13, 28, 0.78),
+        rgba(8, 13, 28, 0.35),
+        rgba(8, 13, 28, 0.72)
+    );
+}
+
+/* INFINITE MOVING ZIGZAG */
+
+.loading-zigzag {
+    position: absolute;
+    inset: -100%;
+    pointer-events: none;
+    opacity: 0.13;
+
+    background-image:
+        repeating-linear-gradient(
+            45deg,
+            transparent 0px,
+            transparent 22px,
+            rgba(255,255,255,0.7) 23px,
+            transparent 25px,
+            transparent 48px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            transparent 0px,
+            transparent 22px,
+            rgba(255,255,255,0.5) 23px,
+            transparent 25px,
+            transparent 48px
+        );
+
+    background-size: 70px 70px;
+    animation: loadingPattern 3s linear infinite;
+}
+
+@keyframes loadingPattern {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: -140px 140px;
+    }
+}
+
+/* MAIN CONTENT */
+
+.loading-content {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(560px, 88%);
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    font-family: Outfit, sans-serif;
+    z-index: 2;
+}
+
+.loading-title {
+    font-family: "Press Start 2P", cursive;
+    font-size: clamp(28px, 6vw, 52px);
+    letter-spacing: 3px;
+    color: white;
+    text-shadow:
+        0 4px 0 #315a91,
+        0 0 25px rgba(100, 200, 255, 0.8);
+}
+
+.loading-subtitle {
+    margin-top: 18px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: #d9f3ff;
+}
+
+/* PROGRESS BAR */
+
+.loading-progress-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 48px;
+}
+
+.loading-progress-bar {
+    flex: 1;
+    height: 17px;
+    padding: 3px;
+    border-radius: 30px;
+    background: rgba(10, 20, 40, 0.8);
+    border: 2px solid rgba(255,255,255,0.85);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+#loadingProgressFill {
+    width: 0%;
+    height: 100%;
+    border-radius: 30px;
+    background: linear-gradient(
+        90deg,
+        #48d9ff,
+        #8c8aff,
+        #e5a3ff
+    );
+    box-shadow: 0 0 14px rgba(100, 210, 255, 0.8);
+}
+
+#loadingPercentage {
+    min-width: 48px;
+    font-size: 15px;
+    font-weight: 900;
+    color: white;
+}
+
+/* RANDOM MESSAGE */
+
+.loading-message-box {
+    margin-top: 28px;
+    padding: 16px 22px;
+    border-radius: 14px;
+    background: rgba(12, 23, 45, 0.72);
+    border: 1px solid rgba(255,255,255,0.35);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.loading-message-box p {
+    color: #effaff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .loading-subtitle {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+    .loading-progress-container {
+        margin-top: 35px;
+    }
+
+    .loading-message-box p {
+        font-size: 12px;
+    }
+}
+
