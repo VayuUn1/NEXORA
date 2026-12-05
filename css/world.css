@@ -641,59 +641,60 @@
 }
 
 
+    
 /* =========================================
    NEXORA WORLD SELECTION
 ========================================= */
 
 .nexora-island-card {
+    width: 420px;
+    flex: 0 0 420px;
     position: relative;
     overflow: visible;
-    transform: scale(1);
-    filter: brightness(1);
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+
+/* Keep the floating animation on the card.
+   Apply selection effects to the image instead. */
+
+.nexora-island-image {
+    display: block;
+    width: 100%;
+    height: auto;
     transition:
-        transform 0.3s ease,
-        filter 0.3s ease;
+        transform 0.35s ease,
+        filter 0.35s ease;
 }
 
-/* SELECTED WORLD */
-.nexora-island-card.is-selected {
+.nexora-island-card.is-selected .nexora-island-image {
     transform: scale(1.12);
-    filter: brightness(1.35) saturate(1.2)
-            drop-shadow(0 0 18px rgba(255,255,255,0.9))
-            drop-shadow(0 0 35px rgba(110,180,255,0.8));
-}
-
-/* SELECTION GLOW */
-.nexora-island-card.is-selected::after {
-    content: "";
-    position: absolute;
-    inset: -25px;
-    border-radius: 50%;
-    pointer-events: none;
-
-    background: radial-gradient(
-        circle,
-        rgba(255,255,255,0.45),
-        rgba(130,190,255,0.2) 50%,
-        transparent 75%
-    );
-
-    filter: blur(18px);
-    z-index: -1;
+    filter:
+        brightness(1.4)
+        saturate(1.2)
+        drop-shadow(0 0 15px white)
+        drop-shadow(0 0 30px #79bfff);
 }
 
 /* =========================================
-   NEXORA WORLD PLAY BUTTON
+   NEXORA PLAY BUTTON
 ========================================= */
 
 .nexora-play-button {
     position: absolute;
     left: 50%;
     bottom: 45px;
-    transform: translate(-50%, 20px);
 
-    padding: 18px 75px;
-    border: 3px solid rgba(255,255,255,0.9);
+    width: auto;
+    min-width: 220px;
+    max-width: 90%;
+    padding: 18px 65px;
+
+    box-sizing: border-box;
+    white-space: nowrap;
+
+    border: 3px solid white;
     border-radius: 18px;
 
     background: linear-gradient(135deg, #54c9ff, #6878ff);
@@ -706,16 +707,19 @@
 
     box-shadow:
         0 7px 0 #4255bd,
-        0 12px 30px rgba(50,100,255,0.35);
+        0 12px 30px rgba(50,100,255,.35);
 
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 
+    transform: translateX(-50%) translateY(20px);
+
     transition:
         opacity .35s ease,
         transform .35s ease,
         visibility .35s;
+
     cursor: pointer;
     z-index: 10;
 }
@@ -724,15 +728,15 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
-    transform: translate(-50%, 0);
+    transform: translateX(-50%) translateY(0);
 }
 
 .nexora-play-button:hover {
     filter: brightness(1.15);
-    transform: translate(-50%, -4px);
+    transform: translateX(-50%) translateY(-4px);
 }
 
 .nexora-play-button:active {
-    transform: translate(-50%, 3px);
+    transform: translateX(-50%) translateY(3px);
     box-shadow: 0 3px 0 #4255bd;
 }
