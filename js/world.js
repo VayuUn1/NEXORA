@@ -121,10 +121,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const island = document.getElementById("nexoraIslandCard");
 
-        island.addEventListener("click", () => {
-            island.classList.add("is-selected");
-            console.log("NEXORA ISLAND selected!");
-        });
+        const islandSound = new Audio("assets/sounds/island-select.mp3");
+islandSound.volume = 0.65;
+
+island.addEventListener("click", () => {
+
+    island.classList.remove("is-selected");
+
+    // Restart sound if clicked again
+    islandSound.currentTime = 0;
+    islandSound.play().catch(error => {
+        console.log("Island sound could not play:", error);
+    });
+
+    // Restart glow animation
+    void island.offsetWidth;
+    island.classList.add("is-selected");
+
+    console.log("NEXORA ISLAND selected!");
+});
     }
 
     // OTHER WORLD CATEGORIES
