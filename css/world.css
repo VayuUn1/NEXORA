@@ -354,7 +354,6 @@
 .world-hub-close {
     width: 48px !important;
     min-width: 48px;
-
     height: 48px;
 
     border: 1px solid rgba(255, 255, 255, .3);
@@ -375,6 +374,7 @@
     background: #e34e59;
     transform: scale(1.08);
 }
+
 
 /* =========================================
    MAIN WORLD CONTENT
@@ -409,52 +409,7 @@
     font-size: 16px;
     letter-spacing: 2px;
 }
-/*
-===================================
-   MOBILE RESPONSIVE
-========================================= */
 
-@media (max-width: 700px) {
-
-    .world-hub-page {
-        padding: 18px;
-    }
-
-    .world-hub-toolbar {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .world-hub-tabs {
-        width: 100%;
-        flex-wrap: wrap;
-    }
-
-    .world-hub-tab {
-        min-width: 0;
-        flex: 1;
-
-        padding: 12px 6px;
-        font-size: 9px;
-    }
-
-    .world-hub-actions {
-        width: 100%;
-    }
-
-    .world-search {
-        flex: 1;
-        min-width: 0;
-        width: auto !important;
-    }
-
-    .world-hub-content {
-        left: 6%;
-        right: 6%;
-        bottom: 12%;
-    }
-
-}
 
 /* =========================================
    NEXORA WORLD — SKY & FLOATING ISLAND
@@ -464,12 +419,14 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
+
     background: linear-gradient(
         180deg,
         #70c9f5 0%,
         #a4e0fa 55%,
         #d5f2ff 100%
     );
+
     animation: nexoraSkyAppear 0.8s ease both;
 }
 
@@ -477,20 +434,30 @@
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
 }
 
+
+/* =========================================
+   WORLD ISLAND SCROLL AREA
+========================================= */
+
 .nexora-world-scroll {
     position: absolute;
     inset: 0;
+
     display: flex;
     align-items: center;
+
     overflow-x: auto;
     overflow-y: hidden;
+
     padding: 40px 12vw;
     gap: 120px;
+
     scrollbar-width: none;
 }
 
@@ -498,15 +465,29 @@
     display: none;
 }
 
+
+/* =========================================
+   FLOATING ISLAND CARDS
+========================================= */
+
 .nexora-island-card {
     position: relative;
+
     flex: 0 0 420px;
     width: 420px;
+
+    overflow: visible;
+
     border: none;
+    padding: 0;
+
     background: transparent;
     cursor: pointer;
+
     opacity: 0;
+
     animation: islandFadeIn 1s ease 0.2s forwards;
+
     transition:
         filter 0.35s ease,
         transform 0.35s ease;
@@ -517,6 +498,7 @@
         opacity: 0;
         transform: translateY(25px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -534,40 +516,69 @@
 
 .nexora-island-image {
     display: block;
+
     width: 100%;
     height: auto;
+
     object-fit: contain;
-    animation: islandFloat 4s ease-in-out infinite;
     pointer-events: none;
+
+    animation: islandFloat 4s ease-in-out infinite;
+
+    transition:
+        transform 0.35s ease,
+        filter 0.35s ease;
 }
 
 @keyframes islandFloat {
     0%, 100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-16px);
     }
 }
 
+.nexora-island-card.is-selected .nexora-island-image {
+    transform: scale(1.12);
+
+    filter:
+        brightness(1.4)
+        saturate(1.2)
+        drop-shadow(0 0 15px white)
+        drop-shadow(0 0 30px #79bfff);
+}
+
 .nexora-island-name {
     display: block;
+
     margin-top: 12px;
+
     color: white;
+
     font-family: 'Press Start 2P', sans-serif;
     font-size: 13px;
+
     text-shadow: 0 3px 5px rgba(35, 91, 130, 0.5);
     letter-spacing: 1px;
 }
 
-/* MOVING CLOUDS */
+
+/* =========================================
+   MOVING CLOUDS
+========================================= */
 
 .nexora-cloud {
     position: absolute;
+
     width: 180px;
     height: 55px;
+
     border-radius: 100px;
+
     background: rgba(255,255,255,0.65);
+
     filter: blur(1px);
     pointer-events: none;
 }
@@ -575,7 +586,9 @@
 .nexora-cloud::before,
 .nexora-cloud::after {
     content: "";
+
     position: absolute;
+
     background: inherit;
     border-radius: 50%;
 }
@@ -583,6 +596,7 @@
 .nexora-cloud::before {
     width: 85px;
     height: 85px;
+
     top: -40px;
     left: 25px;
 }
@@ -590,6 +604,7 @@
 .nexora-cloud::after {
     width: 105px;
     height: 105px;
+
     top: -50px;
     right: 20px;
 }
@@ -597,12 +612,14 @@
 .cloud-one {
     top: 18%;
     left: -220px;
+
     animation: cloudMove 35s linear infinite;
 }
 
 .cloud-two {
     top: 65%;
     left: -260px;
+
     transform: scale(0.7);
     animation: cloudMove 48s linear 5s infinite;
 }
@@ -610,6 +627,7 @@
 .cloud-three {
     top: 35%;
     left: -200px;
+
     transform: scale(0.55);
     animation: cloudMove 42s linear 12s infinite;
 }
@@ -617,6 +635,7 @@
 .cloud-four {
     top: 82%;
     left: -230px;
+
     transform: scale(0.85);
     animation: cloudMove 55s linear 2s infinite;
 }
@@ -625,58 +644,12 @@
     from {
         margin-left: 0;
     }
+
     to {
         margin-left: calc(100vw + 500px);
     }
 }
 
-@media (max-width: 600px) {
-    .nexora-island-card {
-        flex-basis: 300px;
-        width: 300px;
-    }
-
-    .nexora-world-scroll {
-        padding: 30px 10vw;
-    }
-}
-
-
-    
-/* =========================================
-   NEXORA WORLD SELECTION
-========================================= */
-
-.nexora-island-card {
-    width: 420px;
-    flex: 0 0 420px;
-    position: relative;
-    overflow: visible;
-    background: transparent;
-    border: none;
-    padding: 0;
-}
-
-/* Keep the floating animation on the card.
-   Apply selection effects to the image instead. */
-
-.nexora-island-image {
-    display: block;
-    width: 100%;
-    height: auto;
-    transition:
-        transform 0.35s ease,
-        filter 0.35s ease;
-}
-
-.nexora-island-card.is-selected .nexora-island-image {
-    transform: scale(1.12);
-    filter:
-        brightness(1.4)
-        saturate(1.2)
-        drop-shadow(0 0 15px white)
-        drop-shadow(0 0 30px #79bfff);
-}
 
 /* =========================================
    NEXORA PLAY BUTTON
@@ -684,12 +657,14 @@
 
 .nexora-play-button {
     position: absolute;
+
     left: 50%;
     bottom: 45px;
 
     width: auto;
     min-width: 220px;
     max-width: 90%;
+
     padding: 18px 65px;
 
     box-sizing: border-box;
@@ -729,6 +704,7 @@
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+
     transform: translateX(-50%) translateY(0);
 }
 
@@ -739,9 +715,113 @@
 
 .nexora-play-button:active {
     transform: translateX(-50%) translateY(3px) scale(0.97);
+
     box-shadow: 0 3px 0 #4255bd;
+
     left: 50%;
 }
+
+
+/* =========================================
+   MOBILE RESPONSIVE — WORLD HUB
+========================================= */
+
+@media (max-width: 700px) {
+
+    .world-hub-page {
+        padding: 16px;
+        overflow-y: auto;
+    }
+
+    .world-hub-toolbar {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 14px;
+        width: 100%;
+    }
+
+    .world-hub-tabs {
+        display: flex;
+        width: 100%;
+        gap: 6px;
+    }
+
+    .world-hub-tab {
+        flex: 1;
+        min-width: 0;
+
+        padding: 12px 4px;
+
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .world-hub-actions {
+        display: flex;
+        align-items: center;
+
+        width: 100%;
+        gap: 10px;
+    }
+
+    .world-search {
+        flex: 1;
+        min-width: 0;
+        width: 0 !important;
+    }
+
+    .world-hub-close {
+        flex: 0 0 48px;
+
+        width: 48px !important;
+        min-width: 48px;
+        height: 48px;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .world-hub-content {
+        position: relative;
+
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+
+        width: 100%;
+        margin-top: 24px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE — FLOATING ISLANDS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .nexora-island-card {
+        flex-basis: 300px;
+        width: 300px;
+    }
+
+    .nexora-world-scroll {
+        padding: 30px 10vw;
+        gap: 60px;
+    }
+
+}
+
+
+/* =========================================
+   WORLD SCREEN INTERACTION
+========================================= */
+
 #nexoraWorldScreen {
     pointer-events: auto;
 }
