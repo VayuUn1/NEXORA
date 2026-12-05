@@ -110,7 +110,7 @@ document.addEventListener("DOMContentLoaded", () => {
                         >
 
                         <span class="nexora-island-name">
-                            NEXORA ISLAND
+                            NEXORA WORLD
                         </span>
 
                     </button>
