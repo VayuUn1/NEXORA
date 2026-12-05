@@ -737,8 +737,9 @@
 }
 
 .nexora-play-button:active {
-    transform: translateX(-50%) translateY(3px);
+    transform: translateX(-50%) translateY(3px) scale(0.97);
     box-shadow: 0 3px 0 #4255bd;
+    left: 50%;
 }
 #nexoraWorldScreen {
     pointer-events: auto;
