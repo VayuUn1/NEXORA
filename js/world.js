@@ -131,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             </div>
         `;
-
+alert(content.innerHTML.includes("nexora-sky"));
         const island = document.getElementById("nexoraIslandCard");
 
         island.addEventListener("click", () => {
