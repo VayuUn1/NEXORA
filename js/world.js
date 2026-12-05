@@ -177,24 +177,25 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // PLAY BUTTON CLICK
         playButton.addEventListener("click", event => {
+    event.stopPropagation();
 
-            event.stopPropagation();
+    const selectedWorld = worldScreen.querySelector(
+        ".nexora-island-card.is-selected"
+    );
 
-            const selectedWorld = worldScreen.querySelector(
-                ".nexora-island-card.is-selected"
-            );
+    if (!selectedWorld) return;
 
-            if (!selectedWorld) return;
+    playSound.currentTime = 0;
+    playSound.play().catch(error => {
+        console.log("PLAY sound error:", error);
+    });
 
-            playSound.currentTime = 0;
-
-            playSound.play().catch(error => {
-                console.log("PLAY sound error:", error);
-            });
-
-            console.log("PLAY clicked! Selected world:", selectedWorld);
-
-        });
+    if (typeof window.startNexoraLoading === "function") {
+        window.startNexoraLoading();
+    } else {
+        console.error("NEXORA Loading system not found!");
+    }
+});
 
     }
 
