@@ -119,27 +119,42 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>
         `;
 
-        const island = document.getElementById("nexoraIslandCard");
+        
+// WORLD SELECTION SYSTEM
+const worldCards = worldScreen.querySelectorAll(".nexora-island-card");
 
-        const islandSound = new Audio("assets/sounds/island-select.mp3");
-islandSound.volume = 0.65;
+const worldSound = new Audio("assets/sounds/island-select.mp3");
+worldSound.volume = 0.65;
 
-island.addEventListener("click", () => {
+worldCards.forEach(card => {
 
-    island.classList.remove("is-selected");
+    card.addEventListener("click", () => {
 
-    // Restart sound if clicked again
-    islandSound.currentTime = 0;
-    islandSound.play().catch(error => {
-        console.log("Island sound could not play:", error);
+        const alreadySelected = card.classList.contains("is-selected");
+
+        // Deselect every world first
+        worldCards.forEach(world => {
+            world.classList.remove("is-selected");
+        });
+
+        // Select the clicked world unless it was already selected
+        if (!alreadySelected) {
+            card.classList.add("is-selected");
+            console.log("World selected!");
+        } else {
+            console.log("World deselected!");
+        }
+
+        // Play selection sound
+        worldSound.currentTime = 0;
+        worldSound.play().catch(error => {
+            console.log("World sound could not play:", error);
+        });
+
     });
 
-    // Restart glow animation
-    void island.offsetWidth;
-    island.classList.add("is-selected");
-
-    console.log("NEXORA ISLAND selected!");
 });
+
     }
 
     // OTHER WORLD CATEGORIES
