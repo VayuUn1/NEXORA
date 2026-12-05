@@ -121,6 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         
 
+
 // WORLD SELECTION SYSTEM
 const worldCards = worldScreen.querySelectorAll(".nexora-island-card");
 
@@ -131,6 +132,11 @@ playButton.type = "button";
 
 worldScreen.appendChild(playButton);
 
+// PLAY SOUND
+const playSound = new Audio("assets/sounds/island-select.mp3");
+playSound.volume = 0.65;
+
+// WORLD SELECTION
 worldCards.forEach(card => {
 
     card.addEventListener("click", () => {
@@ -142,7 +148,7 @@ worldCards.forEach(card => {
             world.classList.remove("is-selected");
         });
 
-        // Select the clicked world
+        // Select clicked world unless already selected
         if (!alreadySelected) {
             card.classList.add("is-selected");
         }
@@ -154,100 +160,18 @@ worldCards.forEach(card => {
 
 });
 
-playButton.addEventListener("click", () => {
-    console.log("PLAY clicked! Starting selected world...");
-});
+// PLAY BUTTON
+playButton.addEventListener("click", (event) => {
 
+    // Prevent this click from affecting world selection
+    event.stopPropagation();
 
-    }
+    playSound.currentTime = 0;
 
-    // OTHER WORLD CATEGORIES
-    const tabMessages = {
-        custom: {
-            title: "CUSTOM WORLD",
-            description: "Discover worlds published by the community."
-        },
-        your: {
-            title: "YOUR WORLD",
-            description: "Your creations will live here."
-        }
-    };
-
-    // OPEN MAP
-    mapButton.addEventListener("click", () => {
-
-        hideLobbyButtons();
-
-        overlay.classList.remove("hidden");
-        overlay.classList.remove("is-closing");
-
-        tabs.forEach(tab => {
-            tab.classList.toggle(
-                "active",
-                tab.dataset.worldTab === "nexora"
-            );
-        });
-
-        showNexoraWorld();
-
-        requestAnimationFrame(() => {
-            overlay.classList.add("is-opening");
-        });
+    playSound.play().catch(error => {
+        console.log("PLAY sound error:", error);
     });
 
-    // CLOSE MAP
-    closeButton.addEventListener("click", () => {
-
-        overlay.classList.remove("is-opening");
-        overlay.classList.add("is-closing");
-
-        setTimeout(() => {
-            overlay.classList.add("hidden");
-            overlay.classList.remove("is-closing");
-
-            worldScreen.style.display = "none";
-
-            showLobbyButtons();
-        }, 450);
-    });
-
-    // SWITCH TABS
-    tabs.forEach(tab => {
-
-        tab.addEventListener("click", () => {
-
-            tabs.forEach(item => item.classList.remove("active"));
-            tab.classList.add("active");
-
-            const selected = tab.dataset.worldTab;
-
-            if (search) search.value = "";
-
-            if (selected === "nexora") {
-                showNexoraWorld();
-                return;
-            }
-
-            const info = tabMessages[selected];
-
-            if (!info) return;
-
-            worldScreen.style.display = "block";
-
-            worldScreen.innerHTML = `
-                <div style="
-                    position:absolute;
-                    left:6%;
-                    bottom:15%;
-                    color:white;
-                    font-family:Outfit,sans-serif;
-                    text-shadow:0 3px 12px rgba(0,0,0,.5);
-                ">
-                    <h1>${info.title}</h1>
-                    <p>${info.description}</p>
-                </div>
-            `;
-        });
-    });
+    console.log("PLAY clicked!");
 
 });
