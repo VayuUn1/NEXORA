@@ -831,3 +831,42 @@
     z-index: 10000;
     pointer-events: auto;
 }
+/* =========================================
+   MOBILE MAP TOOLBAR LAYER FIX
+========================================= */
+
+@media (max-width: 700px) {
+
+    .world-hub-page {
+        position: relative;
+        z-index: 5;
+    }
+
+    .world-hub-toolbar {
+        position: relative;
+        z-index: 10;
+        width: 100%;
+    }
+
+    .world-hub-actions {
+        position: relative;
+        z-index: 11;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .world-search {
+        display: block;
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: none;
+        box-sizing: border-box;
+    }
+
+    .world-hub-close {
+        position: relative;
+        z-index: 12;
+        flex-shrink: 0;
+    }
+
+}
