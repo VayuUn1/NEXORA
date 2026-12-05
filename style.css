@@ -1651,42 +1651,54 @@ button {
 
 @media (max-width: 600px) {
 
-    /* Home and account menu buttons */
+    /* Home and account menus */
     #homePage button,
     #registerPage button,
     #loginPage button,
     #forgotPage button {
-        width: 100%;
-        max-width: 260px;
-        min-height: 48px;
-        padding: 12px 14px;
-        font-size: 14px;
-        margin: 9px auto;
+        width: 85%;
+        max-width: 220px;
+        min-height: 42px;
+        padding: 10px 12px;
+        margin: 7px auto;
+        font-size: 12px;
+        border-radius: 10px;
     }
 
     /* Main PLAY button */
     #playButton {
-        font-size: 14px;
-        padding: 17px 10px;
+        width: 85%;
+        max-width: 220px;
+        padding: 14px 8px;
+        font-size: 12px;
     }
 
-    /* Settings tabs */
+    /* Smaller menu panels */
+    #homePage,
+    #registerPage,
+    #loginPage,
+    #forgotPage {
+        width: 92vw !important;
+        padding: 20px 14px !important;
+    }
+
+    /* Settings */
+    .settings-panel {
+        width: 94vw;
+        padding: 16px;
+    }
+
+    .settings-header h2 {
+        font-size: 20px;
+    }
+
     .settings-tabs {
-        gap: 6px;
+        gap: 5px;
     }
 
     .settings-tab {
-        padding: 10px 12px;
-        font-size: 13px;
+        padding: 9px 8px;
+        font-size: 12px;
     }
 
-    /* Prevent settings buttons from stretching */
-    .music-controls button {
-        flex-shrink: 0;
-    }
-
-    /* Better touch interaction */
-    button {
-        touch-action: manipulation;
-    }
 }
