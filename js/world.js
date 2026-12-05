@@ -22,29 +22,31 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    // MOVE WORLD CONTENT OUTSIDE THE OLD MENU PAGE
-    overlay.appendChild(content);
+    // CREATE AN INDEPENDENT WORLD SCREEN
+    const worldScreen = document.createElement("div");
+    worldScreen.id = "nexoraWorldScreen";
 
-    // GIVE IT ITS OWN DISPLAY LAYER
-    Object.assign(content.style, {
+    Object.assign(worldScreen.style, {
         position: "absolute",
-        top: "105px",
+        top: "110px",
         left: "0",
         right: "0",
         bottom: "0",
-        width: "100%",
-        height: "auto",
-        maxWidth: "none",
-        padding: "0",
-        margin: "0",
+        zIndex: "3",
         overflow: "hidden",
-        zIndex: "3"
+        display: "none",
+        background: "linear-gradient(180deg, #70c9f5, #a4e0fa 55%, #d5f2ff)"
     });
 
-    // KEEP THE TOOLBAR ABOVE THE WORLD CONTENT
+    overlay.appendChild(worldScreen);
+
+    // HIDE OLD CONTENT
+    content.style.display = "none";
+
+    // KEEP NAVIGATION ABOVE WORLD SCREEN
     if (toolbar) {
         toolbar.style.position = "relative";
-        toolbar.style.zIndex = "4";
+        toolbar.style.zIndex = "5";
     }
 
     const lobbyButtons = [
@@ -53,8 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ].filter(Boolean);
 
     lobbyButtons.forEach(button => {
-        button.style.transition =
-            "opacity 0.3s ease, transform 0.3s ease";
+        button.style.transition = "opacity .3s ease, transform .3s ease";
     });
 
     function hideLobbyButtons() {
@@ -88,7 +89,9 @@ document.addEventListener("DOMContentLoaded", () => {
     // NEXORA WORLD SCREEN
     function showNexoraWorld() {
 
-        content.innerHTML = `
+        worldScreen.style.display = "block";
+
+        worldScreen.innerHTML = `
             <div class="nexora-sky">
 
                 <div class="nexora-cloud cloud-one"></div>
@@ -98,8 +101,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 <div class="nexora-world-scroll">
 
-                    <button class="nexora-island-card"
-                            id="nexoraIslandCard">
+                    <button class="nexora-island-card" id="nexoraIslandCard">
 
                         <img
                             src="assets/worlds/nexora-island.png"
@@ -125,6 +127,18 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    // OTHER WORLD CATEGORIES
+    const tabMessages = {
+        custom: {
+            title: "CUSTOM WORLD",
+            description: "Discover worlds published by the community."
+        },
+        your: {
+            title: "YOUR WORLD",
+            description: "Your creations will live here."
+        }
+    };
+
     // OPEN MAP
     mapButton.addEventListener("click", () => {
 
@@ -132,6 +146,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         overlay.classList.remove("hidden");
         overlay.classList.remove("is-closing");
+
+        tabs.forEach(tab => {
+            tab.classList.toggle(
+                "active",
+                tab.dataset.worldTab === "nexora"
+            );
+        });
 
         showNexoraWorld();
 
@@ -150,52 +171,48 @@ document.addEventListener("DOMContentLoaded", () => {
             overlay.classList.add("hidden");
             overlay.classList.remove("is-closing");
 
+            worldScreen.style.display = "none";
+
             showLobbyButtons();
         }, 450);
     });
-
-    // TAB INFORMATION
-    const tabMessages = {
-        nexora: {
-            title: "NEXORA WORLD",
-            description: "Explore official worlds created by NEXORA."
-        },
-        custom: {
-            title: "CUSTOM WORLD",
-            description: "Discover worlds published by the community."
-        },
-        your: {
-            title: "YOUR WORLD",
-            description: "Your creations will live here."
-        }
-    };
 
     // SWITCH TABS
     tabs.forEach(tab => {
 
         tab.addEventListener("click", () => {
 
-            tabs.forEach(item => {
-                item.classList.remove("active");
-            });
-
+            tabs.forEach(item => item.classList.remove("active"));
             tab.classList.add("active");
 
             const selected = tab.dataset.worldTab;
-            const info = tabMessages[selected];
-
-            if (!info) return;
 
             if (search) search.value = "";
 
             if (selected === "nexora") {
                 showNexoraWorld();
-            } else {
-                content.innerHTML = `
+                return;
+            }
+
+            const info = tabMessages[selected];
+
+            if (!info) return;
+
+            worldScreen.style.display = "block";
+
+            worldScreen.innerHTML = `
+                <div style="
+                    position:absolute;
+                    left:6%;
+                    bottom:15%;
+                    color:white;
+                    font-family:Outfit,sans-serif;
+                    text-shadow:0 3px 12px rgba(0,0,0,.5);
+                ">
                     <h1>${info.title}</h1>
                     <p>${info.description}</p>
-                `;
-            }
+                </div>
+            `;
         });
     });
 
