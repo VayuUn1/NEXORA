@@ -740,3 +740,12 @@
     transform: translateX(-50%) translateY(3px);
     box-shadow: 0 3px 0 #4255bd;
 }
+#nexoraWorldScreen {
+    pointer-events: auto;
+}
+
+#worldMapButton {
+    position: relative;
+    z-index: 10000;
+    pointer-events: auto;
+}
