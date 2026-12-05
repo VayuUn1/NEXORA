@@ -870,3 +870,39 @@
     }
 
 }
+/* =========================================
+   FIX MOBILE MAP SEARCH OVERLAP
+========================================= */
+
+@media (max-width: 700px) {
+
+    .world-hub-toolbar {
+        position: relative;
+        z-index: 50;
+        isolation: isolate;
+    }
+
+    .world-hub-actions {
+        position: relative;
+        z-index: 51;
+        min-height: 55px;
+    }
+
+    .world-search {
+        position: relative;
+        z-index: 52;
+        height: 55px;
+    }
+
+    .world-hub-close {
+        position: relative;
+        z-index: 53;
+    }
+
+    .world-hub-content {
+        position: relative;
+        z-index: 1;
+        margin-top: 45px;
+    }
+
+}
