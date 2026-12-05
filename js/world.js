@@ -116,7 +116,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     <button class="nexora-island-card" id="nexoraIslandCard">
                         <img
-                            src="assets/worlds/nexora-island.png"
+                            src="https://placehold.co/420x300/png"
                             alt="NEXORA floating island"
                             class="nexora-island-image"
                         >
