@@ -131,6 +131,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 </div>
             </div>
         `;
+       content.style.background = "red";
+content.style.zIndex = "9999";
 alert(content.innerHTML.includes("nexora-sky"));
         const island = document.getElementById("nexoraIslandCard");
 
