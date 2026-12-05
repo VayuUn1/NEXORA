@@ -1645,25 +1645,48 @@ button {
     }
 }
 
-/* =========================================
-   MAP BUTTON CLICK FIX
-========================================= */
+/* =====================================
+   NEXORA MOBILE BUTTON FIX
+===================================== */
 
-#lobbyScene {
-    pointer-events: none !important;
-}
-
-#worldMapButton {
-    pointer-events: auto !important;
-    z-index: 999999 !important;
-    cursor: pointer !important;
-}
-/* MOBILE SCREEN FIX */
 @media (max-width: 600px) {
-    html,
-    body {
+
+    /* Home and account menu buttons */
+    #homePage button,
+    #registerPage button,
+    #loginPage button,
+    #forgotPage button {
         width: 100%;
-        min-height: 100%;
-        overflow-x: hidden;
+        max-width: 260px;
+        min-height: 48px;
+        padding: 12px 14px;
+        font-size: 14px;
+        margin: 9px auto;
+    }
+
+    /* Main PLAY button */
+    #playButton {
+        font-size: 14px;
+        padding: 17px 10px;
+    }
+
+    /* Settings tabs */
+    .settings-tabs {
+        gap: 6px;
+    }
+
+    .settings-tab {
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    /* Prevent settings buttons from stretching */
+    .music-controls button {
+        flex-shrink: 0;
+    }
+
+    /* Better touch interaction */
+    button {
+        touch-action: manipulation;
     }
 }
