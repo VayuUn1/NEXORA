@@ -1702,3 +1702,32 @@ button {
     }
 
 }
+/* =========================================
+   NEXORA — MOBILE LOBBY BUTTONS
+========================================= */
+
+@media (max-width: 600px) {
+
+    #worldMapButton {
+        top: 14px;
+        left: 14px;
+
+        padding: 9px 13px;
+        font-size: 8px;
+        gap: 6px;
+
+        border-radius: 12px;
+    }
+
+    #worldMapButton svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    #settingsButton,
+    #customizationButton {
+        transform: scale(0.82);
+        transform-origin: top right;
+    }
+
+}
