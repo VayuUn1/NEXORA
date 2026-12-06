@@ -101,6 +101,14 @@ worldPage.appendChild(worldScreen);
 
         worldScreen.style.display = "block";
 
+// Position the sky underneath the actual toolbar
+requestAnimationFrame(() => {
+    if (toolbar) {
+        worldScreen.style.top =
+            `${toolbar.offsetTop + toolbar.offsetHeight + 20}px`;
+    }
+});
+
         worldScreen.innerHTML = `
             <div class="nexora-sky">
 
