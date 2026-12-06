@@ -1744,3 +1744,28 @@ button {
     }
 
 }
+
+/* NEXORA — MOBILE MAP BUTTON FIX */
+@media (max-width: 850px) {
+    #worldMapButton.world-map-button {
+        top: 18px !important;
+        left: 18px !important;
+
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: max-content !important;
+        height: 48px !important;
+
+        padding: 8px 14px !important;
+        gap: 7px !important;
+
+        font-size: 10px !important;
+        border-width: 2px !important;
+        border-radius: 13px !important;
+    }
+
+    #worldMapButton svg {
+        width: 17px !important;
+        height: 17px !important;
+    }
+}
