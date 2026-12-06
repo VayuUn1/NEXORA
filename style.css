@@ -1708,15 +1708,16 @@ button {
 
 @media (max-width: 600px) {
 
+    /* MAP BUTTON */
     #worldMapButton {
-        top: 14px;
-        left: 14px;
+        top: 14px !important;
+        left: 14px !important;
 
-        padding: 9px 13px;
-        font-size: 8px;
-        gap: 6px;
+        padding: 9px 13px !important;
+        font-size: 8px !important;
+        gap: 6px !important;
 
-        border-radius: 12px;
+        border-radius: 12px !important;
     }
 
     #worldMapButton svg {
@@ -1724,10 +1725,22 @@ button {
         height: 15px;
     }
 
-    #settingsButton,
+    /* SETTINGS BUTTON */
+    .settings-button {
+        top: 14px !important;
+        right: 14px !important;
+
+        width: 42px !important;
+        height: 42px !important;
+
+        font-size: 21px !important;
+        border-radius: 14px !important;
+    }
+
+    /* CUSTOMIZATION BUTTON */
     #customizationButton {
-        transform: scale(0.82);
-        transform-origin: top right;
+        font-size: 12px !important;
+        padding: 10px 14px !important;
     }
 
 }
