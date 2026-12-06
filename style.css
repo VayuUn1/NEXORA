@@ -1769,3 +1769,16 @@ button {
         height: 17px !important;
     }
 }
+
+/* NEXORA — MOBILE CUSTOMIZATION BUTTON */
+@media (max-width: 600px) {
+    #customizationButton {
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+        min-height: 48px !important;
+        padding: 0 !important;
+        font-size: 25px !important;
+        border-radius: 16px !important;
+    }
+}
